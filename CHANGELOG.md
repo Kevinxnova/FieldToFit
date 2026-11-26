@@ -4,6 +4,21 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.21.2"></a>
+## v1.21.2 · Claude Code 分享图与两篇报告图解 · 2026-11-26
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Claude Code share images and research figures -->
+<!-- release-summary:zh:start -->
+- 为 Claude Code 2.1.332 的服务器技能说明登记中英文分享图。
+- 加入 Liquid AI 的 d1.2 置信度校准误差对比图。
+- 为 Anthropic 的黑洞理论研究绘制两条验证路径的对照图。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Register both language editions of the Claude Code server skills card.
+- Add a comparison of calibration errors for Liquid AI’s d1.2 evaluation.
+- Illustrate the two verification paths in Anthropic’s black-hole physics research.
+<!-- release-summary:en:end -->
+
 <a id="v1.21.1"></a>
 ## v1.21.1 · 阅读动效与资料包字数兼容 · 2026-11-25
 <!-- public-title:en: Reading interactions and source package limits -->

@@ -1,7 +1,35 @@
 {
-  "version": "1.21.1",
-  "revision": "a6dc7a54812ec35fd09f87a1625e5fcd631e993ba5b7b6a637def05af69b1f77",
+  "version": "1.21.2",
+  "revision": "8425c4ceffcc7fb6f25fc7fcefb4ae634ab8de144042051b139cf548c8bb7b99",
   "items": [
+    {
+      "version": "1.21.2",
+      "date": "2026-11-26",
+      "deployed_on": "",
+      "copy": {
+        "zh": {
+          "title": "Claude Code 分享图与两篇报告图解",
+          "highlights": [
+            "为 Claude Code 2.1.332 的服务器技能说明登记中英文分享图。",
+            "加入 Liquid AI 的 d1.2 置信度校准误差对比图。",
+            "为 Anthropic 的黑洞理论研究绘制两条验证路径的对照图。"
+          ],
+          "details": "",
+          "translation_available": true
+        },
+        "en": {
+          "title": "Claude Code share images and research figures",
+          "highlights": [
+            "Register both language editions of the Claude Code server skills card.",
+            "Add a comparison of calibration errors for Liquid AI’s d1.2 evaluation.",
+            "Illustrate the two verification paths in Anthropic’s black-hole physics research."
+          ],
+          "details": "",
+          "translation_available": true
+        }
+      },
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.21.2"
+    },
     {
       "version": "1.21.1",
       "date": "2026-11-25",

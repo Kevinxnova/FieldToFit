@@ -2436,5 +2436,21 @@
     ],
     "version": "2026-11",
     "license": "Graphics © FieldToFit. Independent redraw of facts from the linked report."
+  },
+  "/report-figures/liquid-d12-calibration-and-extraction.png": {
+    "sha256": "1ad7a73981d0f658c9d4f7af48843ef87480882856515fd27ef112e470e5ae80",
+    "source_urls": [
+      "https://www.liquid.ai/blog/d1-2"
+    ],
+    "version": "d1.2 / d1.2-ultra",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/claude-black-hole-physics-independent-checks.png": {
+    "sha256": "de6c206262002aa25721fce91031aaf356a2dd7552ea06a8b2323313429c39f1",
+    "source_urls": [
+      "https://www.anthropic.com/research/claude-black-hole-physics"
+    ],
+    "version": "2026-11-17",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }
