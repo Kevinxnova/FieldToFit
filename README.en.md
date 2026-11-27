@@ -38,15 +38,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.21.2](CHANGELOG.md#v1.21.2)** · Release tag not yet published
+**Current source version: [v1.21.3](CHANGELOG.md#v1.21.3)** · Release tag not yet published
 <!-- current-version:end -->
 
 Source and deployed versions are verified separately; see this release's [validation and deployment evidence](docs/validation/README.md) for website status.
 
 <!-- latest-summary:start -->
-- Register both language editions of the Claude Code server skills card.
-- Add a comparison of calibration errors for Liquid AI’s d1.2 evaluation.
-- Illustrate the two verification paths in Anthropic’s black-hole physics research.
+- Add Chinese and English share images for Claude connector file transfers.
+- Register both image hashes against the reviewed card revision.
+- Add a diagram of quantum program verification and two separate cost metrics.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).

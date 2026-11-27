@@ -2452,5 +2452,13 @@
     ],
     "version": "2026-11-17",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/gemini-lean-verified-quantum-programs.png": {
+    "sha256": "7c8e54cf86e265af549e5787cbc6a893a087f2f68c5a52fc92547eb96d9b79b9",
+    "source_urls": [
+      "https://arxiv.org/html/2611.09822v3"
+    ],
+    "version": "arXiv v3",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

@@ -4,6 +4,21 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.21.3"></a>
+## v1.21.3 · Claude 连接器分享图与量子程序验证图解 · 2026-11-27
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Claude connector share images and a quantum verification diagram -->
+<!-- release-summary:zh:start -->
+- 增加 Claude 连接器文件传输的中英文分享图。
+- 登记双语卡片修订与图片指纹。
+- 加入量子程序证明流程与两种成本指标的原创图解。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add Chinese and English share images for Claude connector file transfers.
+- Register both image hashes against the reviewed card revision.
+- Add a diagram of quantum program verification and two separate cost metrics.
+<!-- release-summary:en:end -->
+
 <a id="v1.21.2"></a>
 ## v1.21.2 · Claude Code 分享图与两篇报告图解 · 2026-11-26
 <!-- release-tag:unpublished -->

@@ -1,34 +1,34 @@
 {
-  "version": "1.21.2",
-  "revision": "8425c4ceffcc7fb6f25fc7fcefb4ae634ab8de144042051b139cf548c8bb7b99",
+  "version": "1.21.3",
+  "revision": "b364f0b5c4323df6c78b8dc92a9f7b875158e39fedeaffb271821003ae7ed78c",
   "items": [
     {
-      "version": "1.21.2",
-      "date": "2026-11-26",
+      "version": "1.21.3",
+      "date": "2026-11-27",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "Claude Code 分享图与两篇报告图解",
+          "title": "Claude 连接器分享图与量子程序验证图解",
           "highlights": [
-            "为 Claude Code 2.1.332 的服务器技能说明登记中英文分享图。",
-            "加入 Liquid AI 的 d1.2 置信度校准误差对比图。",
-            "为 Anthropic 的黑洞理论研究绘制两条验证路径的对照图。"
+            "增加 Claude 连接器文件传输的中英文分享图。",
+            "登记双语卡片修订与图片指纹。",
+            "加入量子程序证明流程与两种成本指标的原创图解。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Claude Code share images and research figures",
+          "title": "Claude connector share images and a quantum verification diagram",
           "highlights": [
-            "Register both language editions of the Claude Code server skills card.",
-            "Add a comparison of calibration errors for Liquid AI’s d1.2 evaluation.",
-            "Illustrate the two verification paths in Anthropic’s black-hole physics research."
+            "Add Chinese and English share images for Claude connector file transfers.",
+            "Register both image hashes against the reviewed card revision.",
+            "Add a diagram of quantum program verification and two separate cost metrics."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.21.2"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.21.3"
     },
     {
       "version": "1.21.1",

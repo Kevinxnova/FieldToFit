@@ -38,15 +38,15 @@ v1.6.0 源码新增无需账号的本机关注清单及私有访问统计；浏�
 ## 当前版本与本版更新
 
 <!-- current-version:start -->
-**当前源码版本：[v1.21.2](CHANGELOG.md#v1.21.2)** · 尚未推送发布标签
+**当前源码版本：[v1.21.3](CHANGELOG.md#v1.21.3)** · 尚未推送发布标签
 <!-- current-version:end -->
 
 源码版本与网站运行版本分别核验；网站部署状态见[本版验收](docs/validation/README.md)。
 
 <!-- latest-summary:start -->
-- 为 Claude Code 2.1.332 的服务器技能说明登记中英文分享图。
-- 加入 Liquid AI 的 d1.2 置信度校准误差对比图。
-- 为 Anthropic 的黑洞理论研究绘制两条验证路径的对照图。
+- 增加 Claude 连接器文件传输的中英文分享图。
+- 登记双语卡片修订与图片指纹。
+- 加入量子程序证明流程与两种成本指标的原创图解。
 <!-- latest-summary:end -->
 
 REQ-23全站英文已正式上线v1.8.27：稳定 `/en` 地址、界面、119条动态、51项档案、5篇报告与可读历史、英文取材及双语审核；切换等待或失败不显示或导出上一语言资料。REQ-19／REQ-10差异处置沿用已上线行为，原公开内容、私密草稿及历史保留。实际验证与待验范围见[英文验收](docs/validation/2026-10-11-complete-english.md)，后续维护见[双语指南](docs/guides/english-content.md)。
