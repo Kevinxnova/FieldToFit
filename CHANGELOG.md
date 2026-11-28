@@ -4,6 +4,21 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.21.4"></a>
+## v1.21.4 · Claude 企业报表分享图与 GPT 对话回放图解 · 2026-11-28
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Enterprise Analytics share images and ChatGPT replay scores -->
+<!-- release-summary:zh:start -->
+- 增加 Claude 企业统计重算日期的中英文分享图。
+- 登记双语卡片修订与图片指纹。
+- 加入GPT 聊天模型对话回放得分的原创图解。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add Chinese and English share images for Claude enterprise reporting cutoffs.
+- Register both image hashes against the reviewed card revision.
+- Add a diagram of ChatGPT conversation replay scores.
+<!-- release-summary:en:end -->
+
 <a id="v1.21.3"></a>
 ## v1.21.3 · Claude 连接器分享图与量子程序验证图解 · 2026-11-27
 <!-- release-tag:unpublished -->

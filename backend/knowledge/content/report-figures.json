@@ -2460,5 +2460,13 @@
     ],
     "version": "arXiv v3",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/gpt-62-chat-factuality-and-conversation-replay.png": {
+    "sha256": "f90ccfe4a04284ad5a9dd6ad657528279186e2ee91b77d709c4bfed8cdc6c943",
+    "source_urls": [
+      "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/gpt-6-2-chatgpt.pdf"
+    ],
+    "version": "ChatGPT · 2026-11-23",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }
