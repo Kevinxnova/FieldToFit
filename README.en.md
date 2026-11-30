@@ -38,15 +38,16 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.21.5](CHANGELOG.md#v1.21.5)** · Release tag not yet published
+**Current source version: [v1.21.6](CHANGELOG.md#v1.21.6)** · Release tag not yet published
 <!-- current-version:end -->
 
 Source and deployed versions are verified separately; see this release's [validation and deployment evidence](docs/validation/README.md) for website status.
 
 <!-- latest-summary:start -->
-- Refresh all 769 AA source configurations: 386 released in 2026, with 137 plotted and 249 missing coordinates; retain the reviewed Arena snapshot and its dates.
-- Explain v5.0.2 regrading and preserve the existing identifier for the renamed GLM-5.3-Flash configuration.
-- Select GLM-5.4 as the flagship without borrowing older-model coordinates, and distinguish Google's introductory pricing from December 1 reference rates.
+- Register corrected bilingual share images for Qwen4-Max Preview retirement.
+- Associate both image hashes with the revised card.
+- Add a chart of Copilot use and pull request counts.
+- Allow longer uploads for atomic publication batches while preserving revision checks and a single commit.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).

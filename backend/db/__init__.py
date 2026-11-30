@@ -58,8 +58,12 @@ class TursoConnection:
         # Reuse TLS connections throughout a request; never retry an ambiguous write.
         if self._http is None:
             self._http = httpx.Client(verify=_SSL_CTX, timeout=30, follow_redirects=False)
+        # Publication batches upload the complete collection and its optimistic guards.
+        # Allow time for that upload while retaining the usual connect/read deadlines.
+        batch_upload = any(request.get("type") == "batch" for request in payload["requests"])
+        timeout = httpx.Timeout(30, write=180) if batch_upload else self._http.timeout
         response = self._http.post(
-            f"{self._base}/v2/pipeline", json=payload,
+            f"{self._base}/v2/pipeline", json=payload, timeout=timeout,
             headers={"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"},
         )
         response.raise_for_status()

@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.21.6"></a>
+## v1.21.6 · Qwen 预览退役更正与 Copilot 使用研究配图 · 2026-11-30
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Qwen preview retirement correction and Copilot research figure -->
+<!-- release-summary:zh:start -->
+- 登记 Qwen4-Max 预览退役更正卡的双语分享图。
+- 更新分享图对应的卡片修订与文件指纹。
+- 增加 Copilot 使用频率与拉取请求数的研究图解。
+- 为大型原子发布批次延长上传时限，继续使用原修订核对与单事务提交。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Register corrected bilingual share images for Qwen4-Max Preview retirement.
+- Associate both image hashes with the revised card.
+- Add a chart of Copilot use and pull request counts.
+- Allow longer uploads for atomic publication batches while preserving revision checks and a single commit.
+<!-- release-summary:en:end -->
+
 <a id="v1.21.5"></a>
 ## v1.21.5 · AA v5.0.2 与 GLM-5.4 旗舰更新 · 2026-11-30
 <!-- release-tag:unpublished -->

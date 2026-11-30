@@ -1,34 +1,36 @@
 {
-  "version": "1.21.5",
-  "revision": "68654fb1541a6ced0926b3098706896b2dbdb098963c8efc7ddaa8a5b70e6c0e",
+  "version": "1.21.6",
+  "revision": "e7d5a87ba7a66114b5c8c748a856280c30dbbf05462e355d0bd882bb4e7f2bc3",
   "items": [
     {
-      "version": "1.21.5",
+      "version": "1.21.6",
       "date": "2026-11-30",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "AA v5.0.2 与 GLM-5.4 旗舰更新",
+          "title": "Qwen 预览退役更正与 Copilot 使用研究配图",
           "highlights": [
-            "更新 AA 全量 769 个来源配置：2026 年 386 个，137 可绘、249 缺坐标；保留 Arena 已审快照与真实日期。",
-            "标明 v5.0.2 重新评分口径，保留 GLM-5.3-Flash 更名配置的原链接。",
-            "旗舰系列更新为 GLM-5.4，未收录的坐标不借用旧型号；明确 Google 优惠价与 12 月 1 日参考价差异。"
+            "登记 Qwen4-Max 预览退役更正卡的双语分享图。",
+            "更新分享图对应的卡片修订与文件指纹。",
+            "增加 Copilot 使用频率与拉取请求数的研究图解。",
+            "为大型原子发布批次延长上传时限，继续使用原修订核对与单事务提交。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "AA v5.0.2 and the GLM-5.4 flagship",
+          "title": "Qwen preview retirement correction and Copilot research figure",
           "highlights": [
-            "Refresh all 769 AA source configurations: 386 released in 2026, with 137 plotted and 249 missing coordinates; retain the reviewed Arena snapshot and its dates.",
-            "Explain v5.0.2 regrading and preserve the existing identifier for the renamed GLM-5.3-Flash configuration.",
-            "Select GLM-5.4 as the flagship without borrowing older-model coordinates, and distinguish Google's introductory pricing from December 1 reference rates."
+            "Register corrected bilingual share images for Qwen4-Max Preview retirement.",
+            "Associate both image hashes with the revised card.",
+            "Add a chart of Copilot use and pull request counts.",
+            "Allow longer uploads for atomic publication batches while preserving revision checks and a single commit."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.21.5"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.21.6"
     },
     {
       "version": "1.21.1",

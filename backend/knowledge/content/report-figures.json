@@ -2468,5 +2468,13 @@
     ],
     "version": "ChatGPT · 2026-11-23",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/github-copilot-weekly-use-and-pull-requests.png": {
+    "sha256": "136db26635e3dfb29f757f285cd9d1e954b5e725faf139c948c3c15c4bbe99f7",
+    "source_urls": [
+      "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/11/analysis_icse.pdf"
+    ],
+    "version": "Authors’ November 2026 manuscript · ICSE 2027",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }
