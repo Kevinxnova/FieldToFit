@@ -17,6 +17,10 @@ ROOT = Path(__file__).resolve().parents[2]
 AA = 'https://artificialanalysis.ai/leaderboards/models?status=all'
 ARENA = 'https://arena.ai/leaderboard/chat/text'
 COMPANIES = ['OpenAI', 'Anthropic', 'Google', 'xAI', 'Meta', 'Kimi', 'GLM', 'Qwen', 'MIMO', 'MiniMax', 'DeepSeek', '其他']
+# Same public source UUID before/after the 2026-11-30 configuration-label correction.
+REVIEWED_AA_RENAMES = {
+    ('19496b81-9f41-4214-a77a-1df803b3c5ae', 'Z AI', 'GLM-5.3-Flash (Max)'): 'glm-5-3-flash',
+}
 
 
 def company(name):
@@ -78,13 +82,13 @@ def build(aa_html, arena_html, ledger, checked_at, aa_models=None, aa_models_sha
     if len(index_names) > 1:
         raise ValueError('Conflicting AA index versions')
     index_name = next(iter(index_names), 'Artificial Analysis Intelligence Index v4.3')
-    if index_name not in {'Artificial Analysis Intelligence Index v4.3', 'Artificial Analysis Intelligence Index v5.0.1'}:
+    if index_name not in {'Artificial Analysis Intelligence Index v4.3', 'Artificial Analysis Intelligence Index v5.0.1', 'Artificial Analysis Intelligence Index v5.0.2'}:
         raise ValueError('Unreviewed AA index version: ' + index_name)
     if manifest and aa_models is None:
         raise ValueError('AA HTML contains only the current-model subset; provide the complete public model data with --aa-models-json')
     if aa_models is not None:
         if isinstance(aa_models, list) and aa_models and all(isinstance(o, dict) and 'id' in o and 'release' in o for o in aa_models):
-            if index_name != 'Artificial Analysis Intelligence Index v5.0.1':
+            if index_name not in {'Artificial Analysis Intelligence Index v5.0.1', 'Artificial Analysis Intelligence Index v5.0.2'}:
                 raise ValueError('AA UUID data requires an explicit reviewed index version')
             if len({o['id'] for o in aa_models}) != len(aa_models):
                 raise ValueError('Duplicate AA model configurations')
@@ -94,7 +98,7 @@ def build(aa_html, arena_html, ledger, checked_at, aa_models=None, aa_models_sha
             catalog_names = {(o['slug'], name) for o in aa_objects if 'releaseDate' in o and 'modelNames' in o for name in o['modelNames']}
             if not catalog_names.issubset({(o['release'].get('slug'), o.get('name')) for o in aa_models}):
                 raise ValueError('Incomplete AA model data; release configurations are missing')
-            # Preserve existing public IDs only for exact source configuration names.
+            # Preserve exact-name IDs or explicitly reviewed UUID label corrections.
             # New configurations use the source UUID; never infer a reasoning level.
             aliases = {}
             for group in ('points', 'not_plotted', 'undated'):
@@ -108,7 +112,8 @@ def build(aa_html, arena_html, ledger, checked_at, aa_models=None, aa_models_sha
                 release_slug = row['release'].get('slug')
                 if not release_slug or not row.get('id') or not row.get('name'):
                     raise ValueError('Invalid AA release/configuration identity')
-                ident = aliases.get((row['name'], row['modelCreatorName']), release_slug + '--' + row['id'])
+                reviewed = REVIEWED_AA_RENAMES.get((row['id'], row['modelCreatorName'], row['name']))
+                ident = aliases.get((row['name'], row['modelCreatorName']), reviewed or release_slug + '--' + row['id'])
                 normalized.append(dict(row, slug=ident))
                 aa_objects.append(dict(slug=ident, name=row['name'], releaseSlug=release_slug))
             aa_models = normalized
@@ -145,6 +150,9 @@ def build(aa_html, arena_html, ledger, checked_at, aa_models=None, aa_models_sha
     if index_name.endswith('v5.0.1'):
         aa['note'] = '2026 年发布的模型配置；Intelligence Index v5.0.1 × 每项评测任务加权成本。与旧版 v4.3 的分数及任务成本不可直接比较；未提供新版数值的配置列入缺项，不沿用旧值。'
         aa['note_en'] = 'Model configurations released in 2026: Intelligence Index v5.0.1 × weighted cost per benchmark task. Scores and task costs are not directly comparable with v4.3. Configurations without current-version values remain explicitly missing; old values are not reused.'
+    elif index_name.endswith('v5.0.2'):
+        aa['note'] = '2026 年配置；Intelligence Index v5.0.2 × 每项评测任务加权成本。Terminal-Bench 4.1 与 FrontierCode-AA 2.0 重新评分；不能将与 v5.0.1 的差异视为模型能力进步，也不与 v4.3 直接比较。缺项不沿用旧值。'
+        aa['note_en'] = '2026 configurations: Intelligence Index v5.0.2 × weighted cost per benchmark task. Terminal-Bench 4.1 and FrontierCode-AA 2.0 regrading means differences from v5.0.1 do not establish model improvements; scores are also not directly comparable with v4.3. Missing values are not filled from older snapshots.'
     if manifest and aa_models_sha256:
         path = manifest.get('path', '')
         if not path.startswith('/data/') or '?' in path or '#' in path or '..' in path:

@@ -56,11 +56,11 @@
     },
     {
       "company": "GLM",
-      "evidence_url": "https://artificialanalysis.ai/models/glm-5-3",
-      "family": "GLM-5.3",
+      "evidence_url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "family": "GLM-5.4",
       "ids": {
-        "arena": "glm-5.3",
-        "artificial-analysis": "glm-5-3"
+        "arena": null,
+        "artificial-analysis": null
       }
     },
     {
@@ -102,5 +102,5 @@
   ],
   "policy": "FieldToFit 编辑维护的本期旗舰系列名单；每系列每来源一个代表配置，保留来源名称。缺项不替换为旧系列，不代表来源官方旗舰分类。",
   "policy_en": "FieldToFit’s reviewed flagship-series selection, with one representative configuration per source. Original names are retained. Missing entries are not replaced with older series. This is not an official source classification.",
-  "reviewed_at": "2026-11-18"
+  "reviewed_at": "2026-11-30"
 }

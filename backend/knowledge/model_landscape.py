@@ -98,7 +98,7 @@ def build_snapshot(data, catalog):
             if ident is not None:
                 assert ident in rows and rows[ident]['organization'] == model['company']
             url = urlsplit(model['evidence_url'])
-            assert url.scheme == 'https' and url.hostname in HOSTS and not url.username and not url.password and url.port in (None, 443)
+            assert url.scheme == 'https' and url.hostname in HOSTS | {'docs.z.ai'} and not url.username and not url.password and url.port in (None, 443)
             selections.append({'company':model['company'], 'family':model['family'], 'id':ident,
                                'evidence_url':model['evidence_url'],
                                'status':'plotted' if ident in plotted else 'missing_coordinates' if ident in rows and rows[ident]['release_date'] else 'unconfirmed_date' if ident in rows else 'not_listed'})

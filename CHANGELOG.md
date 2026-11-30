@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.21.5"></a>
+## v1.21.5 · AA v5.0.2 与 GLM-5.4 旗舰更新 · 2026-11-30
+<!-- release-tag:unpublished -->
+<!-- public-title:en: AA v5.0.2 and the GLM-5.4 flagship -->
+<!-- release-summary:zh:start -->
+- 更新 AA 全量 769 个来源配置：2026 年 386 个，137 可绘、249 缺坐标；保留 Arena 已审快照与真实日期。
+- 标明 v5.0.2 重新评分口径，保留 GLM-5.3-Flash 更名配置的原链接。
+- 旗舰系列更新为 GLM-5.4，未收录的坐标不借用旧型号；明确 Google 优惠价与 12 月 1 日参考价差异。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Refresh all 769 AA source configurations: 386 released in 2026, with 137 plotted and 249 missing coordinates; retain the reviewed Arena snapshot and its dates.
+- Explain v5.0.2 regrading and preserve the existing identifier for the renamed GLM-5.3-Flash configuration.
+- Select GLM-5.4 as the flagship without borrowing older-model coordinates, and distinguish Google's introductory pricing from December 1 reference rates.
+<!-- release-summary:en:end -->
+
+REQ-7 兼容内容与导入维护 patch；自 v1.21.0 后累计修改仍属内容、资源与兼容修复，未新增模块或主要流程，无迁移。本批本地准备，正式站点返回 402／DEPLOYMENT_DISABLED，部署与线上验收尚未完成。实际检查见[验收](docs/validation/2026-11-30-model-landscape.md)。
+
 <a id="v1.21.4"></a>
 ## v1.21.4 · Claude 企业报表分享图与 GPT 对话回放图解 · 2026-11-28
 <!-- release-tag:unpublished -->
