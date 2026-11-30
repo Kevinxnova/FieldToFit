@@ -24,7 +24,7 @@ For researchers, engineers, graduate students, students and AI application devel
 
 | Entry | What it provides | Where to start |
 | --- | --- | --- |
-| For you | AI Daily, recent developments, information cards, selected technical reports and analysis, the Codex log, AA / Arena capability and pricing, and five ongoing-watch categories | v1.11.0 is deployed with seven previews leading to complete sections or items and return-position restoration; production direct reads passed, with browser interaction rechecks pending |
+| For you | AI Daily, recent developments, information cards, selected technical reports and analysis, AI science research, the Codex log, AA / Arena capability and pricing, and five ongoing-watch categories | v1.11.0 is deployed with seven previews leading to complete sections or items and return-position restoration; production direct reads passed, with browser interaction rechecks pending |
 | For your AI | The same published materials through MCP / API, source-text continuation, revision history and bundles | Connect your AI using the MCP address, or download materials to give it |
 | FieldToFit Community | Community purpose, developer submissions and ways to contribute | Submit a project, recommend or correct resources, or help with development |
 
@@ -38,16 +38,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.21.6](CHANGELOG.md#v1.21.6)** · Release tag not yet published
+**Current source version: [v1.22.0](CHANGELOG.md#v1.22.0)** · [fieldtofit-v1.22.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.22.0)
 <!-- current-version:end -->
 
 Source and deployed versions are verified separately; see this release's [validation and deployment evidence](docs/validation/README.md) for website status.
 
 <!-- latest-summary:start -->
-- Register corrected bilingual share images for Qwen4-Max Preview retirement.
-- Associate both image hashes with the revised card.
-- Add a chart of Copilot use and pull request counts.
-- Allow longer uploads for atomic publication batches while preserving revision checks and a single commit.
+- For you previews the three latest reviewed studies after selected technical reports. Filter the full timeline by discipline and institution.
+- Study details explain contributions, methods, verification and limitations, with links to original evidence and reviewed predecessors.
+- For your AI offers weekly research briefs, predecessor lookup and incremental tracking of additions, corrections and withdrawals.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).

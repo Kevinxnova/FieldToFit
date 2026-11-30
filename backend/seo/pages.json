@@ -153,6 +153,11 @@
       "Explore complete model, tool, agent, skill and harness dossiers and related events."
     ]
   },
+  "/for-you/ai-science": {
+    "title": ["AI科学研究 · FieldToFit", "AI science research · FieldToFit"],
+    "heading": ["AI科学研究", "AI science research"],
+    "description": ["阅读数学和物理研究的结果、适用条件与原始证据。", "Explore mathematics and physics results, their conditions and original evidence."]
+  },
   "/for-you/openai": {
     "title": [
       "OpenAI 更新 · FieldToFit",

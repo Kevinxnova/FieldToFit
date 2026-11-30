@@ -1,3 +1,4 @@
+import { ScienceList } from '../components/workspace/ScienceResearch';
 import { CompanyUpdatesHome, HistoricalTopics } from '../components/workspace/CompanyUpdates';
 import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from '@fieldtofit/locale/router';
@@ -56,6 +57,7 @@ function Home(){
       </section>
       {data?<HotCardHighlights items={selected(data.home_preview?.hot_cards)}/>:<section className="home-section"><PreviewHeading id="hot-information-cards" title={pick('热点信息卡','Information cards')} to="/for-you/hot-cards" action={pick('全部热点','All information cards')}/></section>}
       {data?<MapCards items={selected(data.home_preview?.reports)} selection={data.news.report_selection} home/>:<section className="home-section"><PreviewHeading id="technical-evolution-maps" title={pick('技术报告精选&分析','Selected Technical Reports & Analysis')} to="/maps" action={pick('全部精选','All reports')}/></section>}
+      <section className="home-section"><PreviewHeading id="ai-science" title={pick('AI科学研究','AI science research')} to="/for-you/ai-science" action={pick('查看全部研究','All research')}/>{data&&<ScienceList items={selected(data.home_preview?.ai_science)}/>}</section>
       <Suspense fallback={<p role="status">{pick('载入大模型专题…','Loading LLM topic…')}</p>}><EvolutionHome/></Suspense>
       {(['openai','anthropic'] as const).map(company=><CompanyUpdatesHome key={company} company={company} items={selected(data?.home_preview?.companies?.[company])} ready={!!data}/>)}
       <HistoricalTopics total={data?.home_preview?.codex_total}/>

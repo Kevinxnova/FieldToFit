@@ -94,7 +94,7 @@ def published_dates_query():
     fields = ('state','name','organization','title','summary','introduction','type',
               'source_published_at','event_date','checked_at','interpretation','blocks',
               'sources','related','note','editor','highlight','attention','origin',
-              'submission','reading_materials','aliases','source_reading','technical_map','hot_card','publication.updated_at')
+              'submission','reading_materials','aliases','source_reading','ai_science','technical_map','hot_card','publication.updated_at')
     projection = 'json_array(' + ','.join("json_extract(snapshot,'$."+key+"')" for key in fields) + ')'
     return f"""WITH revisions AS (
         SELECT kind,item_id,action,created_at,{projection} body,
@@ -235,7 +235,7 @@ def page(path, dist):
         return redirect(prefix+path.rstrip('/'), 308)
     if path not in PAGES and path != '/maps' and not DETAIL.fullmatch(path):
         return None
-    if (path == '/for-you' and not request.args.get('object')) or path in ('/for-you/news','/for-you/hot-cards','/for-you/codex','/for-you/models','/for-you/watch','/for-you/openai','/for-you/anthropic'):
+    if (path == '/for-you' and not request.args.get('object')) or path in ('/for-you/news','/for-you/hot-cards','/for-you/codex','/for-you/models','/for-you/watch','/for-you/openai','/for-you/anthropic','/for-you/ai-science'):
         from backend.seo.for_you import page as for_you_page
         return for_you_page(path, dist, english)
     try:

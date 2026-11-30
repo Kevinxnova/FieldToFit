@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 from flask import request, render_template
 from backend.knowledge.platform import PlatformError
 
-SECTIONS = {'news':'recent-news', 'hot-cards':'hot-information-cards', 'codex':'news-codex-28-days', 'models':'model-landscape', 'watch':'resource-dossiers', 'openai':'openai-updates', 'anthropic':'anthropic-updates'}
+SECTIONS = {'ai-science':'ai-science', 'news':'recent-news', 'hot-cards':'hot-information-cards', 'codex':'news-codex-28-days', 'models':'model-landscape', 'watch':'resource-dossiers', 'openai':'openai-updates', 'anthropic':'anthropic-updates'}
 
 
 def news_archive(items, args, hot_cards=False):

@@ -1,36 +1,34 @@
 {
-  "version": "1.21.6",
-  "revision": "e7d5a87ba7a66114b5c8c748a856280c30dbbf05462e355d0bd882bb4e7f2bc3",
+  "version": "1.22.0",
+  "revision": "14ce7715e4b834881442de46f8f16e5e6f4558d2cae3b60013d35751df81e0de",
   "items": [
     {
-      "version": "1.21.6",
+      "version": "1.22.0",
       "date": "2026-11-30",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "Qwen 预览退役更正与 Copilot 使用研究配图",
+          "title": "AI科学研究专题与 Agent 续读",
           "highlights": [
-            "登记 Qwen4-Max 预览退役更正卡的双语分享图。",
-            "更新分享图对应的卡片修订与文件指纹。",
-            "增加 Copilot 使用频率与拉取请求数的研究图解。",
-            "为大型原子发布批次延长上传时限，继续使用原修订核对与单事务提交。"
+            "For you 在技术报告精选&分析后展示最近三条已审研究，完整专题支持学科和机构筛选。",
+            "研究详情提供分工、方法、验证、适用条件、原始证据和已核实的前作。",
+            "For your AI 提供近七日简报、前作追溯和增量跟踪，Agent 可按专题接收新增、更正与撤回。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Qwen preview retirement correction and Copilot research figure",
+          "title": "AI science research and agent checkpoints",
           "highlights": [
-            "Register corrected bilingual share images for Qwen4-Max Preview retirement.",
-            "Associate both image hashes with the revised card.",
-            "Add a chart of Copilot use and pull request counts.",
-            "Allow longer uploads for atomic publication batches while preserving revision checks and a single commit."
+            "For you previews the three latest reviewed studies after selected technical reports. Filter the full timeline by discipline and institution.",
+            "Study details explain contributions, methods, verification and limitations, with links to original evidence and reviewed predecessors.",
+            "For your AI offers weekly research briefs, predecessor lookup and incremental tracking of additions, corrections and withdrawals."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.21.6"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.0"
     },
     {
       "version": "1.21.1",

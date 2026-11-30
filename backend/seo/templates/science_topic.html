@@ -1,0 +1,11 @@
+<section id="ai-science">
+{% if view=='home' %}<h2>{{ 'AI science research' if english else 'AI科学研究' }}</h2>{% else %}
+<form method="get"><label>{{ 'Field' if english else '学科' }}
+<select name="field">{% for key,zh,en in [('','全部学科','All fields'),('math','数学','Mathematics'),('physics','物理','Physics')] %}<option value="{{ key }}" {% if request.args.get('field','')==key %}selected{% endif %}>{{ en if english else zh }}</option>{% endfor %}</select></label>
+<label>{{ 'Institution' if english else '机构' }} <select name="org">{% for name in ['','OpenAI','Anthropic','Google DeepMind'] %}<option value="{{ name }}" {% if request.args.get('org','')==name %}selected{% endif %}>{{ name or ('All institutions' if english else '全部机构') }}</option>{% endfor %}</select></label><button>{{ 'Apply' if english else '筛选' }}</button></form>{% endif %}
+{% for id in studies if view=='home' or ((not request.args.get('field') or items[id].ai_science.field==request.args.field) and (not request.args.get('org') or items[id].organization==request.args.org)) %}
+{% set item=items[id] %}<article><small>{{ item.source_published_at }} · {{ item.organization }} · {{ ('Mathematics' if english else '数学') if item.ai_science.field=='math' else ('Physics' if english else '物理') }}</small>
+<h3><a href="/news/{{ id }}">{{ item.title }}</a></h3><p>{{ item.summary }}</p>
+{% if item.ai_science.previous_id %}<a href="/news/{{ item.ai_science.previous_id }}">{{ 'Previous study' if english else '相关前作' }} · {{ item.ai_science.previous_id }}</a>{% endif %}</article>
+{% else %}<p>{{ 'No matching published studies.' if english else '暂无匹配的已发布研究。' }}</p>{% endfor %}
+{% if view=='home' %}{{ section_link('ai-science','查看全部研究','All research') }}{% endif %}</section>

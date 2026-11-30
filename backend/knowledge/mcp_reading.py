@@ -112,6 +112,8 @@ def present(name, args, data, control):
                      'response_mode': 'chunk', 'max_characters': 4000}
         # Maps have per-report revisions, whereas news/watch use a collection revision.
         revision = item.get('revision') if name == 'curated_maps' else data.get('revision')
+        if args.get('topic') == 'ai-science':
+            read_args['topic'] = 'ai-science'
         if revision:
             read_args['revision'] = revision
         entry = {'id': item['id'], 'title': str(item.get('title') or item.get('name', ''))[:200],
@@ -119,6 +121,13 @@ def present(name, args, data, control):
                  'summary_is_excerpt': True, 'revision': revision,
                  'checked_at': item.get('checked_at') or data.get('reviewed_at'),
                  'reading': {'tool': name, 'arguments': read_args}}
+        if args.get('topic') == 'ai-science':
+            from backend.seo import ORIGIN
+            science = item['ai_science']
+            entry.update(field=science['field'], organization=item['organization'],
+                         source_published_at=item['source_published_at'], previous_id=science['previous_id'],
+                         source_url=next(source['url'] for source in item['sources'] if source['id']==science['source_id']),
+                         detail_url=ORIGIN+('/en' if args.get('lang')=='en' else '')+'/news/'+item['id'])
         if item.get('company_update'):
             entry['company_update'] = item['company_update']
         # A summary explicitly links the complete entry; source URLs are never truncated.

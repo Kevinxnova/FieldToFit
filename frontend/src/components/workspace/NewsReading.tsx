@@ -1,3 +1,4 @@
+import { ScienceDetail } from './ScienceResearch';
 import {SourceReading,type OriginalReading} from './SourceReading';
 import { readComplete } from '../../api/reading';
 import { HotCardReading, type HotCard } from './HotCards';
@@ -17,6 +18,7 @@ import { SourcePosts } from './SourcePostCard';
 export type CompanyUpdate = {company:'openai'|'anthropic';date:string;display_time:string;date_precision:string;products:string[];announced_at:string|null};
 export type CompanyTopic = {company:string;start_date:string;total:number;ids:string[];months:string[];products:string[]};
 export type NewsItem = {
+  ai_science?:{field:'math'|'physics';question:string;contribution:string;method:string;verification:string;limits:string;status:string;source_id:string;locator:string;previous_id:string};
   source_reading?:OriginalReading;company_update?:CompanyUpdate;
   reading_summary?:boolean;hot_card?:HotCard;codex_28_days?:CodexEvent;technical_map?:TechnicalMap;
   maintenance?:Maintenance;materials?:ReadingMaterial[];materials_revision?:string;
@@ -52,6 +54,7 @@ export function NewsReading({ data, loading, error, reload, previewBodies, stand
       {item.hot_card&&<HotCardReading item={item} preview={!!previewBodies}/>}
       <>{item.media&&<ReviewedImage media={item.media} lead/>}</><p className="news-meta">{item.id} · {item.organization} · {item.source_published_at ? pick('来源发布 ', 'Source date ') + item.source_published_at : pick('首次发布日期待核实', 'First release date unconfirmed')}</p>
       {!standalone && <h4><Link to={contentPath(item.id)}>{item.title}</Link></h4>}<ContentExposure id={item.id}>{!item.source_reading&&<p>{item.summary}</p>}</ContentExposure>
+      {item.ai_science&&<ScienceDetail item={item}/>}
       {item.source_reading?<SourceReading value={item.source_reading} sources={item.sources}/>:<div className="news-editorial"><h5>{pick('FieldToFit 解读','FieldToFit notes')}</h5>
         <ul className="news-points">{item.interpretation.slice(0,2).map((point,i)=><NewsPoint key={i} point={point} sources={item.sources}/>)}</ul>
         <details data-auto-expand open={standalone || undefined}><summary>{pick('更多解读与关联资料','More notes and related materials')}</summary>

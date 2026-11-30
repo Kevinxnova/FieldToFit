@@ -4,9 +4,26 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.0"></a>
+## v1.22.0 · AI科学研究专题与 Agent 续读 · 2026-11-30
+<!-- public-title:en: AI science research and agent checkpoints -->
+<!-- release-summary:zh:start -->
+- For you 在技术报告精选&分析后展示最近三条已审研究，完整专题支持学科和机构筛选。
+- 研究详情提供分工、方法、验证、适用条件、原始证据和已核实的前作。
+- For your AI 提供近七日简报、前作追溯和增量跟踪，Agent 可按专题接收新增、更正与撤回。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- For you previews the three latest reviewed studies after selected technical reports. Filter the full timeline by discipline and institution.
+- Study details explain contributions, methods, verification and limitations, with links to original evidence and reviewed predecessors.
+- For your AI offers weekly research briefs, predecessor lookup and incremental tracking of additions, corrections and withdrawals.
+<!-- release-summary:en:end -->
+
+[REQ-27 与验收](FieldToFit-PM.md#req-27)。专题复用现有新闻修订、审核与只读 MCP，新增可选参数，无数据库迁移。首批科研内容按选题逐项审批。
+
 <a id="v1.21.6"></a>
 ## v1.21.6 · Qwen 预览退役更正与 Copilot 使用研究配图 · 2026-11-30
 <!-- release-tag:unpublished -->
+<!-- site-deployed:2026-11-30 -->
 <!-- public-title:en: Qwen preview retirement correction and Copilot research figure -->
 <!-- release-summary:zh:start -->
 - 登记 Qwen4-Max 预览退役更正卡的双语分享图。

@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 
-VIEWS = ('full', 'home', 'news', 'watch', 'models', 'hot-cards', 'codex', 'openai', 'anthropic')
+VIEWS = ('full', 'home', 'news', 'watch', 'models', 'hot-cards', 'codex', 'openai', 'anthropic', 'ai-science')
 
 
 def event_date(item):
@@ -47,6 +47,7 @@ def project(data, view):
     items = news['items']
     from backend.knowledge.company_updates import projection as company_projection, ordered
     news['company_topics'] = company_projection(items)
+    from backend.knowledge.ai_science import ordered as science_ordered
     if view == 'home':
         highlights = [i['id'] for i in items if i.get('highlight')][:3]
         from backend.knowledge.hot_cards import selected
@@ -66,13 +67,14 @@ def project(data, view):
                     recent[relation['id']] = {'watch_id': relation['id'], 'news_id': item['id'], 'date': event_date(item)}
         events = list(recent.values())[:3]
         company_ids = {key: [i['id'] for i in ordered(items, key)[:10]] for key in ('openai', 'anthropic')}
-        ids = set(sum(company_ids.values(), []) + highlights+reports+[i['id'] for i in hot+logs]+[e['news_id'] for e in events])
+        science_ids = [i["id"] for i in science_ordered(items)[:3]]
+        ids = set(science_ids + sum(company_ids.values(), []) + highlights+reports+[i['id'] for i in hot+logs]+[e['news_id'] for e in events])
         news['items'] = [i for i in items if i['id'] in ids]
-        data['home_preview'] = {'companies': company_ids, 'codex_total': news.get('codex_progress', {}).get('total', 0), 'highlights':highlights, 'hot_cards':[i['id'] for i in hot], 'reports':reports, 'codex':[i['id'] for i in logs], 'watch_events':events}
+        data['home_preview'] = {'ai_science':science_ids, 'companies': company_ids, 'codex_total': news.get('codex_progress', {}).get('total', 0), 'highlights':highlights, 'hot_cards':[i['id'] for i in hot], 'reports':reports, 'codex':[i['id'] for i in logs], 'watch_events':events}
         data['chart_previews'] = [chart_preview(s) for s in data['charts']['sources']]
         watch['items'] = [{k:i[k] for k in ('id','name','type','introduction','checked_at')} for e in events for i in [by_id[e['watch_id']]]]
         # Only metadata used by the preview components crosses this boundary.
-        keep = ('id','name','organization','title','summary','source_published_at','event_date','checked_at','highlight','media','publication','hot_card','technical_map','codex_28_days','company_update')
+        keep = ('id','name','organization','title','summary','source_published_at','event_date','checked_at','highlight','media','publication','hot_card','technical_map','codex_28_days','company_update','ai_science')
         for index, item in enumerate(news['items']):
             small = {k:item[k] for k in keep if k in item}
             small.update(interpretation=[], related=[], sources=[])
@@ -88,6 +90,9 @@ def project(data, view):
         news['items'] = ordered(items, view)
         news['total'] = len(news['items'])
         news['company_topics'] = company_projection(news['items'])
+    elif view == 'ai-science':
+        news['items'] = science_ordered(items)
+        news['total'] = len(news['items'])
     elif view == 'codex':
         news['items'] = [i for i in items if i.get('codex_28_days')]
     elif view == 'hot-cards':

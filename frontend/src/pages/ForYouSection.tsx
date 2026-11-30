@@ -13,8 +13,11 @@ import { useWorkspace } from '../components/workspace/UI';
 import { ReadingLoadState } from './ForYouHome';
 import './for-you-preview.css';
 
-export type ForYouSectionName='news'|'hot-cards'|'codex'|'models'|'watch'|'openai'|'anthropic';
+import { ScienceList } from '../components/workspace/ScienceResearch';
+
+export type ForYouSectionName='news'|'hot-cards'|'codex'|'models'|'watch'|'openai'|'anthropic'|'ai-science';
 const sections:Record<ForYouSectionName,{title:[string,string];anchor:string}>={
+  'ai-science':{title:['AI科学研究','AI science research'],anchor:'ai-science'},
   openai:{title:['OpenAI 更新','OpenAI updates'],anchor:'openai-updates'},
   anthropic:{title:['Anthropic 更新','Anthropic updates'],anchor:'anthropic-updates'},
   news:{title:['近期动态','Recent developments'],anchor:'recent-news'},
@@ -40,6 +43,7 @@ export function ForYouSection({section}:{section:ForYouSectionName}){
     {data&&<>
       {(section==='openai'||section==='anthropic')&&<CompanyUpdatesPage company={section} data={data.news}/>}
 
+      {section==='ai-science'&&<ScienceList items={data.news.items} archive/>}
       {section==='models'&&<ModelLandscape previewData={data.charts}/>}
       {(section==='news'||section==='hot-cards')&&<><NewsIndex data={data.news} loading={result.loading} error={result.error} reload={result.reload} topics={false} hotCards={section==='hot-cards'}/><nav className="section-links" aria-label={pick('相关专题','Related sections')}><Link to="/for-you/hot-cards">{pick('热点信息卡','Information cards')}</Link><Link to="/maps">{pick('技术报告精选&分析','Reports & analysis')}</Link><Link to="/for-you/codex">{pick('Codex 28天进化日志','Codex: 28 Days of Progress')}</Link></nav></>}
       {section==='codex'&&(data.news.codex_progress?.days.length?<CodexProgress data={data.news}/>:<p className="section-empty">{pick('暂无已审日志。','No reviewed log entries yet.')}</p>)}

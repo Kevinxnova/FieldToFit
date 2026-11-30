@@ -25,3 +25,6 @@
 <p>{{ 'The interactive service check performs initialization and a real bounded read. Successful connection alone does not pass the reading check.' if english else '交互页面的服务检查会完成初始化和一次有界真实读取；只连通但读取失败不会显示通过。' }}</p>
 <pre>{"name":"curated_news","arguments":{"response_mode":"summary","page_size":3}}</pre>
 <p>{{ 'Follow each reading for full chunks; pass next_cursor as response_cursor, concatenate text by offset and verify content_hash before treating it as complete.' if english else '按每项reading分段读取，将next_cursor传为response_cursor；按offset拼接text并核对content_hash后才是完整结果。' }}</p></section>
+<section id="ai-science-agent"><h3>{{ 'Track AI science research' if english else '追踪 AI科学研究' }}</h3>
+<p>{{ 'Use curated_news with topic=ai-science and since for original release dates. Follow previous_id for earlier work. With curated_changes scope=ai-science, finish every page before saving resume_cursor. Schedule polling in your client.' if english else '近七日简报用 curated_news 指定 topic=ai-science 与起始日期 since。沿 previous_id 读取前作。持续跟踪用 curated_changes 指定 scope=ai-science，完成每页后保存末页 resume_cursor，由客户端安排续读。' }}</p>
+<a href="/for-you/ai-science">{{ 'Browse research' if english else '查看研究专题' }}</a></section>

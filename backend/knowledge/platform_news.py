@@ -17,6 +17,10 @@ NEWS_CATEGORIES = ('model', 'agent', 'tool', 'skill', 'harness', 'research', 'in
 def reading_fields(item):
     """Optional reviewed media; nothing is scraped or fetched during publication."""
     result = {}
+    from backend.knowledge.ai_science import metadata as science_metadata
+    science = science_metadata(item)
+    if science:
+        result["ai_science"] = science
     from backend.knowledge.source_reading import metadata as source_metadata
     original = source_metadata(item)
     if original:
@@ -145,10 +149,12 @@ def validate(data):
     return data
 
 
-def news(q='', id='', revision='', _data=None, company=''):
+def news(q='', id='', revision='', _data=None, company='', topic='', since=''):
     from backend.knowledge.company_updates import metadata as company_metadata, projection as company_projection, COMPANIES
     if company and company not in COMPANIES:
         raise PlatformError('Unknown company topic', 'invalid_company', 400)
+    if topic not in ('', 'ai-science') or (since and not topic):
+        raise PlatformError('Use topic=ai-science for research date filters')
     requested_id=id
     if id and _data is None:
         from backend.knowledge.stewardship import resolve
@@ -182,15 +188,21 @@ def news(q='', id='', revision='', _data=None, company=''):
         from backend.knowledge.content_materials import manifest
         obj.update(manifest(item))
         published.append(obj)
+    from backend.knowledge.ai_science import ordered as science_ordered
+    science_ids = {i['id'] for i in science_ordered(published)}
+    for obj in published:
+        science = obj.get('ai_science')
+        if science and science['previous_id'] not in science_ids:
+            science['previous_id'] = ''
     from backend.knowledge.report_selection import selection
     report_selection = selection(published)
     from backend.knowledge.hot_cards import selection as card_selection
     hot_card_selection = card_selection(published)
     from backend.knowledge.codex_progress import projection
-    topic = projection(published)
+    codex_projection = projection(published)
     from backend.knowledge.locale import review_fingerprint
     translations={i['id']:review_fingerprint(i) for i in data['items'] if i['state']=='published' and review_fingerprint(i)}
-    fingerprint = hashlib.sha256(json.dumps({'items': published, 'report_selection': report_selection, 'hot_card_selection': hot_card_selection, 'codex_progress': topic, **({'english':translations} if translations else {}), **{k: data[k] for k in ('schema_version', 'edition', 'title', 'reviewed_at')}}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    fingerprint = hashlib.sha256(json.dumps({'items': published, 'report_selection': report_selection, 'hot_card_selection': hot_card_selection, 'codex_progress': codex_projection, **({'english':translations} if translations else {}), **{k: data[k] for k in ('schema_version', 'edition', 'title', 'reviewed_at')}}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     if revision and revision != fingerprint:
         raise PlatformError('News revision changed; read the current collection', 'news_revision_changed', 409)
     from backend.knowledge.locale import searchable
@@ -199,9 +211,14 @@ def news(q='', id='', revision='', _data=None, company=''):
     if company:
         from backend.knowledge.company_updates import ordered
         entries = ordered(entries, company)
+    if topic:
+        entries = science_ordered(entries, since)
     if id and not entries:
         raise PlatformError('News item not found or withdrawn', 'not_found', 404)
     from backend.knowledge.stewardship import decorate
+    if topic == 'ai-science':
+        return {'schema_version':data['schema_version'], 'topic':topic, 'revision':fingerprint,
+                'total':len(entries), 'items':entries if _data is not None else decorate(entries)}
     return {'schema_version': data['schema_version'], 'edition': data['edition'], 'title': data['title'],
             'reviewed_at': data['reviewed_at'], 'revision': fingerprint, 'total': len(entries),
             'scope': 'reviewed release news; source links and optional reviewed materials have explicit coverage; source_reading contains attributed excerpts and labelled translations; legacy interpretation is FieldToFit editorial',

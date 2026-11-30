@@ -126,7 +126,7 @@ def safety(raw, dep):
             en = item.get('translations', {}).get('en', {})
             fingerprint = source_hash(kind, item)
             translated = (en.get('state') == 'reviewed' and en.get('source_hash') == fingerprint) or (not en and fingerprint in baseline().get(kind+':'+item['id'], []))
-            values.append([item['id'], translated, [(m['id'], m['url'], m['coverage']) for m in item.get('reading_materials', [])], [key for key in ('technical_map','hot_card') if item.get(key)]])
+            values.append([item['id'], translated, [(m['id'], m['url'], m['coverage']) for m in item.get('reading_materials', [])], [key for key in ('technical_map','hot_card','ai_science') if item.get(key)]])
     return {'items': values, 'aliases': dep.get('fieldtofit_steward_aliases', []),
             'daily': [row['day'] for row in dep.get('daily', [])]}
 

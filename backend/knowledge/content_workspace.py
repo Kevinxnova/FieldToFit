@@ -298,7 +298,7 @@ def composed(kind, ident, content, db, withdraw=False, card_receipt=None):
             item.pop('publication', None)
             if previous and previous.get('publication'):
                 item['publication'] = copy.deepcopy(previous['publication'])
-            public_changes = ('name','organization','title','summary','source_published_at','event_date','interpretation','sources','related','note','editor','highlight','reading_materials','media','category','codex_28_days','technical_map','hot_card','source_reading','state')
+            public_changes = ('name','organization','title','summary','source_published_at','event_date','interpretation','sources','related','note','editor','highlight','reading_materials','media','category','codex_28_days','technical_map','hot_card','source_reading','ai_science','state')
             def comparable(x):
                 from backend.knowledge.codex_progress import metadata
                 from backend.knowledge.technical_maps import metadata as map_metadata
@@ -342,6 +342,22 @@ def gate(kind, ident, item, data):
     if kind=='news':
         from backend.knowledge.platform_news import validate
         from backend.knowledge.technical_maps import metadata as map_metadata
+        science = item.get('ai_science')
+        if science:
+            from backend.knowledge.ai_science import ordered
+            if not isinstance(science, dict) or (item.get('source_published_at') or '') > today():
+                fail('科研条目需要有效的来源和日期')
+            prior = science.get('previous_id')
+            if prior:
+                studies = {entry['id']:entry for entry in ordered([i for i in data['items'] if i['state']=='published'])}
+                if prior not in studies or studies[prior]['source_published_at'] > (item.get('source_published_at') or ''):
+                    fail('前作须为已发表且日期不晚于本条的研究')
+                visited = {ident}
+                while prior in studies:
+                    if prior in visited:
+                        fail('前作关联不能形成循环')
+                    visited.add(prior)
+                    prior = studies[prior]['ai_science'].get('previous_id')
         map_metadata(item, enforce_dates=True)
         from backend.knowledge.hot_cards import metadata as card_metadata
         card_metadata(item, enforce_assets=True)
