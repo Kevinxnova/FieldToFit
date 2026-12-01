@@ -2476,5 +2476,21 @@
     ],
     "version": "Authors’ November 2026 manuscript · ICSE 2027",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/dmtp-first-token-and-serving-throughput-method.png": {
+    "sha256": "39ebb11c2766fa7a4857f891047fdfb76fa5b5ebc1d61adc28eec9a68261a884",
+    "source_urls": [
+      "https://arxiv.org/html/2611.37561v1"
+    ],
+    "version": "arXiv:2611.37561v1",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/dmtp-first-token-and-serving-throughput-serving.png": {
+    "sha256": "585984f50588e9e434b8a559b7153893cd5e2b6ccf6764dc62dab26d12da6a06",
+    "source_urls": [
+      "https://arxiv.org/html/2611.37561v1"
+    ],
+    "version": "arXiv:2611.37561v1",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

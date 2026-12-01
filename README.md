@@ -38,15 +38,15 @@ v1.6.0 源码新增无需账号的本机关注清单及私有访问统计；浏�
 ## 当前版本与本版更新
 
 <!-- current-version:start -->
-**当前源码版本：[v1.22.0](CHANGELOG.md#v1.22.0)** · [fieldtofit-v1.22.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.22.0)
+**当前源码版本：[v1.22.1](CHANGELOG.md#v1.22.1)** · 尚未推送发布标签
 <!-- current-version:end -->
 
 源码版本与网站运行版本分别核验；网站部署状态见[本版验收](docs/validation/README.md)。
 
 <!-- latest-summary:start -->
-- For you 在技术报告精选&分析后展示最近三条已审研究，完整专题支持学科和机构筛选。
-- 研究详情提供分工、方法、验证、适用条件、原始证据和已核实的前作。
-- For your AI 提供近七日简报、前作追溯和增量跟踪，Agent 可按专题接收新增、更正与撤回。
+- 为 D-298 登记中英文更正图，说明快速模式移除后的两条迁移路径。
+- 为 DMTP 报告绘制首个候选与并行续写的分工图。
+- 按论文表 8 重绘五档并发下的长上下文服务吞吐。
 <!-- latest-summary:end -->
 
 REQ-23全站英文已正式上线v1.8.27：稳定 `/en` 地址、界面、119条动态、51项档案、5篇报告与可读历史、英文取材及双语审核；切换等待或失败不显示或导出上一语言资料。REQ-19／REQ-10差异处置沿用已上线行为，原公开内容、私密草稿及历史保留。实际验证与待验范围见[英文验收](docs/validation/2026-10-11-complete-english.md)，后续维护见[双语指南](docs/guides/english-content.md)。

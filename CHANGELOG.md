@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.1"></a>
+## v1.22.1 · Opus 4.8 更正卡与 DMTP 推理吞吐图解 · 2026-12-01
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Opus 4.8 fast mode correction and DMTP serving figures -->
+<!-- release-summary:zh:start -->
+- 为 D-298 登记中英文更正图，说明快速模式移除后的两条迁移路径。
+- 为 DMTP 报告绘制首个候选与并行续写的分工图。
+- 按论文表 8 重绘五档并发下的长上下文服务吞吐。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Register corrected Chinese and English images for D-298 covering both migration options after fast mode removal.
+- Illustrate the division of work between the initial candidate and parallel continuation in DMTP.
+- Redraw long-context serving throughput at five concurrency caps using the paper’s Table 8.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批仅更新公开图片和资源登记。
+
 <a id="v1.22.0"></a>
 ## v1.22.0 · AI科学研究专题与 Agent 续读 · 2026-11-30
 <!-- public-title:en: AI science research and agent checkpoints -->

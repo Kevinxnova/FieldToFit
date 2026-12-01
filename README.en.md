@@ -38,15 +38,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.22.0](CHANGELOG.md#v1.22.0)** · [fieldtofit-v1.22.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.22.0)
+**Current source version: [v1.22.1](CHANGELOG.md#v1.22.1)** · Release tag not yet published
 <!-- current-version:end -->
 
 Source and deployed versions are verified separately; see this release's [validation and deployment evidence](docs/validation/README.md) for website status.
 
 <!-- latest-summary:start -->
-- For you previews the three latest reviewed studies after selected technical reports. Filter the full timeline by discipline and institution.
-- Study details explain contributions, methods, verification and limitations, with links to original evidence and reviewed predecessors.
-- For your AI offers weekly research briefs, predecessor lookup and incremental tracking of additions, corrections and withdrawals.
+- Register corrected Chinese and English images for D-298 covering both migration options after fast mode removal.
+- Illustrate the division of work between the initial candidate and parallel continuation in DMTP.
+- Redraw long-context serving throughput at five concurrency caps using the paper’s Table 8.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).
