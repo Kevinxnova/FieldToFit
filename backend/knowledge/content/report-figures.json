@@ -2492,5 +2492,21 @@
     ],
     "version": "arXiv:2611.37561v1",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/basersi-visual-reasoning-after-harness-removal-method.png": {
+    "sha256": "8366c27e2b3bb791fb715cab593c94074e81e4303b6bef532b11f85eb3184ce4",
+    "source_urls": [
+      "https://arxiv.org/html/2611.24578v1"
+    ],
+    "version": "arXiv:2611.24578v1",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/basersi-visual-reasoning-after-harness-removal-accuracy.png": {
+    "sha256": "93865773e2ac7c102cf8e67e5b4fc4272dc2979581e32f934cac0b1172cb8464",
+    "source_urls": [
+      "https://arxiv.org/html/2611.24578v1"
+    ],
+    "version": "arXiv:2611.24578v1",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

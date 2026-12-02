@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.2"></a>
+## v1.22.2 · Apple Watch 授权说明与 BaseRSI 视觉推理图解 · 2026-12-02
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Apple Watch approvals and BaseRSI visual reasoning figures -->
+<!-- release-summary:zh:start -->
+- 登记 Claude for Apple Watch 中英文分享图，说明配对、独立联网与跨设备工具授权。
+- 为 BaseRSI 报告重绘权重编辑流程与同分布、留出基准的平均准确率。
+- 在分享图中嵌入对应语言的正式详情二维码。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Register Chinese and English cards covering pairing, independent connectivity and tool approvals on Apple Watch.
+- Illustrate the BaseRSI editing process and compare mean accuracy on in-distribution and held-out benchmarks.
+- Link each QR code to the matching language edition of the card.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批仅更新公开展示资源及其清单。
+
 <a id="v1.22.1"></a>
 ## v1.22.1 · Opus 4.8 更正卡与 DMTP 推理吞吐图解 · 2026-12-01
 <!-- release-tag:unpublished -->

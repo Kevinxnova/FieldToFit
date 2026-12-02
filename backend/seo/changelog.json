@@ -1,34 +1,34 @@
 {
-  "version": "1.22.1",
-  "revision": "0d77673822eb4d0912be93b6f328d16fc664bfe2b6c3b06b6345c1dfaf9bc7c9",
+  "version": "1.22.2",
+  "revision": "169f78ada420a01dffa6aceaca00ba582d99e7648c70ad8ef2f117f21625fa02",
   "items": [
     {
-      "version": "1.22.1",
-      "date": "2026-12-01",
+      "version": "1.22.2",
+      "date": "2026-12-02",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "Opus 4.8 更正卡与 DMTP 推理吞吐图解",
+          "title": "Apple Watch 授权说明与 BaseRSI 视觉推理图解",
           "highlights": [
-            "为 D-298 登记中英文更正图，说明快速模式移除后的两条迁移路径。",
-            "为 DMTP 报告绘制首个候选与并行续写的分工图。",
-            "按论文表 8 重绘五档并发下的长上下文服务吞吐。"
+            "登记 Claude for Apple Watch 中英文分享图，说明配对、独立联网与跨设备工具授权。",
+            "为 BaseRSI 报告重绘权重编辑流程与同分布、留出基准的平均准确率。",
+            "在分享图中嵌入对应语言的正式详情二维码。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Opus 4.8 fast mode correction and DMTP serving figures",
+          "title": "Apple Watch approvals and BaseRSI visual reasoning figures",
           "highlights": [
-            "Register corrected Chinese and English images for D-298 covering both migration options after fast mode removal.",
-            "Illustrate the division of work between the initial candidate and parallel continuation in DMTP.",
-            "Redraw long-context serving throughput at five concurrency caps using the paper’s Table 8."
+            "Register Chinese and English cards covering pairing, independent connectivity and tool approvals on Apple Watch.",
+            "Illustrate the BaseRSI editing process and compare mean accuracy on in-distribution and held-out benchmarks.",
+            "Link each QR code to the matching language edition of the card."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.1"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.2"
     },
     {
       "version": "1.22.0",
