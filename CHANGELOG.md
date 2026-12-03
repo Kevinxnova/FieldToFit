@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.3"></a>
+## v1.22.3 · Wallet 资格更正与 dots 授权评测图解 · 2026-12-03
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Wallet eligibility and dots authorization evaluations -->
+<!-- release-summary:zh:start -->
+- 更新 ChatGPT Wallet 中英文分享图，补充美国 Plus 用户资格及逐笔确认条件。
+- 为 dots 系统卡重绘消费者和办公授权测试结果。
+- 分享图二维码指向 D-347 的对应语言详情。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Update both Wallet share images with US Plus eligibility and purchase approval requirements.
+- Illustrate consumer and workplace authorization evaluations in the dots system card.
+- Share-image QR codes point to the corresponding language on D-347.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批仅更新公开展示资源及其清单。
+
 <a id="v1.22.2"></a>
 ## v1.22.2 · Apple Watch 授权说明与 BaseRSI 视觉推理图解 · 2026-12-02
 <!-- release-tag:unpublished -->

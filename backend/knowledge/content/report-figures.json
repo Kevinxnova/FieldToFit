@@ -2508,5 +2508,21 @@
     ],
     "version": "arXiv:2611.24578v1",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/dots-plus-consumer-and-workplace-authorizations-method.png": {
+    "sha256": "b5431779acc11910e27f52a43c6fd6b02bd13f7dd40500fe5d13557f8b0e48c8",
+    "source_urls": [
+      "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
+    ],
+    "version": "2026-12-02",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/dots-plus-consumer-and-workplace-authorizations-accuracy.png": {
+    "sha256": "2b168b84f16fa38a4c7ca6292e4c747083e5beca0d47031f236bf9fc82659929",
+    "source_urls": [
+      "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
+    ],
+    "version": "2026-12-02",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }
