@@ -1,34 +1,34 @@
 {
-  "version": "1.22.3",
-  "revision": "a0e92210870766580e836de6b7adbda8704545d2d4b0637611c27948e3b8bb98",
+  "version": "1.22.4",
+  "revision": "665a733370adbfc722805eb36bd2c7c1a8c3d2224feacf5be86ed77e61e04180",
   "items": [
     {
-      "version": "1.22.3",
-      "date": "2026-12-03",
+      "version": "1.22.4",
+      "date": "2026-12-04",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "Wallet 资格更正与 dots 授权评测图解",
+          "title": "美国税款估算与实时翻译延迟",
           "highlights": [
-            "更新 ChatGPT Wallet 中英文分享图，补充美国 Plus 用户资格及逐笔确认条件。",
-            "为 dots 系统卡重绘消费者和办公授权测试结果。",
-            "分享图二维码指向 D-347 的对应语言详情。"
+            "增加 ChatGPT 美国税款估算的双语分享图，说明使用范围和申报边界。",
+            "展示五套实时翻译系统开始说出译文所需的时间。",
+            "对照同一组系统的逐词延迟与翻译质量。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Wallet eligibility and dots authorization evaluations",
+          "title": "US tax estimates and live translation latency",
           "highlights": [
-            "Update both Wallet share images with US Plus eligibility and purchase approval requirements.",
-            "Illustrate consumer and workplace authorization evaluations in the dots system card.",
-            "Share-image QR codes point to the corresponding language on D-347."
+            "Add bilingual Tax Checkup share images covering US eligibility and filing limits.",
+            "Chart the time to first translated speech for five systems.",
+            "Compare word-level lag and translation quality on the same benchmark."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.3"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.4"
     },
     {
       "version": "1.22.0",

@@ -2524,5 +2524,21 @@
     ],
     "version": "2026-12-02",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/gemini-4-live-translate-latency-method.png": {
+    "sha256": "ab4ee72bcb3e286df6b36884cae9bbc1a3a32f95cdd4bfaae9838a970fb99888",
+    "source_urls": [
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf"
+    ],
+    "version": "2026-12",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/gemini-4-live-translate-latency-accuracy.png": {
+    "sha256": "cd5efe56578b02314a1b54e423cf8fd2cbd920dfff5dac9d247daeb23935ce11",
+    "source_urls": [
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf"
+    ],
+    "version": "2026-12",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

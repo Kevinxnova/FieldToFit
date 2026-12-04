@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.4"></a>
+## v1.22.4 · 美国税款估算与实时翻译延迟 · 2026-12-04
+<!-- release-tag:unpublished -->
+<!-- public-title:en: US tax estimates and live translation latency -->
+<!-- release-summary:zh:start -->
+- 增加 ChatGPT 美国税款估算的双语分享图，说明使用范围和申报边界。
+- 展示五套实时翻译系统开始说出译文所需的时间。
+- 对照同一组系统的逐词延迟与翻译质量。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual Tax Checkup share images covering US eligibility and filing limits.
+- Chart the time to first translated speech for five systems.
+- Compare word-level lag and translation quality on the same benchmark.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批仅更新公开展示资源及其清单。
+
 <a id="v1.22.3"></a>
 ## v1.22.3 · Wallet 资格更正与 dots 授权评测图解 · 2026-12-03
 <!-- release-tag:unpublished -->
