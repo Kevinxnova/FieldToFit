@@ -1,34 +1,34 @@
 {
-  "version": "1.22.4",
-  "revision": "665a733370adbfc722805eb36bd2c7c1a8c3d2224feacf5be86ed77e61e04180",
+  "version": "1.22.5",
+  "revision": "48b91f7d0da6e2d594568e902b0077a585eb83ca3d3049fbe75d72699a19c793",
   "items": [
     {
-      "version": "1.22.4",
-      "date": "2026-12-04",
+      "version": "1.22.5",
+      "date": "2026-12-06",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "美国税款估算与实时翻译延迟",
+          "title": "Codex 云端对话与企业推理模型用量",
           "highlights": [
-            "增加 ChatGPT 美国税款估算的双语分享图，说明使用范围和申报边界。",
-            "展示五套实时翻译系统开始说出译文所需的时间。",
-            "对照同一组系统的逐词延迟与翻译质量。"
+            "增加 Codex CLI 0.174.0 云端对话的双语分享图。",
+            "展示企业活跃用户每周推理请求与全部请求的变化。",
+            "对照 19 个部门的基准增益与前沿模型使用份额。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "US tax estimates and live translation latency",
+          "title": "Codex cloud chats and enterprise reasoning usage",
           "highlights": [
-            "Add bilingual Tax Checkup share images covering US eligibility and filing limits.",
-            "Chart the time to first translated speech for five systems.",
-            "Compare word-level lag and translation quality on the same benchmark."
+            "Add bilingual Codex CLI 0.174.0 cloud chat cards.",
+            "Chart weekly requests per active business user.",
+            "Compare benchmark gains and frontier usage across 19 departments."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.4"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.5"
     },
     {
       "version": "1.22.0",

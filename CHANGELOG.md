@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.5"></a>
+## v1.22.5 · Codex 云端对话与企业推理模型用量 · 2026-12-06
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Codex cloud chats and enterprise reasoning usage -->
+<!-- release-summary:zh:start -->
+- 增加 Codex CLI 0.174.0 云端对话的双语分享图。
+- 展示企业活跃用户每周推理请求与全部请求的变化。
+- 对照 19 个部门的基准增益与前沿模型使用份额。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual Codex CLI 0.174.0 cloud chat cards.
+- Chart weekly requests per active business user.
+- Compare benchmark gains and frontier usage across 19 departments.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批仅更新公开展示资源及其清单。
+
 <a id="v1.22.4"></a>
 ## v1.22.4 · 美国税款估算与实时翻译延迟 · 2026-12-04
 <!-- release-tag:unpublished -->

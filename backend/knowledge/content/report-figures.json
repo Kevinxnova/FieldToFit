@@ -2540,5 +2540,21 @@
     ],
     "version": "2026-12",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/enterprise-frontier-reasoning-demand-method.png": {
+    "sha256": "6928f6a1360f954c4e5343148490721cf2d974999a1c2283a90fee35c229d704",
+    "source_urls": [
+      "https://openai.com/index/the-demand-for-frontier-intelligence/"
+    ],
+    "version": "2026-12-02",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/enterprise-frontier-reasoning-demand-accuracy.png": {
+    "sha256": "712ce9dfb8f303198ba11e790b2c005ea13d104b224f267ee0d60340094d1603",
+    "source_urls": [
+      "https://openai.com/index/the-demand-for-frontier-intelligence/"
+    ],
+    "version": "2026-12-02",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }
