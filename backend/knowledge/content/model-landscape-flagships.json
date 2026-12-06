@@ -56,11 +56,11 @@
     },
     {
       "company": "GLM",
-      "evidence_url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "evidence_url": "https://artificialanalysis.ai/models/glm-5-4",
       "family": "GLM-5.4",
       "ids": {
         "arena": null,
-        "artificial-analysis": null
+        "artificial-analysis": "glm-5-4--fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5"
       }
     },
     {
@@ -83,11 +83,11 @@
     },
     {
       "company": "MiniMax",
-      "evidence_url": "https://artificialanalysis.ai/models/minimax-m3",
-      "family": "MiniMax-M3",
+      "evidence_url": "https://artificialanalysis.ai/models/minimax-m4",
+      "family": "MiniMax-M4",
       "ids": {
-        "arena": "minimax-m3",
-        "artificial-analysis": "minimax-m3"
+        "arena": null,
+        "artificial-analysis": "minimax-m4--016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a"
       }
     },
     {
@@ -102,5 +102,5 @@
   ],
   "policy": "FieldToFit 编辑维护的本期旗舰系列名单；每系列每来源一个代表配置，保留来源名称。缺项不替换为旧系列，不代表来源官方旗舰分类。",
   "policy_en": "FieldToFit’s reviewed flagship-series selection, with one representative configuration per source. Original names are retained. Missing entries are not replaced with older series. This is not an official source classification.",
-  "reviewed_at": "2026-11-30"
+  "reviewed_at": "2026-12-06"
 }

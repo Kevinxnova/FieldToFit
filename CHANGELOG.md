@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.6"></a>
+## v1.22.6 · 模型能力与价格周报 · 2026-12-06
+<!-- release-tag:unpublished -->
+<!-- public-title:en: December 6 model capabilities and pricing update -->
+<!-- release-summary:zh:start -->
+- AA 全量 777 个配置，本年 394 个，143 个可绘，251 个缺坐标或正成本。
+- MiniMax-M4 成为 MiniMax 旗舰，GLM-5.4（Max）取得 AA 坐标。
+- 更新 Google 标准费率及 12 月 15 日 Argon 路由切换说明。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Refresh all 777 AA configurations. Of 394 current-year entries, 143 are plotted and 251 lack coordinates or a positive cost.
+- Select MiniMax-M4 as the MiniMax flagship and add the AA coordinates for GLM-5.4 (Max).
+- Update Google's standard rates and the announced December 15 routing change for Argon.
+<!-- release-summary:en:end -->
+
+REQ-7 兼容内容更新，无迁移。见[核验记录](docs/validation/2026-12-06-model-landscape.md)。
+
 <a id="v1.22.5"></a>
 ## v1.22.5 · Codex 云端对话与企业推理模型用量 · 2026-12-06
 <!-- release-tag:unpublished -->

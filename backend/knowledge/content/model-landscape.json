@@ -14,17 +14,17 @@
     "其他"
   ],
   "interval_days": 1,
-  "revision": "workspace-d16cf4af3767ce8b",
+  "revision": "workspace-06bbd2e04d11fdc9",
   "schema_version": "fieldtofit.model-landscape.v1",
   "sources": [
     {
-      "checked_at": "2026-11-30",
+      "checked_at": "2026-12-06",
       "coverage": {
-        "missing_coordinates": 249,
+        "missing_coordinates": 251,
         "outside_year": 383,
-        "plotted": 137,
-        "released_2026": 386,
-        "source_models": 769,
+        "plotted": 143,
+        "released_2026": 394,
+        "source_models": 777,
         "unconfirmed_date": 0
       },
       "id": "artificial-analysis",
@@ -302,6 +302,27 @@
           "score": null,
           "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
           "source_organization": "OpenAI"
+        },
+        {
+          "configuration": "Nemotron 3.5 Bolt E4B (Q4_K_M) (64K Context)",
+          "configuration_en": "Nemotron 3.5 Bolt E4B (Q4_K_M) (64K Context)",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/nemotron-3-5-bolt-e4b-q4km",
+          "deprecated": false,
+          "estimated": false,
+          "id": "nemotron-3-5-bolt-e4b-q4km--095aab44-21a6-4757-8250-124c540bfbd1",
+          "missing": [
+            "missing_score",
+            "missing_price"
+          ],
+          "name": "Nemotron 3.5 Bolt E4B",
+          "organization": "其他",
+          "price": null,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-10-23",
+          "score": null,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "NVIDIA"
         },
         {
           "configuration": "Qwen3.5 2B (Non-reasoning)",
@@ -3045,6 +3066,26 @@
           "source_organization": "Kimi"
         },
         {
+          "configuration": "MiniCPM5-15B-A2.5B",
+          "configuration_en": "MiniCPM5-15B-A2.5B",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+          "deprecated": false,
+          "estimated": false,
+          "id": "minicpm5-15b-a2-5b--8d95d902-6b4e-476f-a3f8-3a77046385b3",
+          "missing": [
+            "nonpositive_price"
+          ],
+          "name": "MiniCPM5-15B-A2.5B",
+          "organization": "其他",
+          "price": 0,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-12-03",
+          "score": 10.8546812447609,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "OpenBMB"
+        },
+        {
           "configuration": "Qwen3.8 2.4T A95B",
           "configuration_en": "Qwen3.8 2.4T A95B",
           "date_basis": "source_release_date",
@@ -5240,8 +5281,8 @@
           "source_organization": "Anthropic"
         }
       ],
-      "note": "2026 年配置；Intelligence Index v5.0.2 × 每项评测任务加权成本。Terminal-Bench 4.1 与 FrontierCode-AA 2.0 重新评分；不能将与 v5.0.1 的差异视为模型能力进步，也不与 v4.3 直接比较。缺项不沿用旧值。 Google Carbon／Argon 官方标准输入／缓存／输出价截至 2026-11-30 为 $2／$0.10／$10，自 12-01 为 $4／$0.20／$20（每百万 token）；AA 任务成本已采用后续参考价，不能当作今天的实际账单。GLM-5.4 已进入 Coding Plan，API 待安全评估；本快照未收录其坐标。",
-      "note_en": "2026 configurations: Intelligence Index v5.0.2 × weighted cost per benchmark task. Terminal-Bench 4.1 and FrontierCode-AA 2.0 regrading means differences from v5.0.1 do not establish model improvements; scores are also not directly comparable with v4.3. Missing values are not filled from older snapshots. Google Carbon/Argon standard input/cached-input/output prices are $2/$0.10/$10 per million tokens through 2026-11-30 and $4/$0.20/$20 from 12-01; AA task costs already use the later reference rates and are not today’s invoice. GLM-5.4 is available in Coding Plan, with API access pending security assessment; this snapshot has no coordinates for it.",
+      "note": "AA v5.0.2：2026 年配置中 143 个可绘、251 个缺坐标或正成本。MiniMax-M4 和 GLM-5.4 (Max) 每项评测任务分别约 $1.74 和 $5.08。Google Carbon／Argon 标准输入、缓存输入、输出自 2026-12-01 起分别为每百万 token $4、$0.20、$20。Google 计划自 2026-12-15 起将 Argon API 请求转至 Carbon。",
+      "note_en": "AA v5.0.2: Of the 2026 configurations, 143 are plotted and 251 lack coordinates or a positive cost. MiniMax-M4 and GLM-5.4 (Max) cost approximately $1.74 and $5.08 per benchmark task respectively. From 2026-12-01, standard Google Carbon/Argon input, cached input and output cost $4, $0.20 and $20 per million tokens. Google plans to route Argon API requests to Carbon from 2026-12-15.",
       "points": [
         {
           "configuration": "Claude Fable 5.2 (Max, Default Fallback)",
@@ -5924,6 +5965,23 @@
           "source_organization": "Anthropic"
         },
         {
+          "configuration": "MiniMax-M4",
+          "configuration_en": "MiniMax-M4",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "deprecated": false,
+          "estimated": false,
+          "id": "minimax-m4--016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+          "name": "MiniMax-M4",
+          "organization": "MiniMax",
+          "price": 1.7372760684669335,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-12-03",
+          "score": 46.6982704751241,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "MiniMax"
+        },
+        {
           "configuration": "Kimi K3.1 Pro",
           "configuration_en": "Kimi K3.1 Pro",
           "date_basis": "source_release_date",
@@ -6128,6 +6186,23 @@
           "source_organization": "OpenAI"
         },
         {
+          "configuration": "GLM-5.4 (Max)",
+          "configuration_en": "GLM-5.4 (Max)",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/glm-5-4",
+          "deprecated": false,
+          "estimated": false,
+          "id": "glm-5-4--fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+          "name": "GLM-5.4 (max)",
+          "organization": "GLM",
+          "price": 5.082486405093092,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-12-02",
+          "score": 41.6819477980116,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "Z AI"
+        },
+        {
           "configuration": "Claude Sonnet 5.5 (High, Default Fallback)",
           "configuration_en": "Claude Sonnet 5.5 (High, Default Fallback)",
           "date_basis": "matched_model_release",
@@ -6196,6 +6271,23 @@
           "source_organization": "Meta"
         },
         {
+          "configuration": "Step 5",
+          "configuration_en": "Step 5",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/step-5",
+          "deprecated": false,
+          "estimated": false,
+          "id": "step-5--17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+          "name": "Step 5",
+          "organization": "其他",
+          "price": 1.4778679694074635,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-11-30",
+          "score": 40.3986490634184,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "StepFun"
+        },
+        {
           "configuration": "Claude Fable 5.1 (Low, Default Fallback)",
           "configuration_en": "Claude Fable 5.1 (Low, Default Fallback)",
           "date_basis": "matched_model_release",
@@ -6228,6 +6320,23 @@
           "score": 38.1147026172924,
           "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
           "source_organization": "OpenAI"
+        },
+        {
+          "configuration": "Amazon Ergo",
+          "configuration_en": "Amazon Ergo",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/amazon-ergo",
+          "deprecated": false,
+          "estimated": false,
+          "id": "amazon-ergo--d17d37b6-218d-4933-a82e-02a44da5d142",
+          "name": "Amazon Ergo",
+          "organization": "其他",
+          "price": 1.674554817086041,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-12-01",
+          "score": 38.0205690673569,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "Amazon"
         },
         {
           "configuration": "Muse Spark 1.3 (Max)",
@@ -6455,7 +6564,7 @@
           "configuration_en": "GLM-5.3 (Max)",
           "date_basis": "source_release_date",
           "date_url": "https://artificialanalysis.ai/models/glm-5-3",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "glm-5-3",
           "name": "GLM-5.3 (max)",
@@ -6710,7 +6819,7 @@
           "configuration_en": "Step 5 Preview",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/step-5-preview",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "step-5",
           "name": "Step 5 Preview",
@@ -6876,6 +6985,23 @@
           "source_organization": "Meta"
         },
         {
+          "configuration": "Qwen4 35B A3B (Xhigh)",
+          "configuration_en": "Qwen4 35B A3B (Xhigh)",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "deprecated": false,
+          "estimated": false,
+          "id": "qwen4-35b-a3b--ddfa876f-ec7d-4b90-8d60-24b6dde38328",
+          "name": "Qwen4 35B A3B (xhigh)",
+          "organization": "Qwen",
+          "price": 0.5523201843163653,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-12-04",
+          "score": 24.714610711491,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "Alibaba"
+        },
+        {
           "configuration": "Claude Haiku 5.5 (Medium)",
           "configuration_en": "Claude Haiku 5.5 (Medium)",
           "date_basis": "matched_model_release",
@@ -6891,6 +7017,23 @@
           "score": 24.6013254343023,
           "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
           "source_organization": "Anthropic"
+        },
+        {
+          "configuration": "Tencent Hy4 Flash",
+          "configuration_en": "Tencent Hy4 Flash",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "deprecated": false,
+          "estimated": false,
+          "id": "tencent-hy4-flash--a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+          "name": "Tencent Hy4 Flash",
+          "organization": "其他",
+          "price": 0.05620102992965146,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-11-16",
+          "score": 24.3039032635036,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "Tencent"
         },
         {
           "configuration": "Agnes 2.5 Pro Theta",
@@ -6948,7 +7091,7 @@
           "configuration_en": "GLM-5.3 (Low)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/glm-5-3",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "glm-5-3-low",
           "name": "GLM-5.3 (low)",
@@ -7067,7 +7210,7 @@
           "configuration_en": "Qwen3.8 27B (Xhigh)",
           "date_basis": "source_release_date",
           "date_url": "https://artificialanalysis.ai/models/qwen3-8-27b",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "qwen3-8-27b",
           "name": "Qwen3.8 27B (xhigh)",
@@ -7084,7 +7227,7 @@
           "configuration_en": "MiniMax-M3",
           "date_basis": "source_release_date",
           "date_url": "https://artificialanalysis.ai/models/minimax-m3",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "minimax-m3",
           "name": "MiniMax-M3",
@@ -7169,7 +7312,7 @@
           "configuration_en": "Qwen3.8 27B (Medium)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/qwen3-8-27b",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "qwen3-8-27b-medium",
           "name": "Qwen3.8 27B (medium)",
@@ -7203,7 +7346,7 @@
           "configuration_en": "Qwen3.8 27B (Low)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/qwen3-8-27b",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "qwen3-8-27b-low",
           "name": "Qwen3.8 27B (low)",
@@ -7259,7 +7402,7 @@
           "id": "nemotron-3-5-super-vl",
           "name": "Nemotron 3.5 Super VL",
           "organization": "其他",
-          "price": 0.5453026587435563,
+          "price": 0.5088223979807842,
           "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
           "release_date": "2026-10-15",
           "score": 13.6203422723141,
@@ -7373,7 +7516,7 @@
           "configuration_en": "Qwen3.8 27B (Non-reasoning)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/qwen3-8-27b",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "qwen3-8-27b-non-reasoning",
           "name": "Qwen3.8 27B (non-reasoning)",
@@ -7548,7 +7691,7 @@
           "id": "gemma-4-26b-a4b",
           "name": "Gemma 4 26B A4B",
           "organization": "Google",
-          "price": 0.19269450548704561,
+          "price": 0.15756767348150105,
           "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
           "release_date": "2026-04-02",
           "score": 3.97138310569178,
@@ -7578,8 +7721,8 @@
       "price_unit": "usd_per_task",
       "score_label": "Intelligence Index v5.0.2",
       "source_data_url": "https://artificialanalysis.ai/data/f41f1a6f60a41444.txt",
-      "source_models_sha256": "eeea7708a9a34a1ea79cc7ffa5392ac13d28173d9347e90158d72670584006c7",
-      "source_sha256": "f7f33017d19b41958e7dd01a8d9dc1719fb85b83ce49af0cd188df2e6a3aa9dc",
+      "source_models_sha256": "fb6a2565ce6700b60819e987b5348b00458710881286b678ce7ec91382498146",
+      "source_sha256": "27f0fbd307bc588a12768284aee49c5d728715556aec4ffb3eb542c754d51232",
       "source_updated_at": null,
       "source_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
       "undated": []
