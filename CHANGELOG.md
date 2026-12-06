@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.7"></a>
+## v1.22.7 · 输入建议分享卡与 Molmo 3 几何评测 · 2026-12-06
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Composer predictions and Molmo 3 geometry evaluation -->
+<!-- release-summary:zh:start -->
+- 增加 ChatGPT Pro 输入建议与计量条件的中英文分享图。
+- 展示两种模型在深度与表面法向估计上的阈值准确率。
+- 单列二维点定位 F1，保留作者的原始量纲与出处。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual cards explaining when composer predictions count toward usage.
+- Compare depth and surface normal threshold accuracy across two models.
+- Show pointing F1 in a separate chart with the original unit and source.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批增加已选分享图、报告重绘图及其清单，公开内容沿用原审批记录。
+
 <a id="v1.22.6"></a>
 ## v1.22.6 · 模型能力与价格周报 · 2026-12-06
 <!-- release-tag:unpublished -->

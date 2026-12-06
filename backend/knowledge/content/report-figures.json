@@ -2556,5 +2556,21 @@
     ],
     "version": "2026-12-02",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/molmo3-depth-and-pointing-geometry.png": {
+    "sha256": "bf85e677e812b71ce52ff8795f69697871e9720a4dcb4a9fadbbd5b2ecc4c48f",
+    "source_urls": [
+      "https://allenai.org/papers/molmo3"
+    ],
+    "version": "2026-12-03",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/molmo3-depth-and-pointing-pointing.png": {
+    "sha256": "e8cd49b8ad6c24986209ef646263b2f9d0d8ae8a15d39b4663f774b39d49a4de",
+    "source_urls": [
+      "https://allenai.org/papers/molmo3"
+    ],
+    "version": "2026-12-03",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }
