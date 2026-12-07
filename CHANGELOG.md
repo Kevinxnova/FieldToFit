@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.8"></a>
+## v1.22.8 · Qwen4 开放权重卡与 FLUNG 解码评测 · 2026-12-07
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Qwen4 open weights and FLUNG decoding evaluation -->
+<!-- release-summary:zh:start -->
+- 增加 Qwen4 托管与自部署条件的中英文分享图。
+- 用两张独立图表展示 FLUNG 的受控实验设计与并行解码收益、代价。
+- 按卡片修订登记双语分享图的校验值。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual cards for managed and self-hosted Qwen4 inference.
+- Chart FLUNG matched training and early stopping results.
+- Register bilingual images with revision-specific checksums.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批增加已选分享图、报告重绘图及其清单，公开内容沿用原审批记录。
+
 <a id="v1.22.7"></a>
 ## v1.22.7 · 输入建议分享卡与 Molmo 3 几何评测 · 2026-12-06
 <!-- release-tag:unpublished -->

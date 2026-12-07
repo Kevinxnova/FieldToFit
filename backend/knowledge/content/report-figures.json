@@ -2572,5 +2572,21 @@
     ],
     "version": "2026-12-03",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/flung-parallel-decoding-quality-controlled.png": {
+    "sha256": "5b363281030fae29d55c1104feb1e3a31e9034c6d8dfcba44ff2dee0c1246395",
+    "source_urls": [
+      "https://arxiv.org/abs/2612.06003"
+    ],
+    "version": "arXiv:2612.06003v1",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/flung-parallel-decoding-quality-tradeoff.png": {
+    "sha256": "94bdc63aaa8fa0ea889fd5eccae444dec7449784626bbc2392cd5006d675f3a4",
+    "source_urls": [
+      "https://arxiv.org/abs/2612.06003"
+    ],
+    "version": "arXiv:2612.06003v1",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }
