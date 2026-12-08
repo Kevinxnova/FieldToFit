@@ -2588,5 +2588,13 @@
     ],
     "version": "arXiv:2612.06003v1",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/humanitys-first-exam-reliability-floor-tradeoff.png": {
+    "sha256": "db6ac412e32104671f54f3d9a3873485799ea22728e4a1b89fe9edd386e9e91c",
+    "source_urls": [
+      "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+    ],
+    "version": "Google PDF · 2026-11-24",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

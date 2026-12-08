@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.9"></a>
+## v1.22.9 · Claude Tag 仓库只读卡与 HFE 可靠性评测 · 2026-12-08
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Read-only Claude Tag access and HFE reliability -->
+<!-- release-summary:zh:start -->
+- 增加 Claude Tag 仓库只读权限的中英文分享图。
+- 重绘 HFE 题组中五种可靠性指标的差异。
+- 为两种语言的分享图登记内容指纹和校验值。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual cards for read-only GitHub repository access in Claude Tag.
+- Chart five measures of reliability in the HFE benchmark.
+- Register content revisions and checksums for both share images.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批增加已选分享图、报告重绘图及其清单，公开内容沿用原审批记录。
+
 <a id="v1.22.8"></a>
 ## v1.22.8 · Qwen4 开放权重卡与 FLUNG 解码评测 · 2026-12-07
 <!-- release-tag:unpublished -->
