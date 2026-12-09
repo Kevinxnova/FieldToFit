@@ -2596,5 +2596,13 @@
     ],
     "version": "Google PDF · 2026-11-24",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/coding-agents-in-social-science-research-tradeoff.png": {
+    "sha256": "9f5f6b2717f103be605c452761b977c03168ed086f6691fca6872b843ab93048",
+    "source_urls": [
+      "https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf"
+    ],
+    "version": "December 2026 working paper",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

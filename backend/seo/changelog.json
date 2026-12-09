@@ -1,34 +1,34 @@
 {
-  "version": "1.22.9",
-  "revision": "892537f3da4171101f0aea8e3b377a4a4b59105098c5d639f9bce596cadfd911",
+  "version": "1.22.10",
+  "revision": "779954e63097847999b4243638adf2af363950bab6192650db44b87a8078a1e6",
   "items": [
     {
-      "version": "1.22.9",
-      "date": "2026-12-08",
+      "version": "1.22.10",
+      "date": "2026-12-09",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "Claude Tag 仓库只读卡与 HFE 可靠性评测",
+          "title": "dot 邮件入口与社科研究产出",
           "highlights": [
-            "增加 Claude Tag 仓库只读权限的中英文分享图。",
-            "重绘 HFE 题组中五种可靠性指标的差异。",
-            "为两种语言的分享图登记内容指纹和校验值。"
+            "增加 dot 邮件权限的中英文分享图。",
+            "重绘编程助手获配组的项目与论文产出估计。",
+            "分享图二维码直达对应语言的原卡。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Read-only Claude Tag access and HFE reliability",
+          "title": "Emailing a dot and research output in the social sciences",
           "highlights": [
-            "Add bilingual cards for read-only GitHub repository access in Claude Tag.",
-            "Chart five measures of reliability in the HFE benchmark.",
-            "Register content revisions and checksums for both share images."
+            "Add bilingual cards for delegating tasks to a dot by email.",
+            "Compare project starts and papers in the six-month coding-agent experiment.",
+            "Link each share image to its language-specific card with a QR code."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.9"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.10"
     },
     {
       "version": "1.22.0",

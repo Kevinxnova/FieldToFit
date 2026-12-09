@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.10"></a>
+## v1.22.10 · dot 邮件入口与社科研究产出 · 2026-12-09
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Emailing a dot and research output in the social sciences -->
+<!-- release-summary:zh:start -->
+- 增加 dot 邮件权限的中英文分享图。
+- 重绘编程助手获配组的项目与论文产出估计。
+- 分享图二维码直达对应语言的原卡。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual cards for delegating tasks to a dot by email.
+- Compare project starts and papers in the six-month coding-agent experiment.
+- Link each share image to its language-specific card with a QR code.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批增加已选分享图、报告重绘图及其清单，公开内容沿用原审批记录。
+
 <a id="v1.22.9"></a>
 ## v1.22.9 · Claude Tag 仓库只读卡与 HFE 可靠性评测 · 2026-12-08
 <!-- release-tag:unpublished -->
