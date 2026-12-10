@@ -58,6 +58,20 @@ class GuardedWrites:
             raise
 
 
+def collection_snapshot(db, kind):
+    """Read the payload and its CAS revision together, including the absent-row case."""
+    sql = 'SELECT published_json, revision FROM fieldtofit_content_sets WHERE kind=?'
+    if not isinstance(db, GuardedWrites):
+        return db.execute(sql, (kind,)).fetchone()
+    if db.writes:
+        raise RuntimeError('Workspace transactions require reads before buffered writes')
+    row = db.db.execute(sql, (kind,)).fetchone()
+    # Every writer of published_json advances revision in the same transaction.
+    expected = [{'revision': row['revision']}] if row is not None else []
+    db.reads.append(('SELECT revision FROM fieldtofit_content_sets WHERE kind=?', (kind,), expected))
+    return row
+
+
 @contextmanager
 def editorial_transaction():
     with get_db() as db:

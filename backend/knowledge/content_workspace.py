@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from backend.db import get_db, execute_statements
 from backend.knowledge import store
-from backend.knowledge.workspace_transactions import editorial_transaction
+from backend.knowledge.workspace_transactions import collection_snapshot, editorial_transaction
 from backend.knowledge.platform import PlatformError, text
 
 KINDS = ('news', 'watch', 'charts')
@@ -266,8 +266,8 @@ def save(kind, ident, data, approved_topic=None):
         event(db,origin,kind+':'+ident,'edited',str(version+1))
     return detail(kind,ident)
 
-def composed(kind, ident, content, db, withdraw=False, card_receipt=None):
-    row=db.execute('SELECT * FROM fieldtofit_content_sets WHERE kind=?',(kind,)).fetchone()
+def composed(kind, ident, content, db, withdraw=False, card_receipt=None, snapshot=None):
+    row = snapshot if snapshot is not None else collection_snapshot(db, kind)
     if not row:fail('Import the released content first','migration_required',409)
     data=json.loads(row['published_json'])
     if kind=='charts':
@@ -408,6 +408,40 @@ def preview(kind, ident):
             return {'ready':False,'errors':[str(exc)],'draft_version':item['draft_version']}
         return {'ready':True,'errors':[],'preview':focused,'preview_en':english,'review_token':token(kind,ident,item['draft_version'],revision,draft,item['materials_fingerprint']),'draft_version':item['draft_version'],'scope':'Private preview; not published', **({'hot_card_rotation':card_receipt} if card_receipt else {})}
 
+def collection_write(kind, previous, composed_data):
+    if kind == 'charts':
+        return ('UPDATE fieldtofit_content_sets SET published_json=?,revision=revision+1,updated_at=? WHERE kind=?',
+                (dump(composed_data), stamp(), kind))
+
+    # Each entry is either an index in the guarded snapshot or a complete new
+    # JSON object. The order is the exact order approved by the composition gate.
+    old_items = previous['items']
+    indices = {item['id']: i for i, item in enumerate(old_items)}
+    entries = []
+    for item in composed_data['items']:
+        index = indices.get(item['id'])
+        if index is not None and item == old_items[index]:
+            entries.append(index)
+        else:
+            entries.append(item)
+    header = {key: value for key, value in composed_data.items() if key != 'items'}
+    sql = """UPDATE fieldtofit_content_sets
+             SET published_json=json_set(?, '$.items', (
+                 WITH original AS MATERIALIZED (
+                     SELECT entry.key, entry.value
+                     FROM fieldtofit_content_sets AS source, json_each(source.published_json, '$.items') AS entry
+                     WHERE source.kind=?
+                 )
+                 SELECT json_group_array(json(body)) FROM (
+                     SELECT CASE WHEN plan.type='integer' THEN original.value ELSE plan.value END AS body
+                     FROM json_each(?) AS plan
+                     LEFT JOIN original ON plan.type='integer' AND original.key=plan.value
+                     ORDER BY plan.key
+                 )
+             )), revision=revision+1, updated_at=? WHERE kind=?"""
+    return sql, (dump(header), kind, dump(entries), stamp(), kind)
+
+
 def publish(kind, ident, data, withdraw=False):
     reason=text(data.get('reason'),'reason',2000)
     with editorial_transaction() as db:
@@ -417,11 +451,12 @@ def publish(kind, ident, data, withdraw=False):
         if item['draft_version']!=data.get('draft_version'):fail('Draft changed; preview again','draft_conflict',409)
         content=item['published'] if withdraw else item['draft']
         if withdraw and not content:fail('Unpublished draft cannot be withdrawn')
-        before_cards = None
+        snapshot = collection_snapshot(db, kind)
+        if snapshot is None:fail('Import the released content first','migration_required',409)
+        previous = json.loads(snapshot['published_json'])
         card_receipt = {}
-        if kind == 'news' and (content.get('hot_card') or (item['published'] or {}).get('hot_card')):
-            before_cards = json.loads(db.execute('SELECT published_json FROM fieldtofit_content_sets WHERE kind=?', ('news',)).fetchone()['published_json'])['items']
-        composed_data,revision=composed(kind,ident,content,db,withdraw,card_receipt)
+        before_cards = previous['items'] if kind == 'news' and (content.get('hot_card') or (item['published'] or {}).get('hot_card')) else None
+        composed_data,revision=composed(kind,ident,content,db,withdraw,card_receipt,snapshot)
         if not withdraw:
             if data.get('confirmed') is not True:fail('Review confirmation required')
             if data.get('review_token')!=token(kind,ident,item['draft_version'],revision,content,item['materials_fingerprint']):fail('Preview is out of date; review again','preview_conflict',409)
@@ -436,7 +471,7 @@ def publish(kind, ident, data, withdraw=False):
                 before.append(item['published'])
             report_rotation = rotation(before, composed_data['items'])
             report_rotation['status'] = 'withdrawn' if withdraw else 'published'
-        writes=[('UPDATE fieldtofit_content_sets SET published_json=?,revision=revision+1,updated_at=? WHERE kind=?',(dump(composed_data),stamp(),kind)),
+        writes=[collection_write(kind, previous, composed_data),
                 ('UPDATE fieldtofit_content_items SET published_json=?,draft_json=?,draft_version=draft_version+1,updated_at=? WHERE kind=? AND id=?',(dump(new),dump(item['draft'] if withdraw else new),stamp(),kind,ident)),
                 ('INSERT INTO fieldtofit_content_history(kind,item_id,action,reason,snapshot,created_at) VALUES(?,?,?,?,?,?)',(kind,ident,'withdraw' if withdraw else 'publish',reason,dump(new),stamp()))]
         if before_cards is not None:

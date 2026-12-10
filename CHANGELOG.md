@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.12"></a>
+## v1.22.12 · 编辑发布按变更条目写入 · 2026-12-10
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Smaller editorial publication transactions -->
+<!-- release-summary:zh:start -->
+- 发布动态和档案时，只上传变更条目及审核后的顺序。
+- 提交时核对集合修订，其他编辑先行发布会使旧预览失效。
+- 卡片轮换、档案顺序和历史记录继续在同一事务中提交。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Upload changed news and profile entries together with their reviewed order.
+- Check the collection revision at commit so a concurrent change invalidates the older preview.
+- Commit card rotation, profile ordering and editorial history in the same transaction.
+<!-- release-summary:en:end -->
+
+对应内容审核与发布。远端读取公开集合时使用同一行的修订号进行并发校验。
+
 <a id="v1.22.11"></a>
 ## v1.22.11 · ChatGPT 检验预约与 Nano Banana 3 图像编辑 · 2026-12-10
 <!-- release-tag:unpublished -->

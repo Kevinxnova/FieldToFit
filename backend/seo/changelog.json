@@ -1,34 +1,34 @@
 {
-  "version": "1.22.11",
-  "revision": "cca20f794b4e993a51702f781d0c32cf00419bbd913277f385303f077c73ed1f",
+  "version": "1.22.12",
+  "revision": "9ea4f0b3740ac81f3eef1fd3a77ae376f4a0a9e5adf3d40e02e370023b5c6bf1",
   "items": [
     {
-      "version": "1.22.11",
+      "version": "1.22.12",
       "date": "2026-12-10",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "ChatGPT 检验预约与 Nano Banana 3 图像编辑",
+          "title": "编辑发布按变更条目写入",
           "highlights": [
-            "增加美国 ChatGPT 用户查询检验结果与预约时段的双语分享图。",
-            "二维码分别指向中英文原卡，便于核对开放条件。",
-            "重绘 Nano Banana 3 和 2.1 的三项图像编辑与生成评分。"
+            "发布动态和档案时，只上传变更条目及审核后的顺序。",
+            "提交时核对集合修订，其他编辑先行发布会使旧预览失效。",
+            "卡片轮换、档案顺序和历史记录继续在同一事务中提交。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Lab appointments in ChatGPT and image editing with Nano Banana 3",
+          "title": "Smaller editorial publication transactions",
           "highlights": [
-            "Add bilingual share images for finding appointments and reviewing lab results in ChatGPT.",
-            "Link the QR codes to the corresponding language editions.",
-            "Compare three image generation and editing scores for Nano Banana 3 and 2.1."
+            "Upload changed news and profile entries together with their reviewed order.",
+            "Check the collection revision at commit so a concurrent change invalidates the older preview.",
+            "Commit card rotation, profile ordering and editorial history in the same transaction."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.11"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.12"
     },
     {
       "version": "1.22.0",

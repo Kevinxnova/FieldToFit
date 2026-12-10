@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 from backend.db import get_db, execute_statements
 from backend.knowledge import content_workspace as ws
 from backend.knowledge.platform import PlatformError, text, integer
-from backend.knowledge.workspace_transactions import editorial_transaction
+from backend.knowledge.workspace_transactions import collection_snapshot, editorial_transaction
 
 RELATIONS = {'publisher','family','version','release','implementation','integration','related'}
 
@@ -91,8 +91,8 @@ def raw_items(db):
         return {i['id']:i for k in ('news','watch') for i in g.reading_raw[k]['items']}
     items={}
     for k in ('news','watch'):
-        r=db.execute('SELECT published_json FROM fieldtofit_content_sets WHERE kind=?',(k,)).fetchone()
-        data=json.loads(r[0]) if r else json.loads((ws.CONTENT/(k+'.json')).read_text())
+        r=collection_snapshot(db, k)
+        data=json.loads(r['published_json']) if r else json.loads((ws.CONTENT/(k+'.json')).read_text())
         items.update({i['id']:i for i in data['items']})
     return items
 
