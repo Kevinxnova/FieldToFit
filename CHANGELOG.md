@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.11"></a>
+## v1.22.11 · ChatGPT 检验预约与 Nano Banana 3 图像编辑 · 2026-12-10
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Lab appointments in ChatGPT and image editing with Nano Banana 3 -->
+<!-- release-summary:zh:start -->
+- 增加美国 ChatGPT 用户查询检验结果与预约时段的双语分享图。
+- 二维码分别指向中英文原卡，便于核对开放条件。
+- 重绘 Nano Banana 3 和 2.1 的三项图像编辑与生成评分。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual share images for finding appointments and reviewing lab results in ChatGPT.
+- Link the QR codes to the corresponding language editions.
+- Compare three image generation and editing scores for Nano Banana 3 and 2.1.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。本批增加已选分享图、报告重绘图及其清单，公开内容沿用原审批记录。
+
 <a id="v1.22.10"></a>
 ## v1.22.10 · dot 邮件入口与社科研究产出 · 2026-12-09
 <!-- release-tag:unpublished -->

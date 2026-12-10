@@ -2604,5 +2604,13 @@
     ],
     "version": "December 2026 working paper",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/nano-banana-3-image-editing-tradeoff.png": {
+    "sha256": "c06fb42090089b5f7280014df60ac9052bfca9b60a70b7fde4b180cf7e4b545f",
+    "source_urls": [
+      "https://deepmind.google/models/model-cards/nano-banana-3/"
+    ],
+    "version": "2026-12-08",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }
