@@ -10,7 +10,7 @@ def test_public_snapshot_has_reproducible_independent_metrics(client):
     response = client.get('/api/v1/platform/model-landscape')
     assert response.status_code == 200
     body = response.json
-    assert [len(s['points']) for s in body['sources']] == [143, 99]
+    assert [len(s['points']) for s in body['sources']] == [161, 99]
     aa, arena = body['sources']
     assert aa['price_unit'] == 'usd_per_task'
     assert arena['source_updated_at'] == '2026-10-22'
@@ -18,10 +18,10 @@ def test_public_snapshot_has_reproducible_independent_metrics(client):
     assert arena['points'][0]['score_low'] < arena['points'][0]['score'] < arena['points'][0]['score_high']
     assert 'v5.0.2' in aa['score_label']
     assert '2026-12-15' in aa['note'] and '2026-12-15' in aa['note_en']
-    assert aa['checked_at'] == '2026-12-06' and arena['checked_at'] == '2026-10-26'
+    assert aa['checked_at'] == '2026-12-12' and arena['checked_at'] == '2026-10-26'
     assert 'Style Control' in arena['score_label']
-    assert aa['coverage']['released_2026'] == 394 and arena['coverage']['released_2026'] == 113
-    assert len(aa['not_plotted']) == 251 and len(arena['not_plotted']) == 14
+    assert aa['coverage']['released_2026'] == 415 and arena['coverage']['released_2026'] == 113
+    assert len(aa['not_plotted']) == 254 and len(arena['not_plotted']) == 14
     assert len(arena['undated']) == 183
     assert all(p['release_date'].startswith('2026-') for s in body['sources'] for p in s['points'])
     assert set(p['organization'] for p in aa['points']) == set(body['companies'])
@@ -91,7 +91,7 @@ def test_candidate_parser_and_company_aliases_do_not_invent_numbers():
 
 def test_flagships_are_reviewed_series_not_per_company_score_winners():
     aa, arena = charts.snapshot()['sources']
-    assert len(aa['points']) == 143 and len(arena['points']) == 99
+    assert len(aa['points']) == 161 and len(arena['points']) == 99
     assert sum(m['status']=='plotted' for m in aa['flagship']['models']) == 11
     assert sum(m['status']=='plotted' for m in arena['flagship']['models']) == 4
     chosen = {m['company']:m for m in arena['flagship']['models']}
@@ -99,7 +99,12 @@ def test_flagships_are_reviewed_series_not_per_company_score_winners():
     glm = next(m for m in aa['flagship']['models'] if m['company']=='GLM')
     assert glm['family']=='GLM-5.4' and glm['status']=='plotted'
     assert next(m for m in aa['flagship']['models'] if m['company']=='MiniMax')['family']=='MiniMax-M4'
-    assert chosen['OpenAI']['status']=='not_listed' and chosen['OpenAI']['family']=='GPT-6.2 Astra'
+    assert chosen['OpenAI']['status']=='not_listed' and chosen['OpenAI']['family']=='GPT-6.3 Astra'
+    openai = next(m for m in aa['flagship']['models'] if m['company']=='OpenAI')
+    astra = {p['configuration_en']: p for p in aa['points'] if p['configuration_en'].startswith('GPT-6.3 Astra (')}
+    assert len(astra) == 6 and openai['id'] == astra['GPT-6.3 Astra (Max)']['id']
+    assert astra['GPT-6.3 Astra (Persistent)']['price'] == pytest.approx(18.53398)
+    assert all(p['release_date'] == '2026-12-11' for p in astra.values())
     assert chosen['Meta']['status']=='plotted' and chosen['Meta']['id']=='muse-wonder'
     assert chosen['Kimi']['status']=='not_listed'
     assert chosen['Google']['status']=='not_listed' and chosen['Google']['family']=='Gemini 4 Carbon'

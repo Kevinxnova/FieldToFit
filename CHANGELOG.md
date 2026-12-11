@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.14"></a>
+## v1.22.14 · GPT-6.3 Astra 与模型评测成本更新 · 2026-12-12
+<!-- release-tag:unpublished -->
+<!-- public-title:en: GPT-6.3 Astra and updated model benchmark costs -->
+<!-- release-summary:zh:start -->
+- 模型能力与价格图表新增 18 个可对比配置，Artificial Analysis 图表共显示 161 个点。
+- OpenAI 旗舰选用 GPT-6.3 Astra Max，可对比包括 Persistent 在内的六种配置。
+- 更新 30 个已有配置的每项评测任务成本，保留 Arena 已审核的 99 个点。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add 18 configurations to the Artificial Analysis chart for a total of 161 points.
+- Select GPT-6.3 Astra Max as the OpenAI flagship and compare six configurations, including Persistent.
+- Update the cost per benchmark task for 30 existing configurations and retain the 99 reviewed Arena points.
+<!-- release-summary:en:end -->
+
+对应 REQ-7。沿用现有接口、单位和数据结构，无需迁移。Arena 完整榜单读取受限，保留原审核日期。[核验记录](docs/validation/2026-12-12-model-landscape.md)
+
 <a id="v1.22.13"></a>
 ## v1.22.13 · ChatGPT 定制礼品与 Agent 共享配额 · 2026-12-11
 <!-- release-tag:unpublished -->
