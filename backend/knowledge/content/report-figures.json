@@ -2612,5 +2612,13 @@
     ],
     "version": "2026-12-08",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/multi-agent-governance-shared-quota-tradeoff.png": {
+    "sha256": "16ab49ea14df280250dc0590db28448628ac169441585b0aace5c81bc96c2594",
+    "source_urls": [
+      "https://www.anthropic.com/research/multi-agent-governance"
+    ],
+    "version": "2026-12-09",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

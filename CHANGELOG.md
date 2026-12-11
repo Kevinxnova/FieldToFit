@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.13"></a>
+## v1.22.13 · ChatGPT 定制礼品与 Agent 共享配额 · 2026-12-11
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Custom gifts in ChatGPT and shared API quotas -->
+<!-- release-summary:zh:start -->
+- 增加 ChatGPT Images 美国定制礼品的中英文分享图。
+- 分享图分别链接对应语言的卡片，列出合作方履约与地区限制。
+- 图表对照五种共享配额条件下的紧急合并与代码审查结果。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual share images for custom gifts in ChatGPT Images in the US.
+- Link each image to its language-specific card covering checkout and fulfillment.
+- Compare timely merges and current-code reviews across five shared-quota conditions.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22。
+
 <a id="v1.22.12"></a>
 ## v1.22.12 · 编辑发布按变更条目写入 · 2026-12-10
 <!-- release-tag:unpublished -->

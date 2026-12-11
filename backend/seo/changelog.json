@@ -1,34 +1,34 @@
 {
-  "version": "1.22.12",
-  "revision": "9ea4f0b3740ac81f3eef1fd3a77ae376f4a0a9e5adf3d40e02e370023b5c6bf1",
+  "version": "1.22.13",
+  "revision": "546a664695909cb71e9109aa82e1fe2e2f15496b0ded3ce0fce2fd00074a0abd",
   "items": [
     {
-      "version": "1.22.12",
-      "date": "2026-12-10",
+      "version": "1.22.13",
+      "date": "2026-12-11",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "编辑发布按变更条目写入",
+          "title": "ChatGPT 定制礼品与 Agent 共享配额",
           "highlights": [
-            "发布动态和档案时，只上传变更条目及审核后的顺序。",
-            "提交时核对集合修订，其他编辑先行发布会使旧预览失效。",
-            "卡片轮换、档案顺序和历史记录继续在同一事务中提交。"
+            "增加 ChatGPT Images 美国定制礼品的中英文分享图。",
+            "分享图分别链接对应语言的卡片，列出合作方履约与地区限制。",
+            "图表对照五种共享配额条件下的紧急合并与代码审查结果。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Smaller editorial publication transactions",
+          "title": "Custom gifts in ChatGPT and shared API quotas",
           "highlights": [
-            "Upload changed news and profile entries together with their reviewed order.",
-            "Check the collection revision at commit so a concurrent change invalidates the older preview.",
-            "Commit card rotation, profile ordering and editorial history in the same transaction."
+            "Add bilingual share images for custom gifts in ChatGPT Images in the US.",
+            "Link each image to its language-specific card covering checkout and fulfillment.",
+            "Compare timely merges and current-code reviews across five shared-quota conditions."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.12"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.13"
     },
     {
       "version": "1.22.0",
