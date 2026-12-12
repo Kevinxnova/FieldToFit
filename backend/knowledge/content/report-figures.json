@@ -2620,5 +2620,13 @@
     ],
     "version": "2026-12-09",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/inference-water-energy-use-distribution.png": {
+    "sha256": "bcde8a4f5581ea0757ce91899190b89c6abfcb416c39df3433e1d1185cd42507",
+    "source_urls": [
+      "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+    ],
+    "version": "2026-12-09",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

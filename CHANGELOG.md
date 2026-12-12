@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.15"></a>
+## v1.22.15 · Dispatch 停用资料保存与 AI 请求能耗 · 2026-12-12
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Saving Dispatch data and measuring AI inference resource use -->
+<!-- release-summary:zh:start -->
+- 为 Claude Cowork 的 Dispatch 停用说明增加中英文分享图，列明导出入口、组织限制和保存期限。
+- 据 OpenAI 原报告表 1 重绘推理请求用电、现场用水与发电耗水的分布，保留统计量和单位。
+- 两张分享图的二维码分别链接到对应语言的 D-469 详情。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add Chinese and English Dispatch retirement cards covering export options, organization policy and the retention window.
+- Redraw Table 1 of OpenAI’s inference study with separate per-query electricity and water measures, units and distribution statistics.
+- Link each share image to the matching language version of D-469 with a QR code.
+<!-- release-summary:en:end -->
+
+对应 REQ-6 与 REQ-22。新增三项静态资源，沿用现有内容接口。
+
 <a id="v1.22.14"></a>
 ## v1.22.14 · GPT-6.3 Astra 与模型评测成本更新 · 2026-12-12
 <!-- release-tag:unpublished -->

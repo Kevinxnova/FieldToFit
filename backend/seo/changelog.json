@@ -1,34 +1,34 @@
 {
-  "version": "1.22.14",
-  "revision": "1d046afd71a64775c939f780762365453c20b597e986065faf2b4229565d5bbb",
+  "version": "1.22.15",
+  "revision": "c2bfbb8c349611cd9b3aab78159a906a1857c967016f5d0430a7f955c75e8482",
   "items": [
     {
-      "version": "1.22.14",
+      "version": "1.22.15",
       "date": "2026-12-12",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "GPT-6.3 Astra 与模型评测成本更新",
+          "title": "Dispatch 停用资料保存与 AI 请求能耗",
           "highlights": [
-            "模型能力与价格图表新增 18 个可对比配置，Artificial Analysis 图表共显示 161 个点。",
-            "OpenAI 旗舰选用 GPT-6.3 Astra Max，可对比包括 Persistent 在内的六种配置。",
-            "更新 30 个已有配置的每项评测任务成本，保留 Arena 已审核的 99 个点。"
+            "为 Claude Cowork 的 Dispatch 停用说明增加中英文分享图，列明导出入口、组织限制和保存期限。",
+            "据 OpenAI 原报告表 1 重绘推理请求用电、现场用水与发电耗水的分布，保留统计量和单位。",
+            "两张分享图的二维码分别链接到对应语言的 D-469 详情。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "GPT-6.3 Astra and updated model benchmark costs",
+          "title": "Saving Dispatch data and measuring AI inference resource use",
           "highlights": [
-            "Add 18 configurations to the Artificial Analysis chart for a total of 161 points.",
-            "Select GPT-6.3 Astra Max as the OpenAI flagship and compare six configurations, including Persistent.",
-            "Update the cost per benchmark task for 30 existing configurations and retain the 99 reviewed Arena points."
+            "Add Chinese and English Dispatch retirement cards covering export options, organization policy and the retention window.",
+            "Redraw Table 1 of OpenAI’s inference study with separate per-query electricity and water measures, units and distribution statistics.",
+            "Link each share image to the matching language version of D-469 with a QR code."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.14"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.15"
     },
     {
       "version": "1.22.0",
