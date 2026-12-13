@@ -18,13 +18,29 @@ def test_public_snapshot_has_reproducible_independent_metrics(client):
     assert arena['points'][0]['score_low'] < arena['points'][0]['score'] < arena['points'][0]['score_high']
     assert 'v5.0.2' in aa['score_label']
     assert '2026-12-15' in aa['note'] and '2026-12-15' in aa['note_en']
-    assert aa['checked_at'] == '2026-12-12' and arena['checked_at'] == '2026-10-26'
+    assert aa['checked_at'] == '2026-12-13' and arena['checked_at'] == '2026-10-26'
     assert 'Style Control' in arena['score_label']
-    assert aa['coverage']['released_2026'] == 415 and arena['coverage']['released_2026'] == 113
-    assert len(aa['not_plotted']) == 254 and len(arena['not_plotted']) == 14
+    assert aa['coverage']['released_2026'] == 417 and arena['coverage']['released_2026'] == 113
+    assert len(aa['not_plotted']) == 256 and len(arena['not_plotted']) == 14
     assert len(arena['undated']) == 183
+    assert aa['coverage']['source_models'] == 800
     assert all(p['release_date'].startswith('2026-') for s in body['sources'] for p in s['points'])
     assert set(p['organization'] for p in aa['points']) == set(body['companies'])
+
+
+def test_december_13_review_preserves_gaps_and_existing_ids():
+    aa = charts.snapshot()['sources'][0]
+    missing = {p['configuration_en']: p for p in aa['not_plotted']}
+    for name, score in [('Nex N3-Flash-Preview (max)', 30.3212922),
+                        ('Beam 2.0 (Pre-RL Checkpoint)', 31.4192550)]:
+        row = missing[name]
+        assert row['score'] == pytest.approx(score)
+        assert row['price'] is None and row['missing'] == ['missing_price']
+        assert row['release_date'] == '2026-12-11'
+    nex = next(p for p in aa['not_plotted'] if p['id'] == 'nex-n2-pro')
+    assert nex['source_organization'] == 'Shanghai Innovation Institute'
+    previous = [p for p in aa['points'] if p['configuration_en'].startswith('GPT-6.2 Astra (')]
+    assert len(previous) == 5 and all(p['deprecated'] for p in previous)
 
 
 @pytest.mark.parametrize('mutate', [

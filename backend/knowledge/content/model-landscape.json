@@ -14,17 +14,17 @@
     "其他"
   ],
   "interval_days": 1,
-  "revision": "workspace-23be8659d75579e0",
+  "revision": "workspace-395cea495b0b1b7d",
   "schema_version": "fieldtofit.model-landscape.v1",
   "sources": [
     {
-      "checked_at": "2026-12-12",
+      "checked_at": "2026-12-13",
       "coverage": {
-        "missing_coordinates": 254,
+        "missing_coordinates": 256,
         "outside_year": 383,
         "plotted": 161,
-        "released_2026": 415,
-        "source_models": 798,
+        "released_2026": 417,
+        "source_models": 800,
         "unconfirmed_date": 0
       },
       "id": "artificial-analysis",
@@ -1241,7 +1241,7 @@
           "release_date": "2026-06-02",
           "score": null,
           "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
-          "source_organization": "Nex AGI"
+          "source_organization": "Shanghai Innovation Institute"
         },
         {
           "configuration": "LFM2.5-VL-1.6B",
@@ -1263,6 +1263,26 @@
           "score": null,
           "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
           "source_organization": "Liquid AI"
+        },
+        {
+          "configuration": "Nex N3-Flash-Preview (max)",
+          "configuration_en": "Nex N3-Flash-Preview (max)",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/nex-n3-flash-preview",
+          "deprecated": false,
+          "estimated": false,
+          "id": "nex-n3-flash-preview--3ce3af31-cf8d-4d1e-ab9a-d15ea6d354fc",
+          "missing": [
+            "missing_price"
+          ],
+          "name": "Nex N3-Flash-Preview (max)",
+          "organization": "其他",
+          "price": null,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-12-11",
+          "score": 30.3212922123245,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "Shanghai Innovation Institute"
         },
         {
           "configuration": "JT-MINI",
@@ -4946,6 +4966,26 @@
           "source_organization": "InclusionAI"
         },
         {
+          "configuration": "Beam 2.0 (Pre-RL Checkpoint)",
+          "configuration_en": "Beam 2.0 (Pre-RL Checkpoint)",
+          "date_basis": "matched_model_release",
+          "date_url": "https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint",
+          "deprecated": false,
+          "estimated": false,
+          "id": "reflection-beam-2-0-pre-rl-checkpoint--ebc6fe75-1350-43c7-b456-63c3a959bdee",
+          "missing": [
+            "missing_price"
+          ],
+          "name": "Beam 2.0 (Pre-RL Checkpoint)",
+          "organization": "其他",
+          "price": null,
+          "price_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "release_date": "2026-12-11",
+          "score": 31.4192550100397,
+          "score_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
+          "source_organization": "Reflection"
+        },
+        {
           "configuration": "Muse Spark",
           "configuration_en": "Muse Spark",
           "date_basis": "source_release_date",
@@ -5343,8 +5383,8 @@
           "source_organization": "Anthropic"
         }
       ],
-      "note": "AA v5.0.2 的 2026 年配置中，161 个可绘，254 个缺评分或正任务成本。GPT-6.3 Astra 的 Xhigh 和 Max 分别为 62.17 分和 64.03 分，每项评测任务约 $2.74 和 $6.13。Google 计划自 2026-12-15 起将 Argon API 请求转至 Carbon。",
-      "note_en": "Of the 2026 configurations in AA v5.0.2, 161 are plotted and 254 lack a score or a positive task cost. GPT-6.3 Astra Xhigh and Max score 62.17 and 64.03 at approximately $2.74 and $6.13 per benchmark task, respectively. Google plans to route Argon API requests to Carbon from 2026-12-15.",
+      "note": "AA v5.0.2 的 2026 年配置中，161 个可绘，256 个缺评分或正任务成本。Nex N3-Flash-Preview (max) 和 Beam 2.0 (Pre-RL Checkpoint) 分别为 30.32 分和 31.42 分，均缺每项评测任务成本。Google 计划自 2026-12-15 起将 Argon API 请求转至 Carbon。",
+      "note_en": "Of the 2026 configurations in AA v5.0.2, 161 are plotted and 256 lack a score or a positive task cost. Nex N3-Flash-Preview (max) and Beam 2.0 (Pre-RL Checkpoint) score 30.32 and 31.42 respectively. Neither has a reported cost per benchmark task. Google plans to route Argon API requests to Carbon from 2026-12-15.",
       "points": [
         {
           "configuration": "Claude Fable 5.2 (Max, Default Fallback)",
@@ -5419,7 +5459,7 @@
           "configuration_en": "GPT-6.2 Astra (Max)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "gpt-6-2-astra--75c1b0b8-9db3-4c7e-95be-d74e59defee4",
           "name": "GPT-6.2 Astra (max)",
@@ -5470,7 +5510,7 @@
           "configuration_en": "GPT-6.2 Astra (Xhigh)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "gpt-6-2-astra--592572d5-f789-4106-abbc-fadf2206d10b",
           "name": "GPT-6.2 Astra (xhigh)",
@@ -5521,7 +5561,7 @@
           "configuration_en": "GPT-6.2 Astra (High)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "gpt-6-2-astra--fe959a7a-944c-4ba8-8e41-349712599b39",
           "name": "GPT-6.2 Astra (high)",
@@ -5657,7 +5697,7 @@
           "configuration_en": "GPT-6.2 Astra (Medium)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "gpt-6-2-astra--8cec011f-c959-4726-8668-2ee2409a6bca",
           "name": "GPT-6.2 Astra (medium)",
@@ -6167,7 +6207,7 @@
           "configuration_en": "GPT-6.2 Astra (Low)",
           "date_basis": "matched_model_release",
           "date_url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-          "deprecated": false,
+          "deprecated": true,
           "estimated": false,
           "id": "gpt-6-2-astra--cc93ecfd-845e-455d-9642-6799d7133b7e",
           "name": "GPT-6.2 Astra (low)",
@@ -8089,8 +8129,8 @@
       "price_unit": "usd_per_task",
       "score_label": "Intelligence Index v5.0.2",
       "source_data_url": "https://artificialanalysis.ai/data/f41f1a6f60a41444.txt",
-      "source_models_sha256": "3c9f5f08397f49e0094b1a86bf17daacf673d9f9d1277966b98432c259d69a37",
-      "source_sha256": "8ae67e8fe4cd4f2bf41cb03552b0a9f2d6d77a98752e787788f3dbe35a63cb47",
+      "source_models_sha256": "2d1d68a24fe7a80bffbfe9219e3b4e5d4e4a1fcfa7b95c7376b4b09b79326938",
+      "source_sha256": "c9adb750e97360ee9adafeb89c8b0b9a57b2423dd2470863aa026abaf6a3b61b",
       "source_updated_at": null,
       "source_url": "https://artificialanalysis.ai/leaderboards/models?status=all",
       "undated": []

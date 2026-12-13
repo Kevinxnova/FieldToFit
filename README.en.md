@@ -38,15 +38,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.22.15](CHANGELOG.md#v1.22.15)** · Release tag not yet published
+**Current source version: [v1.22.16](CHANGELOG.md#v1.22.16)** · Release tag not yet published
 <!-- current-version:end -->
 
 Source and deployed versions are verified separately; see this release's [validation and deployment evidence](docs/validation/README.md) for website status.
 
 <!-- latest-summary:start -->
-- Add Chinese and English Dispatch retirement cards covering export options, organization policy and the retention window.
-- Redraw Table 1 of OpenAI’s inference study with separate per-query electricity and water measures, units and distribution statistics.
-- Link each share image to the matching language version of D-469 with a QR code.
+- List Nex N3-Flash-Preview (max) and Beam 2.0 (Pre-RL Checkpoint) under missing coordinates. Both have scores and neither has a reported cost per benchmark task.
+- Update the source attribution for Nex-N2-Pro while retaining its record and date.
+- Reflect the Artificial Analysis deprecation flags for five GPT-6.2 Astra configurations. Keep all 161 plotted points and the existing flagship selections.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).

@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.16"></a>
+## v1.22.16 · Nex N3 与 Beam 2.0 的评测记录 · 2026-12-13
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Benchmark results for Nex N3 and the Beam 2.0 checkpoint -->
+<!-- release-summary:zh:start -->
+- 在缺项表中收录 Nex N3-Flash-Preview (max) 和 Beam 2.0 (Pre-RL Checkpoint)。两项均有评分，尚无每项评测任务成本。
+- 更新 Nex-N2-Pro 的来源机构，保留原记录和日期。
+- 同步 Artificial Analysis 对 GPT-6.2 Astra 五个配置的旧版本标记，保留原有 161 个图点和旗舰选择。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- List Nex N3-Flash-Preview (max) and Beam 2.0 (Pre-RL Checkpoint) under missing coordinates. Both have scores and neither has a reported cost per benchmark task.
+- Update the source attribution for Nex-N2-Pro while retaining its record and date.
+- Reflect the Artificial Analysis deprecation flags for five GPT-6.2 Astra configurations. Keep all 161 plotted points and the existing flagship selections.
+<!-- release-summary:en:end -->
+
+对应 REQ-7。沿用现有接口、计价单位及数据结构，无需迁移。Arena 保留上次完整审核的 99 个点。[核验记录](docs/validation/2026-12-13-model-landscape.md)
+
 <a id="v1.22.15"></a>
 ## v1.22.15 · Dispatch 停用资料保存与 AI 请求能耗 · 2026-12-12
 <!-- release-tag:unpublished -->
