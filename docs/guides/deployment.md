@@ -1,6 +1,6 @@
 # 部署与升级
 
-正式站点为 https://fieldtofit.top，实际版本以 `/api/health` 为准；Vercel/Turso 公网读取和精选 MCP 工具已验；v1.1.0 生产迁移、草稿保存及原样发布已验；容器实际构建、全库灾难恢复和连续日周期仍待验，状态见 [REQ-O-03](../../FieldToFit-PM.md#req-15)。
+正式站点为 https://fieldtofit.top，运行版本以 `/api/health` 为准。[2026-12-13 的部署记录](../validation/2026-12-13-model-landscape.md)采用香港 ECS 和 Caddy。下文保留 Vercel 与 Turso 的兼容配置。实际部署和验收状态见[项目总览](../../FieldToFit-PM.md#req-15)。
 
 ## 本地 SQLite 与单服务部署
 
@@ -36,7 +36,7 @@ macOS 的 `scripts/setup-mac.sh` 会安装依赖、初始化配置指定的数�
 
 仓库保留 Dockerfile 与 compose.yaml，可通过 `docker compose up --build` 启动 web 和每日 collector，共用持久化卷。当前环境尚未实际构建容器，不能把配置存在当作容器验收通过。可选的技术验证依赖不在默认运行镜像内。
 
-## Vercel 与 Turso
+## Vercel 与 Turso 兼容配置
 
 保留仓库根目录为部署入口。`vercel.json` 构建前端并映射 Python API，远程数据库和管理凭证放在平台环境变量中。前后端同源时留空 `VITE_API_URL`；分开时填写 API origin，不附加 `/api`，并允许对应的前端 origin。
 

@@ -3,14 +3,16 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from '@fieldtofit/locale/router';
 import { useReadingUpdates } from '../../api/reading';
 import { hasReadingPosition, restoreReadingPosition, saveReadingPosition } from './readingPosition';
+import { isReadingList } from './readingSections';
 import { useWorkspace } from './UI';
 
 export function ReadingSession(){
   const browserLocation=useBrowserLocation();
   const location=useLocation(),navigation=useNavigationType(),{pick}=useWorkspace();
   const evolution=location.pathname.startsWith('/for-you/evolution');
-  const relevant=evolution||/^\/(for-you(?:\/(?:news|watch|models|codex|hot-cards|openai|anthropic))?$|news\/|watch\/|maps(?:\/|$))/.test(location.pathname);
-  const updates=useReadingUpdates(relevant&&!evolution,location.pathname.startsWith('/for-you')), first=useRef(true), previousPath=useRef(location.pathname), pendingRestore=useRef(false);
+  const list=isReadingList(location.pathname);
+  const relevant=evolution||list||/^\/(news\/|watch\/|maps(?:\/|$))/.test(location.pathname);
+  const updates=useReadingUpdates(relevant&&!evolution,list), first=useRef(true), previousPath=useRef(location.pathname), pendingRestore=useRef(false);
   useEffect(()=>{const previous=window.history.scrollRestoration;window.history.scrollRestoration='manual';return()=>{window.history.scrollRestoration=previous;};},[]);
   useLayoutEffect(()=>{
     const returning=navigation==='POP'||location.state?.readingRestore||location.state?.restoreReading;

@@ -13,6 +13,52 @@ from backend.db import get_db
 PATH = '/api/v1/platform/reading'
 
 
+@pytest.mark.parametrize('lang', ['zh', 'en'])
+def test_one_news_validation_per_public_item_even_for_filtered_reads(client, monkeypatch, lang):
+    from backend.knowledge import platform_news
+    from test_mcp_reading import call as rpc
+
+    source = json.loads(platform_news.CONTENT_PATH.read_text())
+    expected = [item['id'] for item in source['items'] if item['state'] == 'published']
+    original = platform_news.reading_fields
+    calls = []
+
+    def counted(item):
+        calls.append(item['id'])
+        return original(item)
+
+    monkeypatch.setattr(platform_news, 'reading_fields', counted)
+    params = {'lang': lang, 'id': expected[0]}
+    item = client.get('/api/v1/platform/news', query_string=params).json
+    assert calls == expected
+    calls.clear()
+    assert rpc(client, 'curated_news', **params)['structuredContent'] == item
+    assert calls == expected
+    calls.clear()
+    overview = client.get(PATH, query_string={'view': 'home', 'lang': lang}).json
+    assert overview['news']['revision'] == item['revision']
+    assert calls == expected
+    calls.clear()
+    assert client.get(PATH, query_string={'view': 'ai-science', 'lang': lang}).status_code == 200
+    assert calls == []
+
+
+def test_views_do_not_edit_or_return_shared_nested_cache_entries(client):
+    from backend.knowledge.home_preview import VIEWS
+
+    full = client.get(PATH).json
+    for view in VIEWS:
+        with client.application.test_request_context(PATH):
+            data = reading.overview(view=view)
+            data['safety']['items'][0].clear()
+            data['watch']['groups'][0].clear()
+            for item in data['news']['items']:
+                item['sources'].clear()
+            for source in data['charts']['sources']:
+                source['points'].clear()
+    assert client.get(PATH).json == full
+
+
 def test_summary_preserves_default_reading_and_full_search(client):
     full = {k: client.get('/api/v1/platform/'+k).json for k in ('news','watch','model-landscape')}
     response = client.get(PATH)

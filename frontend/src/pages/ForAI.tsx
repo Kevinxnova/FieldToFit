@@ -128,11 +128,12 @@ export function ForAI() {
   ];
   return <div className="platform-page ai-page"><VisitReady/>
     <header className="ai-hero">
-      <div className="ai-hero-copy"><p className="ai-kicker"><span/> FOR YOUR AI</p><h1>{pick(...searchPages['/for-your-ai'].heading)}</h1><p className="ai-intro">{pick(...searchPages['/for-your-ai'].description)}</p><div className="ai-trust"><span><Icon name="source" size={14}/>{pick('出处可追溯', 'Traceable sources')}</span><span><Icon name="book" size={14}/>{pick('公开资料，只读接入', 'Public materials, read-only')}</span></div><div className="ai-hero-actions"><a className="button primary" href="#ai-connect">{pick('连接我的 AI', 'Connect my AI')} <Icon name="arrow" size={16}/></a><a className="ai-inline-link" href="#ai-materials">{pick('直接带走资料', 'Take a source package')} <Icon name="arrow" size={16}/></a></div></div>
+      <div className="ai-hero-copy"><p className="ai-kicker"><span/> FOR YOUR AI</p><h1>{pick(...searchPages['/for-your-ai'].heading)}</h1><p className="ai-intro">{pick(...searchPages['/for-your-ai'].description)}</p><div className="ai-trust"><span><Icon name="source" size={14}/>{pick('出处可追溯', 'Traceable sources')}</span><span><Icon name="book" size={14}/>{pick('公开资料，只读接入', 'Public materials, read-only')}</span></div></div>
       <div className="ai-connection-art" aria-hidden="true"><div className="ai-art-grid"/><span className="ai-art-label">FIELDTOFIT / SOURCE LAYER</span><div className="ai-source-stack"><span><i>01</i>{pick('动态', 'Updates')}</span><span><i>02</i>{pick('档案', 'Profiles')}</span><span><i>03</i>{pick('原文', 'Sources')}</span></div><div className="ai-glass-orb"><svg className="ai-brand-mark" viewBox="0 0 160 112" fill="currentColor" focusable="false"><rect x="0" y="32" width="24" height="24"/><rect x="32" y="32" width="24" height="24"/><rect x="0" y="64" width="24" height="24"/><rect x="32" y="64" width="24" height="24"/><path d="M64 0H160V24H104V32H88V80H104V112H64Z"/><rect x="96" y="40" width="24" height="24"/><rect x="128" y="40" width="24" height="24"/></svg></div><div className="ai-art-path"><i/><i/><i/></div><div className={'ai-target ai-target-'+clientId}><ClientLogo client={client}/><strong>{client.name}</strong></div><span className="ai-art-foot">{pick('同一份资料，延伸到你的 AI', 'YOUR SOURCES, WITHIN REACH')}</span></div>
     </header>
 
-    <section className="ai-onboarding" id="ai-connect" aria-labelledby="ai-connect-title">
+    <PurposeNavigation/>
+    <section className="ai-onboarding" id="ai-connect" tabIndex={-1} aria-labelledby="ai-connect-title">
       <div className="ai-section-heading"><div><p className="ai-kicker">01 / CONNECT</p><h2 id="ai-connect-title">{pick('你使用哪款 AI？', 'Choose your AI.')}</h2></div><p>{pick('选好客户端，跟着三步接入。', 'Pick your client. Follow three steps.')}</p></div>
       <div className="ai-client-picker" role="group" aria-label={pick('选择 AI 客户端', 'Choose an AI client')}>{clients.map(item => <button key={item.id} type="button" aria-pressed={item.id === clientId} onClick={() => {setClientId(item.id);setModeId(item.modes[0].id);}}><ClientLogo client={item}/><span><strong>{item.name}</strong><small>{t(item.caption)}</small></span><span className="ai-choice-dot">{item.id === clientId && <Icon name="check" size={12}/>}</span></button>)}</div>
       <div className="ai-guide">
@@ -153,11 +154,48 @@ export function ForAI() {
       </div>
     </section>
 
-    <section className="ai-first-read" id="ai-first-read" aria-labelledby="ai-first-title"><div><p className="ai-kicker">02 / FIRST CONVERSATION</p><h2 id="ai-first-title">{pick('第一句话，从这里开始。', 'Start the conversation.')}</h2><p>{pick('添加服务后，把这句话发给你的 AI。', 'After adding the service, send this to your AI.')}</p></div><div className="ai-question"><span className="ai-quote-mark" aria-hidden="true">“</span><p>{pick('从 FieldToFit 找到 Claude 的资料，读完一项，并告诉我出处。', 'Find Claude in FieldToFit, read one entry, and show me the sources.')}</p><CopyAction text={testQuestion} label={pick('复制测试问题', 'Copy test question')}/></div><p className="ai-read-result"><Icon name="check" size={17}/>{pick('看到实际工具调用，以及带出处、修订和核验日期的回答，才算完成这次读取。', 'Look for an actual tool call and an answer with sources, revision and review date to confirm the read.')}</p></section>
+    <section className="ai-first-read" id="ai-first-read" aria-labelledby="ai-first-title"><div><p className="ai-kicker">01 / FIRST CONVERSATION</p><h2 id="ai-first-title">{pick('第一句话，从这里开始。', 'Start the conversation.')}</h2><p>{pick('添加服务后，把这句话发给你的 AI。', 'After adding the service, send this to your AI.')}</p></div><div className="ai-question"><span className="ai-quote-mark" aria-hidden="true">“</span><p>{pick('从 FieldToFit 找到 Claude 的资料，读完一项，并告诉我出处。', 'Find Claude in FieldToFit, read one entry, and show me the sources.')}</p><CopyAction text={testQuestion} label={pick('复制测试问题', 'Copy test question')}/></div><p className="ai-read-result"><Icon name="check" size={17}/>{pick('看到实际工具调用，以及带出处、修订和核验日期的回答，才算完成这次读取。', 'Look for an actual tool call and an answer with sources, revision and review date to confirm the read.')}</p></section>
 
+    <section className="ai-materials" id="ai-materials" tabIndex={-1} aria-labelledby="ai-materials-title">
+      <div className="ai-section-heading">
+        <div><p className="ai-kicker">02 / SEARCH</p><h2 id="ai-materials-title">{pick('查找资料', 'Find materials')}</h2></div>
+        <p>{pick('从动态、档案和已存原文中选取最多 10 项，打包后复制或下载。', 'Choose up to 10 entries from news, profiles and stored sources to copy or download.')}</p>
+      </div>
+      <UnifiedLookup key={'lookup-'+zh+'-'+accessRevision}/>
+    </section>
+
+    <section className="ai-analysis" id="ai-analysis" tabIndex={-1} aria-labelledby="ai-analysis-title">
+      <div className="ai-section-heading">
+        <div><p className="ai-kicker">03 / ANALYZE</p><h2 id="ai-analysis-title">{pick('带着证据深入分析', 'Analyze the evidence')}</h2></div>
+        <a className="ai-inline-link" href="#ai-materials">{pick('选择资料包内容', 'Choose source materials')} ↑</a>
+      </div>
+      <div className="analysis-study">
+        <div>
+          <h3>{pick('沿着一个问题读前作', 'Trace a research question')}</h3>
+          <p>{pick('打开一篇研究，在证据位置旁复制研究资料。有关联前作时，两篇会一起交给你的 AI，对照方法、验证过程与适用边界。', 'Open a study and copy the research next to its cited evidence. When a reviewed predecessor exists, both studies are included so your AI can compare methods, checks and limits.')}</p>
+        </div>
+        <Link className="button" to="/for-you/ai-science">{pick('浏览 AI 科学研究', 'Browse research')} ↗</Link>
+      </div>
+      <details className="ai-disclosure">
+        <summary>{pick('浏览全部持续关注档案', 'Browse all ongoing-watch profiles')}<span>↗</span></summary>
+        <WatchAI key={'watch-'+accessRevision}/>
+        <DeveloperProjects key={'projects-'+accessRevision} ai/>
+      </details>
+      <details className="ai-disclosure">
+        <summary>{pick('技术报告与分析资料', 'Technical reports and analysis')}<span>↗</span></summary>
+        <MapsAI/>
+      </details>
+      <h3 className="ai-prompt-title">{pick('接入后可以这样问', 'Questions for your connected AI')}</h3>
     <section className="ai-examples" aria-label={pick('接入后的提问示例', 'Questions to try after setup')}>{examples.map((example, i) => <article key={i}><span className="ai-example-index">0{i + 1}</span><h3>{example.title}</h3><p>{example.text}</p><CopyAction key={example.prompt} text={example.prompt + boundedHint + languageHint} label={pick('复制这个问题', 'Copy this question')}/></article>)}</section>
 
-    <section className="ai-sync" id="ai-science-agent"><div><h3>{pick('追踪 AI科学研究','Track AI science research')}</h3></div>
+    </section>
+
+    <section className="ai-advanced" id="ai-tracking" tabIndex={-1} aria-labelledby="ai-advanced-title">
+      <div className="ai-section-heading">
+        <div><p className="ai-kicker">04 / TRACK</p><h2 id="ai-advanced-title">{pick('持续跟踪更新', 'Track changes')}</h2></div>
+        <p>{pick('由你的 AI 客户端安排定时读取。', 'Schedule recurring reads in your own client.')}</p>
+      </div>
+    <section className="ai-sync" id="ai-science-agent"><div><Icon name="book" size={22}/><h3>{pick('追踪 AI科学研究','Track AI science research')}</h3></div>
       <a href="#ai-connect">{pick('连接我的 Agent','Connect my agent')}</a> · <Link to="/for-you/ai-science">{pick('查看研究专题','Browse research')}</Link>
       {[
         [pick('近七日科研简报','Research from the past week'),pick('用 curated_news，topic=ai-science，since 取北京时间今天往前六天的日期。按数学和物理整理最近七个自然日发布的研究，保留日期、验证方式、论文和详情链接；无新增则说明。','Use curated_news with topic=ai-science and since set to six calendar days before today in Beijing. Group the seven-day results by field. Include original dates, validation, paper and detail links. Report an empty window explicitly.')],
@@ -165,9 +203,6 @@ export function ForAI() {
         [pick('从上次继续','Continue from my checkpoint'),pick('调用 curated_changes，scope=ai-science，limit=10。逐页保存结果，用 next_cursor 续页，末页才保存 resume_cursor。以后用相同语言和 limit 续读，报告新增、更正与撤回，删除缓存中撤回项。游标过期或分页期间修订变化时重新完整同步，完成后替换缓存。定时运行由我的客户端安排。','Call curated_changes with scope=ai-science and limit=10. Store each page and follow next_cursor. Save resume_cursor after the final page. Resume with the same language and limit, report additions, corrections and withdrawals, and remove withdrawn entries. On expiry or a change during paging, complete a fresh sync and replace the cache. Schedule polling in my client.')]
       ].map(([label,prompt])=><article className="science-prompt" key={label}><h4>{label}</h4><p>{prompt}</p><CopyAction text={prompt+boundedHint+languageHint} label={pick('复制提问','Copy question')}/></article>)}
     </section>
-    <section className="ai-materials" id="ai-materials" aria-labelledby="ai-materials-title"><div className="ai-section-heading"><div><p className="ai-kicker">03 / TAKE IT WITH YOU</p><h2 id="ai-materials-title">{pick('先挑一份资料，也可以。', 'Start with a source package.')}</h2></div><p>{pick('搜索、预览，再复制或下载给 AI。', 'Search, preview, then copy or download for your AI.')}</p></div><UnifiedLookup key={'lookup-'+zh+'-'+accessRevision}/><details className="ai-disclosure"><summary>{pick('浏览全部持续关注档案', 'Browse all ongoing-watch profiles')}<span>↗</span></summary><WatchAI key={'watch-'+accessRevision}/><DeveloperProjects key={'projects-'+accessRevision} ai/></details><details className="ai-disclosure"><summary>{pick('技术报告与分析资料', 'Technical reports and analysis')}<span>↗</span></summary><MapsAI/></details></section>
-
-    <section className="ai-advanced" aria-labelledby="ai-advanced-title"><div className="ai-section-heading"><div><p className="ai-kicker">04 / KEEP EXPLORING</p><h2 id="ai-advanced-title">{pick('让资料持续跟上。', 'Keep your sources close.')}</h2></div><Link to="/for-you">For you <span aria-hidden="true">↗</span></Link></div>
       <section className="ai-sync" id="ai-codex-sync"><div><Icon name="clock" size={22}/><h3>{pick('Codex 专题，每日同步', 'Codex topic, daily sync')}</h3><p>{pick('通过专题专用连接读取全部日志，再接收新增、更正和撤回。', 'Use the dedicated topic connection to read the logs, then follow additions, corrections and removals.')}</p></div><CodexShare initiallyOpen/><Link className="ai-inline-link" to="/for-you#news-codex-28-days">{pick('查看专题日志', 'View the topic logs')} <Icon name="arrow" size={15}/></Link></section>
       <details className="ai-disclosure"><summary>{pick('通用接入、私有部署与更多帮助', 'General setup, private hosting and help')}<span>＋</span></summary><div className="ai-help"><h3>{pick('通用 HTTP MCP 配置', 'Generic HTTP MCP configuration')}</h3><p>{pick('客户端字段可能不同，请以所用客户端的官方说明为准。', 'Client fields vary; follow your client’s official documentation.')}</p><pre>{config}</pre><CopyAction text={config} label={pick('复制通用配置', 'Copy generic configuration')} tracked/><CopyAction key={instructions} text={instructions} label={pick('复制 MCP 接入说明', 'Copy MCP setup instructions')} tracked/>
       <h3>{pick('找不到入口或读取失败？', 'Missing a setting or unable to read?')}</h3><p>{pick('核对上方官方说明和客户端版本。已添加同名服务时先检查现有配置；没有工具时重新打开会话，并核对工具是否启用。也可以使用上方资料下载。', 'Check the official guide and your client version. If the name already exists, inspect its configuration. If tools are missing, reopen the session and check whether they are enabled. You can also download materials above.')}</p>
@@ -175,4 +210,33 @@ export function ForAI() {
       <h3>{pick('私有部署的读取权限', 'Read access for private deployments')}</h3><p>{pick('读取令牌只保存在本次浏览器会话，不进入复制内容。客户端需要另行设置 Authorization: Bearer；不要使用管理员密码。', 'Read tokens stay in this browser session and are excluded from copied content. Configure Authorization: Bearer separately in the client; never use an admin password.')}</p><form className="platform-search" onSubmit={event => {event.preventDefault();if (token) sessionStorage.setItem('fieldtofit-read-token', token);else sessionStorage.removeItem('fieldtofit-read-token');setToken('');setAccessRevision(value => value + 1);notify(pick('读取设置已更新', 'Read access updated'));}}><input type="password" autoComplete="off" aria-label={pick('读取令牌', 'Read token')} value={token} onChange={event => setToken(event.target.value)}/><button className="button">{pick('保存读取设置', 'Save read access')}</button></form><h3>{pick('本地 stdio 桥接', 'Local stdio bridge')}</h3><p>{pick('后端运行后，在项目目录启动；客户端需要该 Python 的绝对路径。', 'With the backend running, start from the project directory; your client needs the absolute Python path.')}</p><pre>.venv/bin/python -m backend.mcp_stdio</pre><p>FIELDTOFIT_MCP_URL = {endpoint}</p></div></details>
     </section>
   </div>;
+}
+
+
+function PurposeNavigation() {
+  const {pick}=useWorkspace();
+  const goals = [
+    ['ai-connect', pick('接入 AI','Connect'), pick('选择客户端，验证连接','Set up and test your client')],
+    ['ai-materials', pick('查找资料','Find materials'), pick('检索、选取与打包','Search and build a package')],
+    ['ai-analysis', pick('深入分析','Analyze'), pick('对照研究、报告与原文','Compare studies and sources')],
+    ['ai-tracking', pick('持续跟踪','Track changes'), pick('续读新资料和更正','Follow updates and corrections')],
+  ];
+  // A route transition can mount this page after the browser handled its fragment.
+  useEffect(() => {
+    const id = location.hash?.slice(1);
+    if (!id || !/^ai-[a-z-]+$/.test(id)) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const disclosure = target.closest('details');
+    if (disclosure) disclosure.open = true;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block:'start'});
+  }, []);
+  return <nav className="ai-purposes" aria-label={pick('使用方式', 'Ways to use FieldToFit')}>
+    {goals.map(([id,title,detail],index)=><a key={id} href={'#'+id}>
+      <span aria-hidden="true">0{index+1}</span>
+      <strong>{title}</strong><span aria-hidden="true">↓</span>
+      <small>{detail}</small>
+    </a>)}
+  </nav>;
 }

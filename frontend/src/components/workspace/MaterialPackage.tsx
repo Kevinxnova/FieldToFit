@@ -65,7 +65,11 @@ export function MaterialPackage({ references }: { references: PackageRef[] }) {
     {busy && <p role="status">{pick('正在核对版本并整理原文…', 'Checking revisions and gathering source text…')}</p>}
     {error && <p role="alert">{error}</p>}
     {coverage && <div className="platform-package-coverage" role="status">
-      <strong>{coverage.all_stored_text_included ? pick('所存文本已全部包含', 'All stored text included') : pick('部分材料未包含，请查看包内说明', 'Some material is not included; see package details')}</strong>
+      <strong>{!coverage.all_stored_text_included
+        ? pick('部分材料未包含，请查看包内说明', 'See package details for missing material')
+        : coverage.included_characters > 0
+          ? pick('所存文本已全部包含', 'All stored text included')
+          : pick('资料包中没有原文正文', 'No source text in this package')}</strong>
       <p>{coverage.available_objects} / {coverage.requested_objects} {pick('个对象可用', 'objects available')} · {coverage.included_characters.toLocaleString()} {pick('正文字符', 'source characters')} · {coverage.link_only_materials} {pick('份仅有链接', 'link-only materials')} · {coverage.deferred_materials} {pick('份需续读', 'materials need continuation')} · {coverage.unavailable_materials} {pick('份材料不可用', 'unavailable materials')}</p>
       <p className="muted">{pick('范围限于已登记材料，不代表上游全部文档。文件中的原文可离线交给 AI；仅有链接和未包含部分仍需继续读取。导出后内容可能更新或撤回。', 'Coverage is limited to registered materials, not all upstream documentation. Included text works offline; links and omitted text require further reading. Sources may change or be withdrawn after export.')}</p>
     </div>}

@@ -89,14 +89,14 @@ def test_no_events_means_no_invented_watch_updates_or_filled_slots(client):
     full['news']['report_selection']['ids'] = []
     home = project(full, 'home')
     assert not home['watch']['items']
-    assert home['home_preview'] == {'companies':{'openai':[],'anthropic':[]}, 'codex_total':98, 'highlights':[], 'hot_cards':[], 'reports':[], 'codex':[], 'watch_events':[]}
+    assert home['home_preview'] == {'ai_science':[], 'companies':{'openai':[],'anthropic':[]}, 'codex_total':98, 'highlights':[], 'hot_cards':[], 'reports':[], 'codex':[], 'watch_events':[]}
     assert home['watch']['groups'] == original['watch']['groups']
 
 
-def test_public_pages_bootstrap_same_projection_and_seven_section_order(site):
-    order = ['daily-preview','recent-news','hot-information-cards','technical-evolution-maps','openai-updates','anthropic-updates','historical-topics','news-codex-28-days','model-landscape','resource-dossiers']
+def test_public_pages_bootstrap_same_projection_and_reading_groups(site):
+    order = ['daily-preview','recent-news','hot-information-cards','technical-evolution-maps','ai-science','llm-evolution','openai-updates','anthropic-updates','model-landscape','resource-dossiers','historical-topics','news-codex-28-days','developer-projects']
     for prefix, lang in (('', 'zh'),('/en','en')):
-        for view in ('home','news','hot-cards','codex','models','watch'):
+        for view in ('home','news','hot-cards','codex','models','watch','openai','anthropic','ai-science'):
             path = '/for-you'+('' if view == 'home' else '/'+view)
             response = site.get(prefix+path)
             assert response.status_code == 200, (path,response.text[:200])
@@ -108,10 +108,26 @@ def test_public_pages_bootstrap_same_projection_and_seven_section_order(site):
             if view == 'home':
                 positions = [response.text.index('id="'+anchor+'"') for anchor in order]
                 assert positions == sorted(positions)
+                for target in ('daily-preview', 'technical-evolution-maps', 'openai-updates', 'historical-topics'):
+                    assert f'href="#{target}"' in response.text
                 assert 'codex-month-grid' not in response.text
                 assert 'class="watch-table"' not in response.text
                 for slug in ('news','models','watch','hot-cards','codex'):
                     assert 'href="'+prefix+'/for-you/'+slug in response.text
+
+
+def test_ai_onboarding_destinations_and_research_link_without_scripts(site):
+    for prefix in ('', '/en'):
+        response = site.get(prefix+'/for-your-ai')
+        assert response.status_code == 200
+        page = BeautifulSoup(response.text, 'html.parser')
+        targets = ['ai-connect', 'ai-materials', 'ai-analysis', 'ai-tracking']
+        assert [a['href'] for a in page.select('nav a[href^="#ai-"]')] == ['#'+x for x in targets]
+        for target in targets:
+            assert len(page.select('#'+target)) == 1
+        assert page.select_one('#ai-materials #ai-lookup')
+        assert page.select_one('#ai-analysis #ai-technical-maps a')['href'] == prefix+'/maps'
+        assert page.select_one('#ai-tracking #ai-science-agent a')['href'] == prefix+'/for-you/ai-science'
 
 
 def test_watch_search_still_matches_complete_profile_body(client):

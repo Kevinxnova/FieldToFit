@@ -1,3 +1,4 @@
+import { isLookupReturn } from '../components/workspace/readingSections';
 import { ForYouHome } from './ForYouHome';
 import { searchPages } from '../search';
 import { VisitReady } from '../components/workspace/SiteVisits';
@@ -6,7 +7,7 @@ import { SourceContext, ObjectSourceStatus, type SourceCheck } from '../componen
 import { MaterialPackage, type PackageRef } from '../components/workspace/MaterialPackage';
 import { version as appVersion } from '../../package.json';
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, Navigate, useSearchParams } from "@fieldtofit/locale/router";
+import { Link, Navigate, useSearchParams, useLocation, useNavigate } from "@fieldtofit/locale/router";
 import { BASE, request, useRemote, type Fact } from "../api/knowledge";
 import { dateText, SourceLink, useWorkspace } from "../components/workspace/UI";
 
@@ -106,7 +107,15 @@ function LegacyCatalog() {
   const result = useRemote<Catalog>('/v1/platform/objects?' + filters);
   const filtered = ['q','type','source','since','until'].some(k => !!params.get(k));
   const submit = (e: FormEvent) => { e.preventDefault(); setParams(p => { p.set('q', query); p.delete('offset'); p.delete('cursor'); p.delete('object'); p.delete('revision'); return p; }); };
-  const close = () => { setParams(p => { p.delete('object'); p.delete('revision'); return p; }); };
+  const navigate = useNavigate();
+  const source = useLocation().state?.readingReturn;
+  const close = () => {
+    if (isLookupReturn(source?.url)) {
+      navigate(source.url, {state: {restoreReading:true, readingRestore:source.id}});
+      return;
+    }
+    setParams(p => { p.delete('object'); p.delete('revision'); return p; });
+  };
   if (params.get('object')) return <Detail key={params.get('object') + ':' + params.get('revision')} id={params.get('object')!} revision={params.get('revision') || ''} onClose={close} />;
   return <div className="legacy-library">
     <section className="dossier-section"><div className="platform-section-heading"><h2 id="legacy-library" tabIndex={-1}>{pick("历史资料与原文库", "Stored-source library")}</h2><span>{result.data?.total ?? '—'} {pick("项已审核对象", "reviewed objects")}</span></div>

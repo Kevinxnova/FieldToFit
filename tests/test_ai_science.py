@@ -1,4 +1,7 @@
 """Topic publication, reviewed dates and client checkpoints on disposable SQLite."""
+import hashlib
+import json
+
 from bs4 import BeautifulSoup
 from test_knowledge import client
 from test_search_pages import site
@@ -38,11 +41,24 @@ def test_science_lifecycle(site):
         assert module.find_previous('section')['id']=='technical-evolution-maps'
         assert module.find_next_sibling('section')['id']=='llm-evolution'
         assert [a['href'].split('/')[-1] for a in module.select('h3 a')]==ids[:0:-1]
+        boot = json.loads(home.select_one('#fieldtofit-reading').string)['data']
+        public = site.get('/api/v1/platform/news', query_string={'lang': lang, 'topic': 'ai-science'}).json
+        assert public == read(site, 'curated_news', topic='ai-science', lang=lang)
+        assert boot['news']['revision'] == public['revision']
+        assert boot['home_preview']['ai_science'] == [i['id'] for i in public['items'][:3]]
+        assert 'INTERNAL-SECRET' not in json.dumps(public)
         result = read(site,'curated_news',topic='ai-science',since='2025-02-03',lang=lang)
         assert [i['id'] for i in result['items']]==ids[:1:-1]
         summary=read(site,'curated_news',topic='ai-science',response_mode='summary',page_size=1,lang=lang)['items'][0]
         assert summary['detail_url'].endswith(prefix+'/news/'+ids[-1])
         assert summary['source_url'] and summary['reading']['arguments']['topic']=='ai-science'
+        assert summary['previous_id'] == ids[-2]
+        for ident in (summary['id'], summary['previous_id']):
+            params = {'lang': lang, 'topic': 'ai-science', 'id': ident, 'revision': public['revision']}
+            record = site.get('/api/v1/platform/news', query_string=params).json
+            chunk = read(site, 'curated_news', **params, response_mode='chunk')
+            encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+            assert chunk['content_hash'] == hashlib.sha256(encoded).hexdigest()
         article=site.get(prefix+'/news/'+ids[-1])
         assert 'Checked by recursion' in article.text
         archive=BeautifulSoup(site.get(prefix+'/for-you/ai-science?field=math').data,'html.parser')
@@ -78,6 +94,13 @@ def test_science_lifecycle(site):
     assert rpc(site,'curated_changes',scope='ai-science',limit=1,cursor=first['next_cursor'])['isError']
     assert poll(cursor=checkpoint)['items']==[{'id':ids[-1],'kind':'removed'}]
     assert rpc(site,'curated_news',topic='ai-science',id=ids[-1])['isError']
+    for prefix, lang in [('', 'zh'), ('/en', 'en')]:
+        assert site.get('/api/v1/platform/news', query_string={'lang': lang, 'topic': 'ai-science', 'id': ids[-1]}).status_code == 404
+        assert site.get(prefix+'/news/'+ids[-1]).status_code in (404, 410)
+        fresh = site.get('/api/v1/platform/reading', query_string={'view': 'home', 'lang': lang}).json
+        assert ids[-1] not in fresh['home_preview']['ai_science']
+        stale = rpc(site, 'curated_news', topic='ai-science', lang=lang, revision=public['revision'])
+        assert stale['isError'] and stale['structuredContent']['code'] == 'news_revision_changed'
     from backend.db import get_db
     with get_db() as db:
         db.execute("UPDATE knowledge_read_snapshots SET expires_at='2000-01-01' WHERE id=?", (checkpoint.split(':')[0],))

@@ -83,6 +83,13 @@ def reading_fields(item):
 
 
 def validate(data):
+    """Keep the editorial validation API while readers reuse the normalized fields."""
+    _validated_fields(data)
+    return data
+
+
+def _validated_fields(data):
+    """Validate the entire collection before filtering, even for a single-item read."""
     if data.get('schema_version') != 'fieldtofit.news.v1' or not isinstance(data.get('items'), list):
         raise ValueError('Invalid news collection')
     for key in ('edition', 'title', 'reviewed_at'):
@@ -91,6 +98,8 @@ def validate(data):
     from backend.knowledge.hot_cards import validate_selection
     validate_selection(data['items'])
     ids, topic_keys, map_slugs, map_questions = set(), set(), set(), set()
+    fields = {}
+    from backend.knowledge.platform_lookup import aliases
     for item in data['items']:
         if not re.fullmatch(r'D-\d{2,}', item['id']) or item['id'] in ids:
             raise ValueError('Duplicate or invalid news identity')
@@ -111,8 +120,10 @@ def validate(data):
             if topic['event_key'] in topic_keys:
                 raise ValueError('专题事件重复，请复用已有动态')
             topic_keys.add(topic['event_key'])
-        from backend.knowledge.platform_lookup import aliases
-        aliases(item.get('aliases', []))
+        names = aliases(item.get('aliases', []))
+        if names:
+            optional['aliases'] = names
+        fields[item['id']] = optional
         if not isinstance(item['highlight'], bool) or not isinstance(item['note'], str) or not isinstance(item['related'], list):
             raise ValueError('Invalid public news fields')
         for source in item['sources']:
@@ -146,7 +157,7 @@ def validate(data):
         roundup = (item.get('codex_28_days') or {}).get('roundup') if item['state'] == 'published' else None
         if roundup and any(s['news_id'] not in ids for s in roundup['steps']):
             raise ValueError('官方小结引用的日志编号不存在')
-    return data
+    return fields
 
 
 def news(q='', id='', revision='', _data=None, company='', topic='', since=''):
@@ -162,7 +173,8 @@ def news(q='', id='', revision='', _data=None, company='', topic='', since=''):
     q, id = text(q, 'q', 200, False).casefold(), text(id, 'id', 100, False)
     try:
         from backend.knowledge.content_workspace import load_published
-        data = validate(_data if _data is not None else load_published('news', CONTENT_PATH))
+        data = _data if _data is not None else load_published('news', CONTENT_PATH)
+        validated = _validated_fields(data)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise PlatformError('News collection is temporarily unavailable', 'news_unavailable', 503) from exc
     fields = ('id', 'name', 'organization', 'title', 'summary', 'source_published_at', 'event_date',
@@ -172,13 +184,10 @@ def news(q='', id='', revision='', _data=None, company='', topic='', since=''):
         if item['state'] != 'published':
             continue
         obj = {k: item[k] for k in fields}
-        obj.update(reading_fields(item))
+        obj.update(validated[item['id']])
         company_topic = company_metadata(item)
         if company_topic:
             obj['company_update'] = company_topic
-        if item.get('aliases'):
-            from backend.knowledge.platform_lookup import aliases
-            obj['aliases'] = aliases(item['aliases'])
         obj['interpretation'] = [{k: point[k] for k in ('title', 'text', 'source_ids', 'locator')} for point in item['interpretation']]
         if obj.get('source_reading'):
             obj['interpretation'] = []
@@ -201,7 +210,8 @@ def news(q='', id='', revision='', _data=None, company='', topic='', since=''):
     from backend.knowledge.codex_progress import projection
     codex_projection = projection(published)
     from backend.knowledge.locale import review_fingerprint
-    translations={i['id']:review_fingerprint(i) for i in data['items'] if i['state']=='published' and review_fingerprint(i)}
+    translations = {i['id']: reviewed for i in data['items']
+                    if i['state'] == 'published' and (reviewed := review_fingerprint(i))}
     fingerprint = hashlib.sha256(json.dumps({'items': published, 'report_selection': report_selection, 'hot_card_selection': hot_card_selection, 'codex_progress': codex_projection, **({'english':translations} if translations else {}), **{k: data[k] for k in ('schema_version', 'edition', 'title', 'reviewed_at')}}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     if revision and revision != fingerprint:
         raise PlatformError('News revision changed; read the current collection', 'news_revision_changed', 409)
@@ -219,8 +229,10 @@ def news(q='', id='', revision='', _data=None, company='', topic='', since=''):
     if topic == 'ai-science':
         return {'schema_version':data['schema_version'], 'topic':topic, 'revision':fingerprint,
                 'total':len(entries), 'items':entries if _data is not None else decorate(entries)}
+    if company or q or id:
+        codex_projection = projection(entries, roundup_items=published)
     return {'schema_version': data['schema_version'], 'edition': data['edition'], 'title': data['title'],
             'reviewed_at': data['reviewed_at'], 'revision': fingerprint, 'total': len(entries),
             'scope': 'reviewed release news; source links and optional reviewed materials have explicit coverage; source_reading contains attributed excerpts and labelled translations; legacy interpretation is FieldToFit editorial',
-            'company_topics': company_projection(entries), 'report_selection': report_selection, 'hot_card_selection': hot_card_selection, 'items': entries if _data is not None else decorate(entries), 'codex_progress': projection(entries, roundup_items=published),
+            'company_topics': company_projection(entries), 'report_selection': report_selection, 'hot_card_selection': hot_card_selection, 'items': entries if _data is not None else decorate(entries), 'codex_progress': codex_projection,
             **({'resolved_from':requested_id,'canonical_id':id} if requested_id and requested_id!=id else {})}

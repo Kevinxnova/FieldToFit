@@ -210,11 +210,13 @@ def idle_remote_lookup(monkeypatch):
 
     class Transport:
         def __init__(self, **kwargs):
+            self.timeout = httpx.Timeout(kwargs['timeout'])
             self.stale = False
             self.closed = False
             clients.append(self)
 
-        def post(self, url, *, json, headers):
+        def post(self, url, *, json, headers, timeout):
+            assert timeout == self.timeout and timeout.write == 30
             results = []
             for request in json['requests']:
                 if request['type'] == 'close':

@@ -1,6 +1,7 @@
 .ai-page { --ai-accent:#28675f; --ai-muted:#65746e; --ai-glass:#ffffffa8; --ai-wash:#edf5f0; container-type:inline-size; }
 .ai-page h1,.ai-page h2,.ai-page h3,.ai-page h4 { text-wrap:balance; }
 .ai-page [id] { scroll-margin-top:100px; }
+.ai-page section[tabindex]:focus-visible { outline:2px solid var(--ai-accent); outline-offset:4px; border-radius:8px; }
 .ai-kicker { display:flex; align-items:center; gap:10px; margin:0 0 18px; font-size:10px; font-weight:650; letter-spacing:.18em; color:var(--ai-accent); }
 .ai-kicker>span { width:6px; height:6px; border-radius:50%; background:var(--ai-accent); box-shadow:0 0 0 5px #5f9f9210; }
 .ai-hero { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:24px; padding:30px 0 44px; }
@@ -63,6 +64,60 @@
 @container (max-width:350px) { .ai-hero h1 { font-size:33px; }.ai-intro { font-size:13px; }.ai-source-stack { left:6%; width:77px; }.ai-glass-orb { left:29%; width:114px; height:114px; top:31px; }.ai-target { right:5%; width:61px; }.ai-client-picker>button { gap:6px; padding:12px 8px; }.ai-client-picker small { font-size:9px; }.ai-section-heading { flex-direction:column; }.ai-section-heading>p { max-width:none; }.ai-first-read { padding:20px 16px; } }
 @media(prefers-reduced-motion:reduce) { .ai-page *,.ai-page *:before,.ai-page *:after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 
-.ai-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }.ai-hero-actions>.button { display:inline-flex; align-items:center; gap:16px; padding:12px 16px; border-radius:8px; font-size:12px; }
 
 .science-prompt{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}.science-prompt h4{margin:0}.science-prompt p{margin:.45rem 0}
+.ai-page .ai-hero { padding: 10px 0 26px; }
+.ai-purposes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ai-purposes a {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 10px;
+  align-content: start;
+  align-items: baseline;
+  padding: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ai-purposes a + a { border-inline-start: 1px solid var(--line); }
+.ai-purposes a:hover, .ai-purposes a:focus-visible { background: var(--ai-wash); }
+.ai-purposes a:focus-visible { outline: 2px solid var(--ai-accent); outline-offset: -3px; }
+.ai-purposes span { color: var(--ai-accent); font: 13px ui-monospace, monospace; }
+.ai-purposes strong { font-size: 16px; line-height: 1.3; font-weight: 600; }
+.ai-purposes small { grid-column: 1/-1; font-size: 12px; color: var(--ai-muted); line-height: 1.5; }
+.ai-page :is(.ai-materials, .ai-analysis, .ai-advanced) { margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--line); }
+.ai-page .ai-sync + .ai-sync { margin-top: 20px; }
+.ai-page .ai-sync h3 { margin-left: 6px; }
+.ai-page .ai-sync > div:first-child { margin-bottom: 10px; }
+.ai-page .ai-sync > a { font-size: 13px; }
+.ai-page .ai-sync p { font-size: 14px; overflow-wrap: anywhere; }
+.ai-page .ai-prompt-title { margin: 32px 0 0; font-size: 17px; }
+.analysis-study {
+  display: flex; align-items: center; justify-content: space-between; gap: 30px;
+  background: var(--ai-wash); padding: 24px; border-radius: 14px; margin-bottom: 8px;
+}
+.analysis-study h3 { font-size: 18px; font-weight: 600; margin: 0 0 10px; }
+.analysis-study p { font-size: 14px; line-height: 1.8; margin: 0; max-width: 66ch; }
+.analysis-study .button { flex-shrink: 0; }
+@container (max-width:800px) {
+  .ai-purposes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ai-purposes a { padding: 14px; }
+  .ai-purposes a:nth-child(odd) { border-inline-start: 0; }
+  .ai-purposes a:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .analysis-study { align-items: start; flex-direction: column; gap: 14px; }
+}
+@container (max-width:450px) {
+  .ai-purposes a { gap: 6px; padding: 13px 10px; }
+  .ai-purposes strong { font-size: 14px; }
+  .ai-purposes small { font-size: 11px; }
+  .ai-purposes a span:first-child { display: none; }
+  .ai-purposes a { grid-template-columns: 1fr auto; }
+  .ai-page :is(.ai-sync, .analysis-study, .ai-materials .unified-lookup) { padding: 15px; }
+}

@@ -3,9 +3,9 @@ import base64
 import hashlib
 import json
 
+from backend.knowledge.mcp_contract import BOUNDED_TOOLS as TOOLS
 from backend.knowledge.platform import PlatformError
 
-TOOLS = {'curated_news', 'curated_watch', 'curated_maps'}
 CONTROLS = {'response_mode', 'response_cursor', 'page_size', 'max_characters'}
 TEXT_BUDGET = 10000  # UTF-8 bytes after JSON string escaping, leaving room for metadata.
 

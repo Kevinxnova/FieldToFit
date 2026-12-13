@@ -1,6 +1,6 @@
 # 本地开发与浏览
 
-本指南对应 **FieldToFit v1.0.0**。首页为 `/for-you`，AI 页 `/for-your-ai`，辅助介绍 `/about`。前端需要开发服务或构建后由服务器提供，不能双击 HTML 文件获得完整服务。精选样本与迁移见[平台指南](platform.md)。
+首页为 `/for-you`，AI 页为 `/for-your-ai`，辅助介绍为 `/about`。使用前端开发服务，或由 Flask 提供构建后的静态资源。精选样本与迁移见[平台指南](platform.md)。
 
 环境：Python 3.12/3.13、Node.js 20+。默认使用本地 SQLite；浏览已有资料、基础检索和 MCP 读取不需要生成模型凭证。
 
@@ -77,9 +77,23 @@ export FIELDTOFIT_DATA_DIR="$(mktemp -d /tmp/fieldtofit-preview.XXXXXX)"
 source .venv/bin/activate
 PYTHON_DOTENV_DISABLED=1 TURSO_DATABASE_URL='' TURSO_AUTH_TOKEN='' pytest
 cd frontend
+npm run test:behavior
 npm run build
 cd ..
 python scripts/maintenance/check_repository.py
 ```
 
 真实 Turso / MiniMax 集成检查默认跳过，需要单独配置受控环境并显式启用。MCP 和技术运行脚本见 [examples 导航](../../examples/README.md)。
+
+### 阅读工作台浏览器回归
+
+生产构建完成后，在仓库根目录运行 `python -B tests/browser/reading-workspace-server.py`。该服务绑定本机 18169 端口，使用临时 SQLite 和两条相互关联的测试研究。结束后用 Ctrl+C 关闭服务。
+
+在另一个终端运行以下命令。需要本机已有 Playwright 和 Chromium。非默认安装可用 `PLAYWRIGHT_MODULE` 指定 Playwright 的模块路径，用 `READING_CHROMIUM` 指定浏览器可执行文件。设置 `READING_OUTPUT` 为已有目录可保存工作台截图。
+
+```bash
+node tests/browser/reading-workspace.cjs
+node tests/browser/reading-motion.cjs
+```
+
+第一组从双语页面复制研究读取参数，并在本地 MCP 核对分段和哈希。第二组使用模拟响应检查手机导航、焦点、动效与异常恢复。两组都不需要连接正式站。

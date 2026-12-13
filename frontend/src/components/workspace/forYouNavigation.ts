@@ -1,4 +1,3 @@
-export const forYouSections = ['daily-preview','recent-news','hot-information-cards','technical-evolution-maps','openai-updates','anthropic-updates','historical-topics','model-landscape','resource-dossiers'];
 export function legacyReadingTargets(params:URLSearchParams){
   return [params.has('codex_date')?'codex':'', [...params.keys()].some(k=>k.startsWith('news_'))?'news':'', ['chart','company'].some(k=>params.has(k))?'models':'', ['q','type'].some(k=>params.has(k))?'watch':''].filter(Boolean);
 }

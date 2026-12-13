@@ -24,9 +24,11 @@ For researchers, engineers, graduate students, students and AI application devel
 
 | Entry | What it provides | Where to start |
 | --- | --- | --- |
-| For you | AI Daily, recent developments, information cards, selected technical reports and analysis, AI science research, the Codex log, AA / Arena capability and pricing, and five ongoing-watch categories | v1.11.0 is deployed with seven previews leading to complete sections or items and return-position restoration; production direct reads passed, with browser interaction rechecks pending |
-| For your AI | The same published materials through MCP / API, source-text continuation, revision history and bundles | Connect your AI using the MCP address, or download materials to give it |
+| For you | Today, In depth, Following and Explore | Search developments, profiles and stored sources on the homepage. After reading an entry, return to the same filters and reading position |
+| For your AI | Connect, find materials, analyze evidence and track changes | Connect your AI through MCP or download a package. Copy a study and its reviewed predecessor with sources, evidence locations and limitations |
 | FieldToFit Community | Community purpose, developer submissions and ways to contribute | Submit a project, recommend or correct resources, or help with development |
+
+The new homepage, unified search and research handoff went live on the [public site](https://fieldtofit.top/en/for-you) on December 13, 2026. [See the plan and verification results](FieldToFit-PM.md#reading-123).
 
 Sources are checked every **1 day**. Meaningful changes are prepared, reviewed and published for people and AI. Facts, source claims, editorial opinions and tested results stay distinct, with unknowns stated. Registration and synchronization remain unavailable; application cases are on hold.
 
@@ -38,15 +40,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.22.17](CHANGELOG.md#v1.22.17)** · Release tag not yet published
+**Current source version: [v1.23.0](CHANGELOG.md#v1.23.0)** · Release tag not yet published
 <!-- current-version:end -->
 
-Source and deployed versions are verified separately; see this release's [validation and deployment evidence](docs/validation/README.md) for website status.
+The [running version](https://fieldtofit.top/api/health) is verified separately from the source version. See the [deployment record](FieldToFit-PM.md#reading-123-live).
 
 <!-- latest-summary:start -->
-- Add Chinese and English Claude Duet cards covering regional availability, Team activation and scheduled tasks.
-- Redraw Figure 6 of Anthropic’s interview study with separate sample sizes for accounts about respondents and people around them.
-- Illustrate formalization, proof search and grading for IMO 2024, including scores and timing conditions.
+- Browse four groups on For you and search developments, ongoing-watch profiles and stored sources from the homepage.
+- Return to the same research filters after reading a study. Share it and its reviewed predecessor with sources, evidence locations and limitations.
+- Jump directly to setup, search, analysis or ongoing tracking on For your AI.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).

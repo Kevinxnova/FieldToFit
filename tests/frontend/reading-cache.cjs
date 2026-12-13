@@ -10,15 +10,16 @@ const home=(revision='1',ids=['D-01'])=>({revision,safety:{items:ids.map(id=>[id
 const body=(id='D-01')=>({items:[{id,materials:[{id:'m'}]}]});
 function setup(bootstrap){
  let language='zh',token='',pending=[],removed=false,events=[];
- global.window={dispatchEvent:event=>events.push(event.type),addEventListener:()=>{},removeEventListener:()=>{}};
- global.document={visibilityState:'visible',addEventListener:()=>{},removeEventListener:()=>{},getElementById:()=>bootstrap?{textContent:JSON.stringify({language:'zh',q:'',type:'',view:bootstrap.view,data:bootstrap}),remove:()=>{removed=true;}}:null};
+ global.window=new EventTarget();
+ for(const type of ['fieldtofit:save-reading','fieldtofit:restore-reading','fieldtofit:reading-ready'])window.addEventListener(type,()=>events.push(type));
+ global.document=Object.assign(new EventTarget(),{visibilityState:'visible',getElementById:()=>bootstrap?{textContent:JSON.stringify({language:'zh',q:'',type:'',view:bootstrap.view,data:bootstrap}),remove:()=>{removed=true;}}:null});
  const loaded={exports:{}};
  new Function('require','module','exports',source)(name=>name==='./knowledge'?{readToken:()=>token,request:url=>new Promise((resolve,reject)=>pending.push({url,language,resolve,reject}))}:name==='../locale/language'?{restoreLanguageScroll:()=>{},useLanguage:()=>React.useContext(Language),currentLanguage:()=>language}:fr(name),loaded,loaded.exports);
  const api=loaded.exports;
- async function mount(paths=['/v1/platform/news?id=D-01']){
+ async function mount(paths=['/v1/platform/news?id=D-01'],pollList=false){
   let values=[],update;
   function Read({url,index}){values[index]=api.useReadingRemote(url);return null;}
-  function Updates(){update=api.useReadingUpdates(false);return null;}
+  function Updates(){update=api.useReadingUpdates(pollList,pollList);return null;}
   const element=()=>React.createElement(Language.Provider,{value:language},React.createElement(React.Fragment,null,...paths.map((url,index)=>React.createElement(Read,{key:index,url,index})),React.createElement(Updates)));
   let renderer;await act(async()=>{renderer=create(element());});
   return {get values(){return values;},get update(){return update;},async language(next){language=next;await act(async()=>renderer.update(element()));},async paths(next){paths=next;await act(async()=>renderer.update(element()));},async token(next){token=next;await act(async()=>renderer.update(element()));},async close(){await act(async()=>renderer.unmount());}};
@@ -83,5 +84,58 @@ const HOME='/v1/platform/reading?q=&type=';
  await s.resolve(0,{...home(),view:'news'});assert.equal(v.values[0].data.view,'news');
  await v.paths([HOME+'&view=home']);assert.equal(v.values[0].data.view,'home');assert.equal(v.values[0].loading,false);
  assert.equal(s.pending[1].url,HOME+'&view=home&after=1');await s.resolve(1,{unchanged:true});await v.close();
- console.log('PASS lightweight bootstrap and full columns remain separate; returning reuses the correct view');completed=true;
+ console.log('PASS lightweight bootstrap and full columns remain separate; returning reuses the correct view');
+
+ const timers=new Set(), nativeInterval=global.setInterval, nativeClear=global.clearInterval;
+ global.setInterval=(fn,ms)=>{assert.equal(ms,60000);timers.add(fn);return fn;};
+ global.clearInterval=fn=>timers.delete(fn);
+ const tick=()=>act(async()=>{for(const fn of timers)fn();});
+ const science=(revision,ids=['D-01'])=>{
+  const data={...home(revision,ids),view:'ai-science'};
+  for(const item of data.safety.items)item.push(['ai_science']);
+  return data;
+ };
+ const sciencePath=HOME+'&view=ai-science';
+ const homeView=HOME+'&view=home';
+ s=setup({...home(),view:'home'});v=await s.mount([homeView]);
+ await v.paths([sciencePath]);await s.resolve(0,science('1'));
+ await act(async()=>{check=s.api.checkReading();});await s.resolve(1,science('2'));await check;
+ assert(v.update.pending);
+ await act(async()=>{check=s.api.checkReading();});
+ await v.paths([homeView]);
+ assert.equal(v.update.pending,false);
+ await act(async()=>v.update.apply());assert.equal(v.values[0].data.view,'home');
+ assert.equal(s.pending[3].url,homeView+'&after=1');
+ await s.resolve(2,science('3'));await check;
+ assert.equal(v.update.pending,false);
+ await s.resolve(3,{...home('4'),view:'home'});
+ await act(async()=>v.update.apply());assert.equal(v.values[0].data.view,'home');assert.equal(v.values[0].data.revision,'4');
+ await v.close();
+ console.log('PASS cached list returns discard another topic’s pending and delayed updates');
+ try{
+  s=setup(science('1'));v=await s.mount([sciencePath],true);
+  assert.equal(timers.size,1);assert.equal(s.pending.length,0);
+  document.visibilityState='hidden';await tick();assert.equal(s.pending.length,0);
+  document.visibilityState='visible';
+  await act(async()=>{document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('focus'));});
+  assert.equal(s.pending.length,1);assert.equal(s.pending[0].url,sciencePath+'&after=1');
+  await s.resolve(0,science('2',['D-01','D-02']));
+  assert.equal(v.values[0].data.revision,'1');assert(v.update.pending);
+  await act(async()=>v.update.apply());
+  assert.equal(v.values[0].data.revision,'2');assert(!v.update.pending);
+  await tick();assert.equal(s.pending[1].url,sciencePath+'&after=2');
+  const removed=science('3',['D-01','D-02']);
+  removed.safety.items[0][3]=[]; // Removed from the topic but still published as ordinary news.
+  removed.news.items=removed.news.items.filter(i=>i.id!=='D-01');
+  await s.resolve(1,removed);
+  assert.deepEqual(v.values[0].data.news.items,[{id:'D-02'}]);assert.equal(v.update.notice,'withdrawn');
+  await tick();await v.language('en');
+  assert.equal(v.values[0].data,null);assert.equal(s.pending[3].language,'en');
+  await s.resolve(2,science('late-zh'));assert.equal(v.values[0].data,null);
+  await s.resolve(3,{...removed,revision:'en'});assert.equal(v.values[0].data.revision,'en');
+  await v.close();
+  assert.equal(timers.size,0);window.dispatchEvent(new Event('focus'));assert.equal(s.pending.length,4);
+ }finally{global.setInterval=nativeInterval;global.clearInterval=nativeClear;}
+ console.log('PASS science poll every 60s while visible, foreground checks, reviewed updates, topic withdrawal and language isolation');
+ completed=true;
 })().catch(error=>{console.error(error);process.exitCode=1;});

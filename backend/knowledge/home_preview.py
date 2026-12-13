@@ -41,6 +41,7 @@ def chart_preview(source):
 
 
 def project(data, view):
+    """Shape request-owned collections without editing any shared item in place."""
     if view == 'full':
         return data
     news, watch = data['news'], data['watch']
@@ -112,11 +113,14 @@ def project(data, view):
     if view != 'codex':
         news.pop('codex_progress', None)
         news.pop('referenced_items', None)
-        for item in news['items']:
-            if view != 'home':
-                item.pop('codex_28_days', None)
-                item['interpretation'] = []
-                item['reading_summary'] = True
+        if view != 'home':
+            rows = []
+            for item in news['items']:
+                row = item.copy()
+                row.pop('codex_28_days', None)
+                row.update(interpretation=[], reading_summary=True)
+                rows.append(row)
+            news['items'] = rows
     if view not in ('home', 'watch'):
         watch['items'] = []
     if view != 'models':

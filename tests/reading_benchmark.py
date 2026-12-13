@@ -1,34 +1,108 @@
-"""Measure one isolated process: python tests/reading_benchmark.py /absolute/repo.
+"""Isolated HTML benchmark. Run once per path in a fresh process.
 
-Uses disposable SQLite only; no production credentials, assets or network timing.
+python tests/reading_benchmark.py /absolute/repo /en/for-you/ai-science --sample
+Uses disposable SQLite with local seeds. No production credentials or network timing.
 """
-import os,sys,tempfile,json,time,gzip
+import argparse
+import gzip
+import json
+import os
 from pathlib import Path
-repo=Path(sys.argv[1]);sys.path.insert(0,str(repo));os.chdir(repo)
-root=Path(tempfile.mkdtemp(prefix='fieldtofit-reading-bench-'))
-os.environ.update(PYTHON_DOTENV_DISABLED='1',FIELDTOFIT_DATA_DIR=str(root),ADMIN_PASSWORD='fixture-only',FIELDTOFIT_READ_TOKEN='',FIELDTOFIT_ANALYTICS_ENABLED='0')
-import backend.db as db
-db.TURSO_URL='';db.TURSO_TOKEN=''
-from backend.api import main
-from backend.knowledge import content_workspace as ws
-db.init_db();ws.migrate()
-dist=root/'dist';dist.mkdir();(dist/'index.html').write_text((repo/'frontend/index.html').read_text());main.CLIENT_DIST=dist
-client=main.app.test_client()
-original=db.sqlite3.connect;queries=[];connections=[]
-def connect(*a,**kw):
-    conn=original(*a,**kw);connections.append(True)
-    conn.set_trace_callback(lambda sql:queries.append(sql) if sql.lstrip().upper().startswith('SELECT') else None)
-    return conn
-db.sqlite3.connect=connect
-rows=[]
-for i in range(6):
-    queries.clear();connections.clear();start=time.perf_counter();r=client.get('/for-you');elapsed=(time.perf_counter()-start)*1000
-    assert r.status_code==200,r.text[:200]
-    rows.append({'ms':round(elapsed,2),'selects':len(queries),'connections':len(connections),'bytes':len(r.data),'gzip':len(gzip.compress(r.data))})
-page=r.data
-extra=[]
-if not b'id="fieldtofit-reading"' in page:
-    for path in ('news','watch','model-landscape','watch?origin=developer_submission'):
-        queries.clear();connections.clear();r=client.get('/api/v1/platform/'+path);assert r.status_code==200
-        extra.append({'path':path,'bytes':len(r.data),'gzip':len(gzip.compress(r.data)),'selects':len(queries),'connections':len(connections)})
-print(json.dumps({'html':rows,'initial_extra':extra,'initial_bytes':len(page)+sum(r['bytes'] for r in extra),'initial_gzip':len(gzip.compress(page))+sum(r['gzip'] for r in extra),'news':client.get('/api/v1/platform/news').json['total'],'watch':client.get('/api/v1/platform/watch').json['total']},indent=2))
+import statistics
+import sys
+import tempfile
+import time
+
+
+def add_sample(db):
+    """Four fixed studies in the temporary snapshot so the research page isn't empty."""
+    with db.get_db() as connection:
+        news = json.loads(connection.execute(
+            "SELECT published_json FROM fieldtofit_content_sets WHERE kind='news'"
+        ).fetchone()[0])
+        for n in range(1, 5):
+            day = f'2025-02-0{n}'
+            news['items'].append({
+                'id': f'D-9990{n}', 'state': 'published', 'name': f'Isolated study {n}',
+                'organization': 'OpenAI', 'title': f'Sample {n}', 'summary': 'Isolated data',
+                'source_published_at': day, 'event_date': day, 'checked_at': day,
+                'interpretation': [{'title': 'Test', 'text': 'Test', 'locator': 'Page 2', 'source_ids': ['S1']}],
+                'sources': [{'id': 'S1', 'title': 'Sample', 'url': f'https://example.org/{n}', 'coverage': 'link_only'}],
+                'related': [], 'note': '', 'editor': 'Fixture', 'highlight': False,
+                'ai_science': {
+                    'field': 'math', 'question': 'Question?', 'contribution': 'Sample', 'method': 'Example',
+                    'verification': 'Sample', 'limits': 'Synthetic', 'status': 'Preprint', 'source_id': 'S1',
+                    'locator': 'Page 2', 'previous_id': f'D-9990{n-1}' if n > 1 else ''
+                }
+            })
+        connection.execute("UPDATE fieldtofit_content_sets SET published_json=?,revision=revision+1 WHERE kind='news'",
+                           (json.dumps(news),))
+
+
+def benchmark(repo, root, path, sample):
+    sys.path.insert(0, str(repo))
+    os.chdir(repo)
+    os.environ.update(PYTHON_DOTENV_DISABLED='1', FIELDTOFIT_DATA_DIR=str(root),
+                      ADMIN_PASSWORD='fixture-only', FIELDTOFIT_READ_TOKEN='', FIELDTOFIT_ANALYTICS_ENABLED='0',
+                      TURSO_DATABASE_URL='', TURSO_AUTH_TOKEN='')
+    import backend.db as db
+    from backend.api import main
+    from backend.knowledge import content_workspace as ws
+    db.init_db()
+    ws.migrate()
+    if sample:
+        add_sample(db)
+    dist = root / 'dist'
+    dist.mkdir()
+    (dist / 'index.html').write_text((repo / 'frontend/index.html').read_text())
+    main.CLIENT_DIST = dist
+    client = main.app.test_client()
+    original = db.sqlite3.connect
+    queries, connections = [], []
+
+    def connect(*args, **kwargs):
+        conn = original(*args, **kwargs)
+        connections.append(True)
+        conn.set_trace_callback(lambda sql: queries.append(True) if sql.lstrip().upper().startswith('SELECT') else None)
+        return conn
+
+    db.sqlite3.connect = connect
+
+    def measure(url):
+        queries.clear()
+        connections.clear()
+        start = time.perf_counter()
+        response = client.get(url)
+        elapsed = (time.perf_counter() - start) * 1000
+        assert response.status_code == 200, response.text[:200]
+        return response.data, {'ms': round(elapsed, 2), 'selects': len(queries), 'connections': len(connections),
+                               'bytes': len(response.data), 'gzip': len(gzip.compress(response.data))}
+
+    rows = []
+    for _ in range(6):
+        page, row = measure(path)
+        rows.append(row)
+    extra = []
+    if b'id="fieldtofit-reading"' not in page:
+        for kind in ('news', 'watch', 'model-landscape', 'watch?origin=developer_submission'):
+            _, row = measure('/api/v1/platform/' + kind)
+            extra.append({'path': kind, **row})
+    news = client.get('/api/v1/platform/news').json
+    return {'path': path, 'html': rows, 'cold_ms': rows[0]['ms'],
+            'warm_median_ms': statistics.median(row['ms'] for row in rows[1:]),
+            'initial_extra': extra, 'initial_bytes': len(page) + sum(r['bytes'] for r in extra),
+            'initial_gzip': rows[0]['gzip'] + sum(r['gzip'] for r in extra),
+            'news': news['total'], 'news_revision': news['revision'],
+            'science': sum('ai_science' in item for item in news['items']),
+            'watch': client.get('/api/v1/platform/watch').json['total']}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('repo', type=Path)
+    parser.add_argument('path', nargs='?', default='/for-you',
+                        choices=['/for-you', '/en/for-you', '/for-you/ai-science', '/en/for-you/ai-science'])
+    parser.add_argument('--sample', action='store_true', help='Add four isolated science records')
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix='fieldtofit-reading-bench-') as temporary:
+        print(json.dumps(benchmark(args.repo.resolve(), Path(temporary), args.path, args.sample), indent=2))

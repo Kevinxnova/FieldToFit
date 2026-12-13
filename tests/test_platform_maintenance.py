@@ -87,13 +87,14 @@ def test_reverted_upstream_content_is_a_new_job(client):
 
 
 def test_private_intake_and_public_mcp_scope(client):
+    from deployment_check import verify_tools
     sample()
     assert client.get('/api/v1/admin/platform/intake').status_code == 401
     assert client.get('/api/v1/admin/platform/intake', headers=ADMIN).json['items']
     message = {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/list'}
     listing = client.post('/api/mcp/curated', json=message, headers=MCP).json['result']['tools']
     assert 'curated_lookup' in {t['name'] for t in listing}
-    assert len(listing) == 19 and all(t['name'].startswith('curated_') for t in listing)
+    verify_tools(listing)
     assert {'curated_daily','curated_locations','curated_revisions','curated_revision_compare','curated_corrections'} <= {t['name'] for t in listing}
     assert client.post('/api/mcp', json=message, headers=MCP).json['result']['tools'] != listing
     message.update(method='tools/call', params={'name': 'task_context', 'arguments': {'goal': 'Run code'}})

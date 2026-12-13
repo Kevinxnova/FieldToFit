@@ -1,34 +1,34 @@
 {
-  "version": "1.22.17",
-  "revision": "06ddc122b731794cc4fbd02c2b23aaae5c66a529e8c840454f9f16f81d755708",
+  "version": "1.23.0",
+  "revision": "16230f7deb7d0fa1661903ca1c229114f4bcad2e77a350a736841f328ccf8f0a",
   "items": [
     {
-      "version": "1.22.17",
+      "version": "1.23.0",
       "date": "2026-12-13",
-      "deployed_on": "",
+      "deployed_on": "2026-12-13",
       "copy": {
         "zh": {
-          "title": "Claude Duet 开放范围与 AI 访谈研究",
+          "title": "从跨栏目检索到科研资料交接",
           "highlights": [
-            "新增 Claude Duet 中英文分享图，列出地区、Team 启用日期及定时任务的确认条件。",
-            "据 Anthropic 访谈研究图 6 重绘两组经济影响叙述，分别注明个人经历与周围人经历的样本数。",
-            "图解 2024 年数学奥赛的人工形式化、系统证明搜索与人工评分，标明各题得分和用时条件。"
+            "For you 首页按四个主题组织阅读目录，可直接检索动态、持续关注档案和已存原文。",
+            "从科研详情返回时保留学科与机构筛选。可将研究和已核实的前作连同出处、证据位置与限制交给自己的 AI。",
+            "For your AI 提供接入、查找资料、深入分析和持续跟踪四个直达入口。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Claude Duet availability and economic experiences with AI",
+          "title": "Search across collections and share linked studies with your AI",
           "highlights": [
-            "Add Chinese and English Claude Duet cards covering regional availability, Team activation and scheduled tasks.",
-            "Redraw Figure 6 of Anthropic’s interview study with separate sample sizes for accounts about respondents and people around them.",
-            "Illustrate formalization, proof search and grading for IMO 2024, including scores and timing conditions."
+            "Browse four groups on For you and search developments, ongoing-watch profiles and stored sources from the homepage.",
+            "Return to the same research filters after reading a study. Share it and its reviewed predecessor with sources, evidence locations and limitations.",
+            "Jump directly to setup, search, analysis or ongoing tracking on For your AI."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.17"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.23.0"
     },
     {
       "version": "1.22.0",

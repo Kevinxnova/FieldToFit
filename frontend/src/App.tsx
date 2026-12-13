@@ -1,13 +1,12 @@
 import { ReadingSession } from './components/workspace/ReadingSession';
+import { readingSectionNames, readingSections } from './components/workspace/readingSections';
 import { ForYouSection } from './pages/ForYouSection';
-import DailyJournal from './pages/DailyJournal';
 import {MapsPage} from './components/workspace/TechnicalMaps';
 import { PageMetadata, searchPages } from './search';
 import { PublishedDetail } from './pages/PublishedDetail';
 import { SiteVisits } from "./components/workspace/SiteVisits";
 import { MobileNavigation } from "./components/workspace/MobileNavigation";
 import { OpenSourceLink } from "./components/workspace/OpenSourceLink";
-import Changelog from './pages/Changelog';
 import { Community } from "./pages/Community";
 import { ForYou, ForAI, AboutFieldToFit, LegacyPlatformEntry } from "./pages/Platform";
 import { lazy, Suspense } from "react";
@@ -20,28 +19,28 @@ import {
   Routes,
   useLocation,
 } from "@fieldtofit/locale/router";
-import Explore from "./pages/Explore";
-import Dossier from "./pages/Dossier";
-
-import {
-  Account,
-  Cases,
-  Collection,
-  Compare,
-  Feedback,
-  NotFound,
-  Sources,
-} from "./pages/WorkspacePages";
 import {
   Icon,
   WorkspaceProvider,
   useWorkspace,
 } from "./components/workspace/UI";
+import "./workspace.css";
+
 const Evolution = lazy(() => import("./features/evolution/Evolution"));
 const Manage = lazy(() => import("./pages/ContentManagement"));
-import TaskWorkbench from "./pages/TaskWorkbench";
-import { DailyBriefs } from "./pages/KnowledgeReading";
-import "./workspace.css";
+const DailyJournal = lazy(() => import("./pages/DailyJournal"));
+const Changelog = lazy(() => import("./pages/Changelog"));
+const Explore = lazy(() => import("./pages/Explore"));
+const Dossier = lazy(() => import("./pages/Dossier"));
+const TaskWorkbench = lazy(() => import("./pages/TaskWorkbench"));
+const DailyBriefs = lazy(() => import("./pages/KnowledgeReading").then(m => ({ default: m.DailyBriefs })));
+const Account = lazy(() => import("./pages/WorkspacePages").then(m => ({ default: m.Account })));
+const Cases = lazy(() => import("./pages/WorkspacePages").then(m => ({ default: m.Cases })));
+const Collection = lazy(() => import("./pages/WorkspacePages").then(m => ({ default: m.Collection })));
+const Compare = lazy(() => import("./pages/WorkspacePages").then(m => ({ default: m.Compare })));
+const Feedback = lazy(() => import("./pages/WorkspacePages").then(m => ({ default: m.Feedback })));
+const NotFound = lazy(() => import("./pages/WorkspacePages").then(m => ({ default: m.NotFound })));
+const Sources = lazy(() => import("./pages/WorkspacePages").then(m => ({ default: m.Sources })));
 
 function Shell() {
   const { pick, zh, dark, toggleLang, toggleTheme, compare, clearCompare } =
@@ -173,13 +172,16 @@ function Shell() {
         </header>
         <main tabIndex={-1} id="main-content" className="page-content"><ReadingSession/>
           {[/^\/legacy\//, /^\/(tasks|compare|cases|briefs|records)(\/|$)/].some(pattern => pattern.test(location.pathname)) && <p className="platform-notice">{pick("这是保留的兼容页面。新主入口是 For you 与 For your AI；案例仍暂缓。", "This is a compatibility page. Use For you and For your AI for the new platform; cases remain pending.")} <Link to="/for-you">For you →</Link></p>}
+          <Suspense fallback={<p role="status">{pick("正在载入页面…", "Loading page…")}</p>}>
           <Routes>
             <Route path="/" element={<Navigate to="/for-you" replace />} />
             <Route path="/maps" element={<MapsPage/>} /><Route path="/maps/:slug" element={<MapsPage/>} />
             <Route path="/news/:id" element={<PublishedDetail kind="news" />} />
             <Route path="/watch/:id" element={<PublishedDetail kind="watch" />} />
             <Route path="/for-you" element={<ForYou />} />
-            {(['news','hot-cards','codex','models','watch','openai','anthropic','ai-science'] as const).map(section=><Route key={section} path={'/for-you/'+section} element={<ForYouSection key={section} section={section}/>}/>)}
+            {readingSectionNames.map(section => (
+              <Route key={section} path={readingSections[section].path} element={<ForYouSection key={section} section={section}/>}/>
+            ))}
             <Route path="/for-you/evolution/questions/:id" element={<Suspense fallback={<p role="status">{pick("载入解析…","Loading explanation…")}</p>}><Evolution/></Suspense>} />
             <Route path="/for-you/evolution/*" element={<Suspense fallback={<p role="status">{pick("载入专题…","Loading topic…")}</p>}><Evolution/></Suspense>} />
             <Route path="/for-you/daily" element={<DailyJournal/>} />
@@ -221,6 +223,7 @@ function Shell() {
             />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           <footer className="page-footer">
             <Link to="/about">{pick("关于 FieldToFit", "About FieldToFit")}</Link>
             <Link to="/changelog">{pick("更新日志", "Changelog")}</Link>

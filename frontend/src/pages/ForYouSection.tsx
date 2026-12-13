@@ -9,24 +9,14 @@ import { ContinuousWatch } from '../components/workspace/ContinuousWatch';
 import { ProfileNewsOverview } from '../components/workspace/ProfileNewsOverview';
 import { VisitReady } from '../components/workspace/SiteVisits';
 import { hasReadingPosition } from '../components/workspace/readingPosition';
+import { isReadingHome, readingSections, type ReadingSectionName } from '../components/workspace/readingSections';
 import { useWorkspace } from '../components/workspace/UI';
 import { ReadingLoadState } from './ForYouHome';
 import './for-you-preview.css';
 
 import { ScienceList } from '../components/workspace/ScienceResearch';
 
-export type ForYouSectionName='news'|'hot-cards'|'codex'|'models'|'watch'|'openai'|'anthropic'|'ai-science';
-const sections:Record<ForYouSectionName,{title:[string,string];anchor:string}>={
-  'ai-science':{title:['AI科学研究','AI science research'],anchor:'ai-science'},
-  openai:{title:['OpenAI 更新','OpenAI updates'],anchor:'openai-updates'},
-  anthropic:{title:['Anthropic 更新','Anthropic updates'],anchor:'anthropic-updates'},
-  news:{title:['近期动态','Recent developments'],anchor:'recent-news'},
-  'hot-cards':{title:['热点信息卡','Information cards'],anchor:'hot-information-cards'},
-  codex:{title:['Codex 28天进化日志','Codex: 28 Days of Progress'],anchor:'news-codex-28-days'},
-  models:{title:['模型能力与价格','Model capability & pricing'],anchor:'model-landscape'},
-  watch:{title:['持续关注','Ongoing watch'],anchor:'resource-dossiers'},
-};
-export function ForYouSection({section}:{section:ForYouSectionName}){
+export function ForYouSection({section}:{section:ReadingSectionName}){
   const {pick}=useWorkspace(),location=useLocation(),[params,setParams]=useSearchParams();
   const q=section==='watch'?params.get('q')||'':'',type=section==='watch'?params.get('type')||'':'';
   const result=useHomeReading(q,type,section),[query,setQuery]=useState(q),data=result.data;
@@ -37,8 +27,20 @@ export function ForYouSection({section}:{section:ForYouSectionName}){
     const frame=requestAnimationFrame(()=>{const node=document.getElementById(id);node?.focus({preventScroll:true});node?.scrollIntoView({block:'start'});});
     return()=>cancelAnimationFrame(frame);
   },[data,location.hash]);
-  const current=sections[section];
-  return <div className="platform-page for-you-section"><VisitReady ready={!!data&&!result.error}/><nav className="section-breadcrumb" aria-label={pick('阅读路径','Reading path')}><Link to={'/for-you#'+current.anchor} state={{restoreReading:!!location.state?.readingReturn}}>For you</Link><span>/</span><span>{pick(...current.title)}</span></nav><header className="platform-hero"><h1>{pick(...current.title)}</h1><Link className="section-return" to={'/for-you#'+current.anchor} state={{restoreReading:!!location.state?.readingReturn}}>← {pick('返回首页预览','Back to homepage preview')}</Link></header>
+  const current=readingSections[section];
+  const homeLink={
+    to:'/for-you#'+current.anchor,
+    state:{restoreReading:isReadingHome(location.state?.readingReturn?.url)},
+  };
+  return <div className="platform-page for-you-section">
+    <VisitReady ready={!!data&&!result.error}/>
+    <nav className="section-breadcrumb" aria-label={pick('阅读路径','Reading path')}>
+      <Link {...homeLink}>For you</Link><span>/</span><span>{pick(...current.title)}</span>
+    </nav>
+    <header className="platform-hero">
+      <h1>{pick(...current.title)}</h1>
+      <Link className="section-return" {...homeLink}>← {pick('返回首页预览','Back to homepage preview')}</Link>
+    </header>
     <ReadingLoadState {...result}/>
     {data&&<>
       {(section==='openai'||section==='anthropic')&&<CompanyUpdatesPage company={section} data={data.news}/>}

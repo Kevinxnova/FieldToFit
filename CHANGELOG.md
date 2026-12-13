@@ -4,6 +4,28 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.23.0"></a>
+## v1.23.0 · 从跨栏目检索到科研资料交接 · 2026-12-13
+<!-- release-tag:unpublished -->
+<!-- site-deployed:2026-12-13 -->
+<!-- public-title:en: Search across collections and share linked studies with your AI -->
+<!-- release-summary:zh:start -->
+- For you 首页按四个主题组织阅读目录，可直接检索动态、持续关注档案和已存原文。
+- 从科研详情返回时保留学科与机构筛选。可将研究和已核实的前作连同出处、证据位置与限制交给自己的 AI。
+- For your AI 提供接入、查找资料、深入分析和持续跟踪四个直达入口。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Browse four groups on For you and search developments, ongoing-watch profiles and stored sources from the homepage.
+- Return to the same research filters after reading a study. Share it and its reviewed predecessor with sources, evidence locations and limitations.
+- Jump directly to setup, search, analysis or ongoing tracking on For your AI.
+<!-- release-summary:en:end -->
+
+对应 [REQ-6-36、REQ-6-37、REQ-8-13、REQ-8-14、REQ-9-9、REQ-15-10](FieldToFit-PM.md#reading-123)。八个栏目共用导航与返回规则，两个入口都能返回原来的检索。新闻读取复用校验结果，部署检查按同一份定义核对 19 个精选工具。保留现有公开路径、工具和数据库，无数据迁移。回退程序与静态文件时保留发布和撤回记录。
+
+[本地验证与性能对照](FieldToFit-PM.md#reading-123-results)涵盖双语页面、科研资料的 MCP 分段重读、浏览器回归、生产构建与仓库检查。主入口仍有体积警告，独立 Turso / MiniMax 集成测试及第三方 AI 客户端实机接入未执行。
+
+2026-12-13 已部署至香港 ECS。[正式站验收](FieldToFit-PM.md#reading-123-live)记录了实际切换、回滚基线与公开接口核验。
+
 <a id="v1.22.17"></a>
 ## v1.22.17 · Claude Duet 开放范围与 AI 访谈研究 · 2026-12-13
 <!-- release-tag:unpublished -->

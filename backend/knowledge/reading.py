@@ -85,11 +85,9 @@ def prepare(dep):
 
 
 def slim_news(collection):
-    out = copy.deepcopy(collection)
-    for item in out['items']:
-        item.pop('materials', None)
-        item.pop('materials_revision', None)
-        item.pop('maintenance', None)
+    items = []
+    for original in collection['items']:
+        item = {k: v for k, v in original.items() if k not in ('materials', 'materials_revision', 'maintenance')}
         if not item.get('codex_28_days'):
             item['interpretation'] = item['interpretation'][:1] if item.get('highlight') else []
             item['reading_summary'] = True
@@ -99,20 +97,20 @@ def slim_news(collection):
             figures = [b for f in (graph.get('reading') or {}).get('findings', []) for b in f['blocks'] if b['kind']=='figure']
             item['technical_map'] = {k: graph[k] for k in ('slug','focus','question','takeaway','caution','change_summary','reports')}
             item['technical_map']['reading'] = {'findings': [{'blocks':figures[:1]}]}
-    out['reading_summary'] = True
-    return out
+        items.append(item)
+    return copy.deepcopy({**collection, 'items': items, 'reading_summary': True})
 
 
 def slim_watch(collection):
-    out = copy.deepcopy(collection)
-    for item in out['items']:
-        item['materials_count'] = len(item.get('materials', []))
-        for key in ('materials', 'materials_revision', 'blocks', 'milestones', 'events'):
-            item.pop(key, None)
+    items = []
+    omit = ('materials', 'materials_revision', 'blocks', 'milestones', 'events')
+    for original in collection['items']:
+        item = {k: v for k, v in original.items() if k not in omit}
+        item['materials_count'] = len(original.get('materials', []))
         item['interpretation'] = item['interpretation'][:2]
         item['reading_summary'] = True
-    out['reading_summary'] = True
-    return out
+        items.append(item)
+    return copy.deepcopy({**collection, 'items': items, 'reading_summary': True})
 
 
 def safety(raw, dep):
@@ -143,9 +141,9 @@ def build(revision, dep):
     w = watch()
     fields = locale.public_fields() if locale.is_english() else None
     project = lambda value: locale.project(value, fields) if fields is not None else value
-    # Match the full-profile endpoint's search scope, including reviewed English.
-    search = {i['id']: json.dumps(locale.searchable({k:v for k,v in i.items() if k!='maintenance'}), ensure_ascii=False).casefold() for i in w['items']}
     n, w, chart = project(n), project(w), project(snapshot())
+    # Index the already translated full profile before dropping its heavy fields.
+    search = {i['id']: json.dumps({k:v for k,v in i.items() if k!='maintenance'}, ensure_ascii=False).casefold() for i in w['items']}
     from backend.daily_briefing.home import preview
     daily = preview(dep.get('daily', []), dep['daily_clock'], 'en' if locale.is_english() else 'zh')
     result = {'revision': revision, 'safety': safety(raw, dep), 'news': slim_news(n), 'watch': slim_watch(w), 'charts': chart, 'daily': daily}
@@ -186,14 +184,14 @@ def overview(q='', type='', after='', view='full'):
                 with _LOCK:
                     _CACHE[key] = (result, search, size)
                     while len(_CACHE)>4 or sum(v[2] for v in _CACHE.values())>MAX_BYTES: _CACHE.popitem(last=False)
-        if after == revision:
-            return {'revision': revision, 'unchanged': True}
-        out = copy.deepcopy(result)
+        # Shape the view on fresh containers. Only copy the retained nested data,
+        # so neither the projection nor its consumer can mutate the shared cache.
+        out = {**result, 'news': result['news'].copy(), 'watch': result['watch'].copy()}
         all_items = out['watch']['items']
         out['projects'] = {**out['watch'], 'origin':'developer_submission', 'items':[i for i in all_items if i.get('origin')=='developer_submission']}
         out['projects']['total'] = len(out['projects']['items'])
         out['watch']['items'] = [i for i in all_items if (not type or i['type']==type) and (not q or q.casefold() in search[i['id']])]
         out['watch']['total'] = len(out['watch']['items'])
         out['watch']['groups'] = [{**group,'count':sum(i['type']==group['id'] for i in out['watch']['items'])} for group in out['watch']['groups']]
-        return project(out, view)
+        return copy.deepcopy(project(out, view))
     raise PlatformError('Published content changed during reading; retry', 'reading_changed', 503)

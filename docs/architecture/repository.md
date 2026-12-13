@@ -1,12 +1,12 @@
 # FieldToFit 目录与兼容清单
 
-2026-09-11。当前功能与历史材料分开管理，运行目录保持稳定。
+当前功能与历史材料分开管理。以下目录仍有运行、发布或兼容用途。
 
 | 路径 | 用途与处理 |
 | --- | --- |
-| `frontend/` | 现行页面、构建与 5 份网站图片；新增 /community，移除账户菜单但保留兼容路由 |
+| `frontend/` | 公开阅读与 AI 资料交接、社区、内容管理、兼容路由和构建资源 |
 | `backend/knowledge/platform*` | 现行精选、原文、来源、期次、维护与资料包 |
-| `api/` | Vercel 入口；当前每日 cron 是 `/api/cron/platform` |
+| `api/` | Vercel 兼容入口及定时路由，实际运行环境见[部署指南](../guides/deployment.md) |
 | `content/` | 既有导入名单与整理稿；新首发建议在文档中，未写入这些数据文件 |
 | `FieldToFit-PM.md` | 唯一项目管理总览：范围、编号、方案、开发、验证、网站状态与下一步 |
 | `docs/product/` | 页面、资料契约、具体内容及图表设计；不再维护独立 REQ/目标/验收状态表 |
@@ -23,7 +23,7 @@
 
 - `frontend/src/legacy/`：旧页面兼容组件；`/admin/curation` 已跳转统一内容管理，按实际引用保留组件。
 - `TaskWorkbench`、`KnowledgeReading`、旧资源与比较页面：App 的兼容路由仍有引用，不以退出主线等同死代码。
-- `/api/mcp`：保留 21 项兼容工具；公开入口 `/api/mcp/curated` 提供 12 项精选工具。
+- `/api/mcp` 保留兼容工具，`/api/mcp/curated` 仅公开精选工具，`/api/mcp/codex` 服务独立专题。工具名、参数与注解见 [mcp_contract.py](../../backend/knowledge/mcp_contract.py)，运行实例可用 `tools/list` 核对。
 - `scripts/start-backend.sh`、`scrape.sh` 等包装：转交 runtime 或 maintenance 实现，仍供已有启动方式使用。
 - `backend/requirements.txt`：仅引用根依赖清单，属于兼容入口。
 - 旧环境变量、`metis.db` 回退、数据库列及历史 schema：升级兼容；不能机械改名导致空库或客户端失效。

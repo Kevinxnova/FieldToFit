@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from '@fieldtofit/locale/router';
 import { contentPath } from '../../search';
 import { useWorkspace, SourceLink } from './UI';
+import { ScienceHandoff } from './ScienceHandoff';
 import type { NewsItem } from './NewsReading';
 import './science-research.css';
 
@@ -24,7 +25,7 @@ export function ScienceList({items, archive=false}:{items:NewsItem[];archive?:bo
         <option value="">{pick('全部机构','All institutions')}</option>{['OpenAI','Anthropic','Google DeepMind'].map(name=><option key={name}>{name}</option>)}
       </select></label>
     </div>}
-    {results.length ? <ul className="science-timeline">{results.map(item=><li key={item.id}>
+    {results.length ? <ul className="science-timeline">{results.map(item=><li key={item.id} id={'science-'+item.id} tabIndex={-1}>
       <small><time>{item.source_published_at}</time> · {item.organization} · {item.ai_science?.field==='math'?pick('数学','Mathematics'):pick('物理','Physics')}</small>
       <h3><Link to={contentPath(item.id)}>{item.title}</Link></h3><p>{item.summary}</p>
       {item.ai_science?.previous_id && <Link to={contentPath(item.ai_science.previous_id)}>{pick('相关前作','Previous study')} · {item.ai_science.previous_id}</Link>}
@@ -32,7 +33,7 @@ export function ScienceList({items, archive=false}:{items:NewsItem[];archive?:bo
   </>;
 }
 
-export function ScienceDetail({item}:{item:NewsItem}) {
+export function ScienceDetail({item,revision,reload}:{item:NewsItem;revision?:string;reload:()=>void}) {
   const {pick}=useWorkspace(), science=item.ai_science;
   if(!science) return null;
   const source=item.sources.find(entry=>entry.id===science.source_id);
@@ -47,5 +48,6 @@ export function ScienceDetail({item}:{item:NewsItem}) {
     <p><strong>{pick('适用边界','Limitations')}</strong> · {science.limits}</p>
     <p>{science.status} · {science.locator} {source&&<SourceLink url={source.url}>{source.title}</SourceLink>}</p>
     {science.previous_id&&<Link to={contentPath(science.previous_id)}>{pick('相关前作','Previous study')} · {science.previous_id}</Link>}
+    {revision && <ScienceHandoff id={item.id} previousId={science.previous_id} revision={revision} reload={reload}/>}
   </section>;
 }

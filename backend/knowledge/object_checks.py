@@ -76,19 +76,25 @@ def overview(day=None):
             by_object.setdefault(finding['object_id'],[]).extend(json.loads(finding['changes'] or '[]'))
         for event in handling:events_by_object.setdefault(event['object_id'],[]).append(event)
     totals={'expected':len(targets),'completed':0,'changed':0,'unchanged':0,'failed':0,'incomplete':0};rows=[]
+    watch_template = None
     for target in targets:
         history=[r for r in attempts if r['day']==day and r['object_id']==target['id']]
         latest=history[-1]['data'] if history else {}
         state=latest.get('status','incomplete')
+        object_history=events_by_object.get(target['id'],[]);candidates=by_object.get(target['id'],[])
         item=current.get(target['id']); baseline_changed=False;projected={}
-        if item and item.get('state')=='published' and s.resolve(target['id'],aliases=aliases)==target['id']:
-            projected=ws.render('watch',{**ws.seeds()['watch'],'items':[item]})['items'][0]
+        # Untouched targets need no comparison. Keep the existing one-item
+        # projection for link handling and reuse only this overview's template.
+        needs_baseline = latest.get('baseline_hash') or candidates or object_history
+        if needs_baseline and item and item.get('state')=='published' and s.resolve(target['id'],aliases=aliases)==target['id']:
+            if watch_template is None:
+                watch_template = ws.seeds()['watch']
+            projected=ws.render('watch',{**watch_template,'items':[item]})['items'][0]
             projected.pop('maintenance',None);projected.pop('publication',None)
         if latest.get('baseline_hash'):
             baseline_changed=not projected or s.digest(projected)!=latest['baseline_hash']
         if baseline_changed:state='incomplete'
         totals[state]+=1;totals['completed']+=int(state in ('changed','unchanged'))
-        object_history=events_by_object.get(target['id'],[]);candidates=by_object.get(target['id'],[])
         row={**target,'status':state,'baseline_changed':baseline_changed, 'last_attempt':history[-1]['created_at'] if history else None,
              'latest':{**latest,'changes':decisions.pending(candidates,projected,object_history)},
              'handled_changes':decisions.handled(object_history,projected,candidates),'handling_history':object_history,

@@ -3,6 +3,7 @@ import copy
 import json
 from contextlib import contextmanager
 from datetime import date, timedelta
+from unittest.mock import patch
 
 import pytest
 
@@ -249,3 +250,27 @@ def test_remote_atomic_disposition_detects_concurrent_attempt_change(client, mon
     else:
         decisions.handle(ws.today(), ID, payload(row))
         assert target()['latest']['changes'] == []
+
+
+def test_overview_reuses_only_its_own_template_and_preserves_comparison_scope(client, monkeypatch):
+    scans = {ID: configured(client, monkeypatch), 'CW-M01': checks.scan(ws.today(), 'CW-M01')}
+    # Compare with the original one-entry projection, including a profile with
+    # cross-profile links. Rendering all targets together changes link handling.
+    with get_db() as db:
+        current = stewardship.raw_items(db)
+    template = ws.seeds()['watch']
+    expected = {}
+    for ident, scan in scans.items():
+        item = ws.render('watch', {**template, 'items': [current[ident]]})['items'][0]
+        item.pop('maintenance', None)
+        item.pop('publication', None)
+        expected[ident] = stewardship.digest(item) != scan['baseline_hash']
+
+    with patch.object(ws, 'seeds', wraps=ws.seeds) as seeds, patch.object(ws, 'render', wraps=ws.render) as render:
+        for count in (1, 2):
+            rows = {row['id']: row for row in checks.overview()['items']}
+            assert rows.keys() > scans.keys()
+            assert {ident: rows[ident]['baseline_changed'] for ident in scans} == expected
+            assert all(row['status'] == 'incomplete' for ident, row in rows.items() if ident not in scans)
+            assert seeds.call_count == count
+            assert render.call_count == count * len(scans)
