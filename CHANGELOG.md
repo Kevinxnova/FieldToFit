@@ -6,7 +6,6 @@
 
 <a id="v1.23.0"></a>
 ## v1.23.0 · 从跨栏目检索到科研资料交接 · 2026-12-13
-<!-- release-tag:unpublished -->
 <!-- site-deployed:2026-12-13 -->
 <!-- public-title:en: Search across collections and share linked studies with your AI -->
 <!-- release-summary:zh:start -->
