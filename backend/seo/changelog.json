@@ -1,34 +1,34 @@
 {
-  "version": "1.22.16",
-  "revision": "bb44533c65339cbc37278c03b81106eb14e867975f4ae8530a3f81e95f96f0c8",
+  "version": "1.22.17",
+  "revision": "06ddc122b731794cc4fbd02c2b23aaae5c66a529e8c840454f9f16f81d755708",
   "items": [
     {
-      "version": "1.22.16",
+      "version": "1.22.17",
       "date": "2026-12-13",
       "deployed_on": "",
       "copy": {
         "zh": {
-          "title": "Nex N3 与 Beam 2.0 的评测记录",
+          "title": "Claude Duet 开放范围与 AI 访谈研究",
           "highlights": [
-            "在缺项表中收录 Nex N3-Flash-Preview (max) 和 Beam 2.0 (Pre-RL Checkpoint)。两项均有评分，尚无每项评测任务成本。",
-            "更新 Nex-N2-Pro 的来源机构，保留原记录和日期。",
-            "同步 Artificial Analysis 对 GPT-6.2 Astra 五个配置的旧版本标记，保留原有 161 个图点和旗舰选择。"
+            "新增 Claude Duet 中英文分享图，列出地区、Team 启用日期及定时任务的确认条件。",
+            "据 Anthropic 访谈研究图 6 重绘两组经济影响叙述，分别注明个人经历与周围人经历的样本数。",
+            "图解 2024 年数学奥赛的人工形式化、系统证明搜索与人工评分，标明各题得分和用时条件。"
           ],
           "details": "",
           "translation_available": true
         },
         "en": {
-          "title": "Benchmark results for Nex N3 and the Beam 2.0 checkpoint",
+          "title": "Claude Duet availability and economic experiences with AI",
           "highlights": [
-            "List Nex N3-Flash-Preview (max) and Beam 2.0 (Pre-RL Checkpoint) under missing coordinates. Both have scores and neither has a reported cost per benchmark task.",
-            "Update the source attribution for Nex-N2-Pro while retaining its record and date.",
-            "Reflect the Artificial Analysis deprecation flags for five GPT-6.2 Astra configurations. Keep all 161 plotted points and the existing flagship selections."
+            "Add Chinese and English Claude Duet cards covering regional availability, Team activation and scheduled tasks.",
+            "Redraw Figure 6 of Anthropic’s interview study with separate sample sizes for accounts about respondents and people around them.",
+            "Illustrate formalization, proof search and grading for IMO 2024, including scores and timing conditions."
           ],
           "details": "",
           "translation_available": true
         }
       },
-      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.16"
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.22.17"
     },
     {
       "version": "1.22.0",

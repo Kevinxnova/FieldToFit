@@ -38,15 +38,15 @@ v1.6.0 源码新增无需账号的本机关注清单及私有访问统计；浏�
 ## 当前版本与本版更新
 
 <!-- current-version:start -->
-**当前源码版本：[v1.22.16](CHANGELOG.md#v1.22.16)** · 尚未推送发布标签
+**当前源码版本：[v1.22.17](CHANGELOG.md#v1.22.17)** · 尚未推送发布标签
 <!-- current-version:end -->
 
 源码版本与网站运行版本分别核验；网站部署状态见[本版验收](docs/validation/README.md)。
 
 <!-- latest-summary:start -->
-- 在缺项表中收录 Nex N3-Flash-Preview (max) 和 Beam 2.0 (Pre-RL Checkpoint)。两项均有评分，尚无每项评测任务成本。
-- 更新 Nex-N2-Pro 的来源机构，保留原记录和日期。
-- 同步 Artificial Analysis 对 GPT-6.2 Astra 五个配置的旧版本标记，保留原有 161 个图点和旗舰选择。
+- 新增 Claude Duet 中英文分享图，列出地区、Team 启用日期及定时任务的确认条件。
+- 据 Anthropic 访谈研究图 6 重绘两组经济影响叙述，分别注明个人经历与周围人经历的样本数。
+- 图解 2024 年数学奥赛的人工形式化、系统证明搜索与人工评分，标明各题得分和用时条件。
 <!-- latest-summary:end -->
 
 REQ-23全站英文已正式上线v1.8.27：稳定 `/en` 地址、界面、119条动态、51项档案、5篇报告与可读历史、英文取材及双语审核；切换等待或失败不显示或导出上一语言资料。REQ-19／REQ-10差异处置沿用已上线行为，原公开内容、私密草稿及历史保留。实际验证与待验范围见[英文验收](docs/validation/2026-10-11-complete-english.md)，后续维护见[双语指南](docs/guides/english-content.md)。

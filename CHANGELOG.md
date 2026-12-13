@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.22.17"></a>
+## v1.22.17 · Claude Duet 开放范围与 AI 访谈研究 · 2026-12-13
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Claude Duet availability and economic experiences with AI -->
+<!-- release-summary:zh:start -->
+- 新增 Claude Duet 中英文分享图，列出地区、Team 启用日期及定时任务的确认条件。
+- 据 Anthropic 访谈研究图 6 重绘两组经济影响叙述，分别注明个人经历与周围人经历的样本数。
+- 图解 2024 年数学奥赛的人工形式化、系统证明搜索与人工评分，标明各题得分和用时条件。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add Chinese and English Claude Duet cards covering regional availability, Team activation and scheduled tasks.
+- Redraw Figure 6 of Anthropic’s interview study with separate sample sizes for accounts about respondents and people around them.
+- Illustrate formalization, proof search and grading for IMO 2024, including scores and timing conditions.
+<!-- release-summary:en:end -->
+
+对应 REQ-6 与 REQ-22。四张图片使用现有内容接口和阅读布局。
+
 <a id="v1.22.16"></a>
 ## v1.22.16 · Nex N3 与 Beam 2.0 的评测记录 · 2026-12-13
 <!-- release-tag:unpublished -->

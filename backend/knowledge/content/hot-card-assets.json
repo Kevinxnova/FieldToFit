@@ -678,5 +678,18 @@
     "text_revision": "5d8c6fb5ae9d86515f32ca04c91a66aa603e24d8a7cb017d49396acb720dfdc0",
     "content_revision": "b8e46b6df5a9f6decd5f53690be25984daf39389d24714feda85af6c8c56a147",
     "news_id": "D-469"
+  },
+  "/hot-cards/d-472-4edbafc8c666-zh.png": {
+    "url": "/hot-cards/d-472-4edbafc8c666-zh.png",
+    "sha256": "3e427aa79683085948d8e3b6c2a45137e1c880ff1580e4539085ab7e83907aaf",
+    "content_revision": "4edbafc8c6668c14c5be6054c956cf463ad12ade2eb368de923b4e67f86ba754",
+    "news_id": "D-472"
+  },
+  "/hot-cards/d-472-4edbafc8c666-en.png": {
+    "url": "/hot-cards/d-472-4edbafc8c666-en.png",
+    "sha256": "affa74944e3f24ae54a611fcfef9c1a1291f5ddb99f3e4fdd7c1e6e5fa5814e8",
+    "text_revision": "646bd3d808dbe619326fa7bce121716cf1d80edf9504ea253ea320a0a48ed5a5",
+    "content_revision": "4edbafc8c6668c14c5be6054c956cf463ad12ade2eb368de923b4e67f86ba754",
+    "news_id": "D-472"
   }
 }

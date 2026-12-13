@@ -2628,5 +2628,13 @@
     ],
     "version": "2026-12-09",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/what-people-want-from-ai-2026-distribution.png": {
+    "sha256": "86e550a2a5c74b7df2408765b206787e156b90ddff1b36b13e2cb31c8295b5fd",
+    "source_urls": [
+      "https://institute.anthropic.com/your-thoughts-on-ai/analysis/"
+    ],
+    "version": "2026-12-10",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

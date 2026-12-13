@@ -38,15 +38,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.22.16](CHANGELOG.md#v1.22.16)** · Release tag not yet published
+**Current source version: [v1.22.17](CHANGELOG.md#v1.22.17)** · Release tag not yet published
 <!-- current-version:end -->
 
 Source and deployed versions are verified separately; see this release's [validation and deployment evidence](docs/validation/README.md) for website status.
 
 <!-- latest-summary:start -->
-- List Nex N3-Flash-Preview (max) and Beam 2.0 (Pre-RL Checkpoint) under missing coordinates. Both have scores and neither has a reported cost per benchmark task.
-- Update the source attribution for Nex-N2-Pro while retaining its record and date.
-- Reflect the Artificial Analysis deprecation flags for five GPT-6.2 Astra configurations. Keep all 161 plotted points and the existing flagship selections.
+- Add Chinese and English Claude Duet cards covering regional availability, Team activation and scheduled tasks.
+- Redraw Figure 6 of Anthropic’s interview study with separate sample sizes for accounts about respondents and people around them.
+- Illustrate formalization, proof search and grading for IMO 2024, including scores and timing conditions.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).
