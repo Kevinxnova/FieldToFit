@@ -18,6 +18,18 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements-dev.txt
+      # Each job has a separate checkout. Page tests need the built HTML shell.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - name: Verify the page shell before running Python tests
+        run: test -s frontend/dist/index.html && cmp frontend/dist/index.html backend/seo/client.html
       - run: pytest
       - run: python -m compileall -q backend api scripts tests
       - run: python scripts/maintenance/check_repository.py

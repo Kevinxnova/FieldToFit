@@ -73,13 +73,17 @@ export FIELDTOFIT_DATA_DIR="$(mktemp -d /tmp/fieldtofit-preview.XXXXXX)"
 
 ## 检查
 
+首次检出或前端变更后，先在当前工作目录构建前端。页面测试使用构建生成的 HTML，缺少入口时会返回 503。GitHub 的两个任务有独立的工作目录，后端测试也需要构建入口。
+
 ```bash
 source .venv/bin/activate
-PYTHON_DOTENV_DISABLED=1 TURSO_DATABASE_URL='' TURSO_AUTH_TOKEN='' pytest
 cd frontend
+npm ci
 npm run test:behavior
 npm run build
 cd ..
+test -s frontend/dist/index.html && cmp frontend/dist/index.html backend/seo/client.html
+PYTHON_DOTENV_DISABLED=1 TURSO_DATABASE_URL='' TURSO_AUTH_TOKEN='' pytest
 python scripts/maintenance/check_repository.py
 ```
 

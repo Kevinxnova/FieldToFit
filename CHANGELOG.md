@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.24.2"></a>
+## v1.24.2 · 页面测试前构建并核对网页入口 · 2026-12-14
+<!-- site-deployed:2026-12-14 -->
+<!-- public-title:en: Build and verify the web entry page before testing -->
+<!-- release-summary:zh:start -->
+- 后端测试在独立环境中构建前端，避免因缺少网页入口而返回 503。
+- 运行页面测试前，检查入口文件非空，并核对前端和后端使用的 HTML 是否一致。
+- 更新本地验证步骤，让首次检出源码的开发者也能按相同顺序运行测试。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Build the frontend in the Python test environment so a missing entry page no longer causes HTTP 503 responses.
+- Check that the entry page is nonempty and that the frontend and backend HTML files match before running page tests.
+- Update the local setup guide so a fresh checkout follows the same test sequence.
+<!-- release-summary:en:end -->
+
+对应 [REQ-15-10、REQ-15-8 与验收记录](FieldToFit-PM.md#ci-1242)。保留完整测试范围。后端任务增加一次前端依赖安装与构建，公开页面、接口、数据及调度规则保持兼容，无需数据库迁移，可回退至 v1.24.1。
+
 <a id="v1.24.1"></a>
 ## v1.24.1 · Claude Code 恢复操作与两项研究图解 · 2026-12-14
 <!-- site-deployed:2026-12-14 -->

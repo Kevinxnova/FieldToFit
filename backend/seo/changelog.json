@@ -1,7 +1,35 @@
 {
-  "version": "1.24.1",
-  "revision": "25d2be8965ff8c6645ff95f3d141c50b28a900af7a00a1c2d5fea2e45e79fc8d",
+  "version": "1.24.2",
+  "revision": "4fda6847843c67310b790c321011688adb5d38b1b87a721b662c6cb515484d8e",
   "items": [
+    {
+      "version": "1.24.2",
+      "date": "2026-12-14",
+      "deployed_on": "2026-12-14",
+      "copy": {
+        "zh": {
+          "title": "页面测试前构建并核对网页入口",
+          "highlights": [
+            "后端测试在独立环境中构建前端，避免因缺少网页入口而返回 503。",
+            "运行页面测试前，检查入口文件非空，并核对前端和后端使用的 HTML 是否一致。",
+            "更新本地验证步骤，让首次检出源码的开发者也能按相同顺序运行测试。"
+          ],
+          "details": "",
+          "translation_available": true
+        },
+        "en": {
+          "title": "Build and verify the web entry page before testing",
+          "highlights": [
+            "Build the frontend in the Python test environment so a missing entry page no longer causes HTTP 503 responses.",
+            "Check that the entry page is nonempty and that the frontend and backend HTML files match before running page tests.",
+            "Update the local setup guide so a fresh checkout follows the same test sequence."
+          ],
+          "details": "",
+          "translation_available": true
+        }
+      },
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.24.2"
+    },
     {
       "version": "1.24.1",
       "date": "2026-12-14",
