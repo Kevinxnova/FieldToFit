@@ -128,6 +128,56 @@
 
 对应管理接口：GET `/api/v1/admin/workspace/batches/<id>/selection?offset=0&limit=100`；POST同路径的`selection-review`（单条，或`items`数组）。均需管理身份，不对公开MCP开放。接口无法读取时仍交付如实日报，明确检查失败，不能假装已通过或把网络失败写成没有新闻。
 
+### 编辑关联与发布核验
+
+[REQ-10-10](../../FieldToFit-PM.md#req-10-10) 将当前草稿和已发布对象对照。编辑动态时核对报告、信息卡、关联档案和前作。生成档案预览后可回查指向该档案的已发布动态。切换关联对象前先处理未保存的输入。编辑正文、英文稿或未应用的 JSON 都会使旧预览失效。遇到版本冲突时先重新读取，再核对变化。批准一篇稿件不包含对其他草稿的授权。
+
+[REQ-15-11](../../FieldToFit-PM.md#req-15-11) 在动态或档案发布成功后提供「下载公开核验回执」。切换条目或继续编辑前保存回执。直接使用管理接口时，只取响应中的 `public_receipt`，完整管理响应包含私密数据。回执含本次公开集合修订、涉及的 ID、每个对象的双语内容哈希和可选的报告修订。首页卡片轮换引起的其他对象变化也在范围内。
+
+从当次确认的预览及轮换记录取得批准的 ID，在新一批发布改变集合修订之前执行核验。用实际编号替换下例中的 `D-343`，多个对象重复传入 `--approved-id`。独立核对批准清单，勿直接照抄回执中的范围。
+
+```sh
+python scripts/maintenance/verify_publication.py \
+  --receipt output/publication-receipt.json --approved-id D-343
+```
+
+工具只访问正式站的公开入口，不带管理凭据。它在请求前比对批准清单，随后核对中英文 HTML、固定修订的 HTTP 与 MCP 全部分段、报告详情、信息卡和本地图片字节。公开编辑内容哈希不含独立变化的维护状态，HTTP 与 MCP 仍逐字比对完整响应。外部图片不自动访问，须人工核验。仅 `verified` 返回 0，`partial` 表示有外部图片待核实，`blocked` 表示范围或读取未通过。根据 `checks` 中的 ID、语言和 `step` 复查。更正、撤回、版本变化或回读失败均不触发自动重发。
+
+### 晨报逐栏核对（REQ-11-7、REQ-11-8）
+
+沿用上面的选题导出及编辑判断。新增的 `--phase` 命令只操作本地文件。它们不搜索网页、不读取管理员凭据、不发送消息，也不修改网站批次、草稿、决定或日程。将当天完整的公开 `/api/v1/platform/news` 响应另存为下文的 `news.json`。所有文件留在已忽略的 `output/`，不要记录密钥或带凭据的网址。
+
+**07:30 准备**。日期采用北京时间。下列命令在项目根目录执行，先运行第一段，再填写清单。
+
+```sh
+day=$(TZ=Asia/Shanghai date +%F)
+work=output/briefings/handoff/$day
+python scripts/maintenance/briefing_selection.py --phase plan --day "$day"
+```
+
+`$work/plan.json` 首次生成后保留已有填写。将 `thread` 填为收件对话的实际标识。第一部分包含 `news`、`openai`、`anthropic`、`science`，第二部分是 `reports`，第三部分是 `cards`。公司和科研入口按来源分别检查近七日，过去六天没有三十日成功回查的入口安排三十日检查。默认入口是起点，按实际取材补充其他来源。按原有[公司与科研](company-updates.md)、[信息卡](hot-information-cards.md)规则完成核实和拟稿。
+
+- 在 `sources` 逐项记录入口与实际原文。每项的 `days` 和 `since` 包含当日。只在读完计划范围后记录 `checked`。在 `attempts` 中依次追加 `{"checked_at":"带时区的实际时间","status":"checked","note":"核对的范围与原文位置"}`。失败用 `failed` 并写明缺口，未查留空数组。补查须追加，保留原失败时间与原因。
+- 在 `events` 为每个事件填写 `section`、`event_url`、`event_version`、`event_date`、`sources`（该栏实际核对的网址列表）、`outcome` 和 `reason`。推荐与待核验项的 `copy` 填完整提案或待核验说明。推荐还需单独登记并检查主原文 `event_url`。对应必查线索时在 `refs` 填导出的编号数组，保持原审核结论。必查项里的推荐或待核验线索漏列会阻止准备。
+- 同一事件的多条来源使用同一主网址和进展版本，保留所有证据与理由。脚本按规范化网址核对已审新闻及此前实际送达的提案。旧闻填 `already_covered`。实质新进展另给版本和 `advance`，说明证据与原结论的具体变化。事件归属、同义判断和重要性由编辑核实。各栏 `notes` 可补充覆盖范围、报告积压、旧卡检查和选择说明。
+
+```sh
+python scripts/maintenance/briefing_selection.py --phase prepare --day "$day" \
+  --selection "output/briefings/$day-selection.json" --news "$work/news.json"
+```
+
+选题接口确实无法读取时，在计划中填写 `selection_error` 并省略 `--selection`，交付时会标出缺口。准备结果写入 `ledger.json`，`pending.md` 是尚待交付的正文。来源未查或失败时，发现数标为未知或已知下限。送达前可补查后重新准备，准备指纹随实际内容更新。
+
+**08:00 回读**。在原对话交付并回读实际可见的消息，原样保存为 `actual.md`。保留逐栏标题、日期、数字和正文。根据真实交付记录另存 `receipt.json`，填写 `day`、`thread`、`message_id`、`sent_at`、`checked_at`（两者均带时区）、本期 `prepared_hash`、实际消息 UTF-8 字节的 SHA-256 十六进制 `body_hash`、`state="delivered"` 和 `confirmed=true`。只有回读后才可确认。消息来源和可见性仍须由实际交付人核实。
+
+```sh
+python scripts/maintenance/briefing_selection.py --phase record --day "$day" \
+  --receipt "$work/receipt.json" --message "$work/actual.md"
+python scripts/maintenance/briefing_selection.py --phase status --day "$day"
+```
+
+每次记录后核对 `missing` 和 `coverage`。缺科研栏时，`pending.md` 只保留待补的科研栏，单独交付、回读后使用新的消息和回执文件再次运行 `record`。同一回执重复导入不重复计数。全部逐栏匹配后才记本地 `delivered`，该状态不证明全部来源成功、准时送达或获准上站。既有后台总回执按原流程另行登记。09:00 公开日报独立执行。
+
 
 ## Codex 28天专题
 

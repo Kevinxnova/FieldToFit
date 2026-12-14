@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from test_knowledge import client, ADMIN
 from test_daily_journal import renderer
+from public_readback_helpers import LocalReader
 from backend.daily_briefing import service, pdf
 from backend.daily_briefing.schema import TZ, digest, instant, stamp
 from backend.knowledge.platform import PlatformError
@@ -52,7 +53,10 @@ def bundle(tmp_path, monkeypatch):
 
 
 class Site:
-    def __init__(self,client):self.client=client;self.writes=[]
+    def __init__(self, client):
+        self.client = client
+        self.writes = []
+        self.public = LocalReader(client)
     def call(self,path,data=None,binary=False,missing=False):
         if data is not None:self.writes.append((path,data))
         response=self.client.post(path,json=data,headers=ADMIN) if data is not None else self.client.get(path,headers=ADMIN)
@@ -194,3 +198,88 @@ def test_credentials_only_go_to_fixed_admin_origin(tmp_path,monkeypatch):
     assert seen[0][1]['headers']=={'X-Admin-Password':'local-test-only'}
     assert seen[1][1]['headers']=={} and not seen[0][1]['allow_redirects']
     with pytest.raises(ValueError):site.call('https://elsewhere.example')
+
+
+@pytest.mark.parametrize('mutation,reason', [
+    ('duplicate', 'Duplicate'), ('unknown', 'registered'), ('link', 'matching dated'),
+])
+def test_source_checks_are_exact_before_any_remote_write(client, bundle, mutation, reason):
+    data, review, directory, cutoff = bundle
+    site = Site(client)
+    evidence = json.loads((directory / 'evidence.json').read_text())
+    rows = evidence['source_checks']
+    if mutation == 'duplicate':
+        rows.append(rows[0])
+    elif mutation == 'unknown':
+        rows.append(dict(rows[0], source_id='unregistered'))
+    else:
+        rows[0]['url'] = 'https://example.org/other-event'
+    write(directory / 'evidence.json', evidence)
+    write(directory / 'review.json', dict(review, evidence_hash=digest(evidence)))
+    with pytest.raises(ValueError, match=reason):
+        run('stage', data['date'], directory, site, now=cutoff)
+    assert site.writes == []
+    assert json.loads((directory / 'last-run.json').read_text())['step'] == 'bundle'
+
+
+def prepared_edition(client, bundle, monkeypatch):
+    data, _, directory, cutoff = bundle
+    day = data['date']
+    when = cutoff + timedelta(minutes=31)
+    site = Site(client)
+    run('stage', day, directory, site, now=cutoff)
+    write(directory / 'layout-review.json', {
+        'approved': True, 'content_hash': digest(data),
+        'proofs': {lang: {'sha256': hashlib.sha256((directory / f'proof-{lang}.pdf').read_bytes()).hexdigest(),
+                          'checked_pages': [1, 2, 3, 4, 5]} for lang in ('zh', 'en')},
+    })
+    publish = service.publish
+    monkeypatch.setattr(service, 'publish', lambda *a, **kw: publish(*a, now=when, **kw))
+    return site, day, directory, when
+
+
+@pytest.mark.parametrize('failure', ['http-zh', 'mcp-en', 'page-zh', 'pdf-en', 'publish'])
+def test_failed_verification_only_rechecks_the_published_edition(client, bundle, monkeypatch, failure):
+    site, day, directory, when = prepared_edition(client, bundle, monkeypatch)
+    fetch, call = site.public.fetch, site.call
+
+    def broken_read(path, message=None):
+        raw = fetch(path, message)
+        if failure == 'http-zh' and path.endswith(day + '?lang=zh'):
+            live = json.loads(raw)
+            live['publication']['current_revision'] += 1
+            return json.dumps(live).encode()
+        if failure == 'mcp-en' and message and message['params']['arguments']['lang'] == 'en':
+            return b'{}'
+        if failure == 'page-zh' and path == '/for-you/daily/' + day:
+            return raw.replace(b'lang="zh-CN"', b'lang="en"')
+        if failure == 'pdf-en' and '/pdf?lang=en' in path:
+            return b'%PDF-1.4 stale'
+        return raw
+
+    def interrupted(path, *args, **kwargs):
+        result = call(path, *args, **kwargs)
+        if failure == 'publish' and path.endswith('/publish'):
+            raise RuntimeError('Lost response: PRIVATE')
+        return result
+
+    site.public.fetch, site.call = broken_read, interrupted
+    with pytest.raises((ValueError, RuntimeError)):
+        run('publish', day, directory, site, now=when)
+    report = json.loads((directory / 'last-run.json').read_text())
+    assert report['state'] == 'blocked' and report['step'] == failure and 'PRIVATE' not in str(report)
+    assert not (directory / 'publication.json').exists() and not (directory / 'published-zh.pdf').exists()
+    site.public.fetch, site.call = fetch, call
+    count = len(site.writes)
+    result = run('check', day, directory, site, now=when + timedelta(days=1))
+    assert len(result['checks']) == 8 and result['pdfs']['en']['proof_matched']
+    assert run('publish', day, directory, site, now=when)['publication']['revision'] == 1
+    assert len(site.writes) == count and len(service.draft(day)['history']) == 1
+
+
+def test_check_never_claims_an_unpublished_draft(client, bundle):
+    data, _, directory, cutoff = bundle
+    site = Site(client)
+    with pytest.raises(ValueError, match='No current publication'):
+        run('check', data['date'], directory, site, now=cutoff)
+    assert site.writes == [] and site.public.calls == []

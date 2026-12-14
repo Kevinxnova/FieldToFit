@@ -211,6 +211,42 @@ def document(dist, title, description, path, body='', status=200, index=True, bo
                     headers={'Cache-Control': 'no-store', **({'X-Robots-Tag': 'noindex'} if not index else {})})
 
 
+def ai_index(english):
+    """Read both indexes at one instant. Never cache published bodies across requests."""
+    from backend.db import get_db
+    from backend.knowledge import locale
+    from backend.knowledge.content_workspace import CONTENT
+
+    try:
+        with get_db() as db:
+            rows = db.execute("SELECT kind,published_json FROM fieldtofit_content_sets WHERE kind IN ('news','watch')").fetchall()
+    except Exception as exc:
+        # Source-only installations prior to workspace migration use released files.
+        if 'no such table: fieldtofit_content_sets' not in str(exc):
+            raise
+        rows = []
+    raw = {row['kind']: json.loads(row['published_json']) for row in rows}
+    for kind in ('news', 'watch'):
+        if kind not in raw:
+            raw[kind] = json.loads((CONTENT / (kind + '.json')).read_text())
+
+    # The template needs neither stewardship decorations nor the material library.
+    # Reuse the same validated events for profile enrichment and the Codex calendar.
+    events = g.reading_news = news(_data=raw['news'])
+    profiles = watch(_data=raw['watch'])
+    fields = ('id', 'title', 'summary', 'hot_card', 'publication', 'technical_map', 'codex_28_days', 'sources')
+    collections = {
+        'news': {'codex_progress': events['codex_progress'], 'report_selection': events['report_selection'],
+                 'items': [{k: row[k] for k in fields if k in row} for row in events['items']]},
+        'watch': {'items': [{k: row[k] for k in ('id', 'name', 'introduction')} for row in profiles['items']]},
+    }
+    if not english:
+        return collections
+    translations = {key: value for kind, data in raw.items()
+                    for key, value in locale.reviewed_fields(kind, data['items']).items()}
+    return locale.project(collections, {'__objects__': translations})
+
+
 def page(path, dist):
     english=path=='/en' or path.startswith('/en/')
     if english:path=path.removeprefix('/en') or '/'
@@ -272,9 +308,9 @@ def page(path, dist):
                 reading = overview(q=request.args.get('q',''), type=request.args.get('type',''))
                 collections = {'news':reading['news'], 'watch':reading['watch']}
             elif path == '/for-your-ai':
-                collections = {'news': news(), 'watch': watch(q=request.args.get('q', '') if path == '/for-you' else '', type=request.args.get('type', '') if path == '/for-you' else '')}
+                collections = ai_index(english)
             elif path == '/community':
-                collections = {'watch': watch(origin='developer_submission')}
+                collections = localized({'watch': watch(origin='developer_submission')})
             elif path == '/sources':
                 from backend.knowledge.source_catalog import registry
                 catalog = registry()
@@ -293,7 +329,6 @@ def page(path, dist):
         if item:
             from backend.knowledge.technical_maps import maps
             related_maps = [m for m in maps()['items'] if m['id']==item['id'] or any(r['id']==item['id'] for r in m['related'])]
-        if reading is None: collections=localized(collections)
         catalog=localized(catalog);related_maps=localized(related_maps)
         topic = collections.get('news', {}).get('codex_progress', {})
         month = topic.get('days', [{}])[0].get('date', '')[:7] if topic.get('days') else ''

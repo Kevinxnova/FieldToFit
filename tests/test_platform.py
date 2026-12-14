@@ -224,11 +224,13 @@ def test_license_alone_cannot_count_as_the_primary_document(client):
 
 def test_capture_integrity_and_explicit_preview_loader(tmp_path):
     import os, subprocess, sys
-    env = {**os.environ, 'PYTHON_DOTENV_DISABLED':'1'}
+    inherited = tmp_path / 'unrelated'
+    env = {**os.environ, 'PYTHON_DOTENV_DISABLED':'1', 'FIELDTOFIT_DATA_DIR':str(inherited)}
     result = subprocess.run([sys.executable,'-m','examples.platform.load','--data-dir',str(tmp_path/'preview'),'--publish'],
                             env=env,capture_output=True,text=True,check=True)
     import json
     report=json.loads(result.stdout)
+    assert (tmp_path / 'preview' / 'fieldtofit.db').exists() and not inherited.exists()
     assert report['gate']['ready'] and report['selection']['state']=='published'
     assert report['source_capture']['upstream_version'] is None
     # Reimport cannot overwrite subsequent editorial work or republish a withdrawn record.

@@ -5,6 +5,7 @@ Uses disposable SQLite with local seeds. No production credentials or network ti
 """
 import argparse
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -83,6 +84,13 @@ def benchmark(repo, root, path, sample):
         page, row = measure(path)
         rows.append(row)
     extra = []
+    if path.endswith('/for-your-ai'):
+        # Compare only the server-rendered main content. Hashes of build assets
+        # and the client-side requests of the separate reading page are irrelevant.
+        main_content = page.split(b'<main', 1)[1].split(b'</main>', 1)[0]
+        return {'path': path, 'html': rows, 'cold_ms': rows[0]['ms'],
+                'warm_median_ms': statistics.median(row['ms'] for row in rows[1:]),
+                'main_sha256': hashlib.sha256(main_content).hexdigest()}
     if b'id="fieldtofit-reading"' not in page:
         for kind in ('news', 'watch', 'model-landscape', 'watch?origin=developer_submission'):
             _, row = measure('/api/v1/platform/' + kind)
@@ -101,7 +109,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('repo', type=Path)
     parser.add_argument('path', nargs='?', default='/for-you',
-                        choices=['/for-you', '/en/for-you', '/for-you/ai-science', '/en/for-you/ai-science'])
+                        choices=['/for-you', '/en/for-you', '/for-you/ai-science', '/en/for-you/ai-science',
+                                 '/for-your-ai', '/en/for-your-ai'])
     parser.add_argument('--sample', action='store_true', help='Add four isolated science records')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='fieldtofit-reading-bench-') as temporary:

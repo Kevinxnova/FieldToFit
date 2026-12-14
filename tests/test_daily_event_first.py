@@ -107,6 +107,31 @@ def test_home_short_highlights_and_bilingual_no_script_match_snapshot(client,iss
         assert len(detail.select('tbody tr'))==30
 
 
+@pytest.mark.parametrize('has_markets', [False, True])
+def test_daily_navigation_reaches_every_story_with_optional_markets(client, issue, has_markets):
+    event_first(issue)
+    if not has_markets:
+        issue['withheld_tickers'] = [row['ticker'] for market in issue['markets'] for row in market['rows']]
+        issue['markets'] = []
+        issue.pop('market_overview')
+    publish(issue)
+    for lang, prefix in [('zh', ''), ('en', '/en')]:
+        live = client.get('/api/v1/daily/latest?lang=' + lang).json
+        assert live == invoke('curated_daily', {'day': live['date'], 'lang': lang})
+        page = client.get(prefix + '/for-you/daily/' + live['date'])
+        assert page.status_code == 200
+        main = BeautifulSoup(page.data, 'html.parser').main
+        assert bool(main.find(id='daily-markets')) == has_markets
+        for key in live['section_order']:
+            assert main.find('a', href='#daily-' + key)
+            assert len(main.find_all(id='daily-' + key)) == 1
+        assert any(story['section'] == 'business' for story in live['stories'])
+        for story in live['stories']:
+            section = main.find(id='daily-' + story['section'])
+            article = section.find('article', id='daily-story-' + story['id'])
+            assert article and story['summary'] in article.get_text()
+
+
 def test_stage_v4_requires_server_support_and_uses_bound_evidence(client,event_bundle,monkeypatch):
     d,e,r,path,cutoff=event_bundle;configuration=pipeline.configuration
     monkeypatch.setattr(pipeline,'configuration',lambda:dict(configuration(),supported_layout_versions=[1,2,3]))
@@ -117,6 +142,18 @@ def test_stage_v4_requires_server_support_and_uses_bound_evidence(client,event_b
     assert run('stage',d['date'],path,site,now=cutoff)['state']=='prepared'
     review=next(v for route,v in site.writes if route.endswith('/review'))
     assert review['evidence']==e
+
+
+def test_layout_four_complete_local_publication_and_readback(client, event_bundle, monkeypatch):
+    from test_local_daily_journal import prepared_edition
+    data, _, report, folder, cutoff = event_bundle
+    configuration = pipeline.configuration
+    monkeypatch.setattr(pipeline, 'configuration', lambda: dict(configuration(), supported_layout_versions=[1, 2, 3, 4]))
+    site, day, folder, when = prepared_edition(client, (data, report, folder, cutoff), monkeypatch)
+    result = run('publish', day, folder, site, now=when)
+    assert result['state'] == 'published' and result['publication']['current_revision'] == 1
+    assert len(result['checks']) == 8 and all(pdf['proof_matched'] for pdf in result['pdfs'].values())
+    assert result['publication']['content_hash'] == digest(service._public_copy(data))
 
 
 def test_long_company_section_paginates_and_preserves_every_story_and_quote(issue):
@@ -169,6 +206,7 @@ def test_rights_omissions_match_watchlist_and_public_output(event_bundle, retain
     for lang, heading in [('zh', 'AI股市'), ('en', 'AI markets')]:
         pdf = PdfReader(BytesIO(render(data, lang)['bytes']))
         body = ''.join(page.extract_text() for page in pdf.pages)
+        assert ('07 / 商业动态' if lang == 'zh' else '07 / Business') in body
         assert (heading in body.split('08 /')[-1] and '08 /' in body) == retain_us
     data['withheld_tickers'] = omitted[1:]
     with pytest.raises(PlatformError):

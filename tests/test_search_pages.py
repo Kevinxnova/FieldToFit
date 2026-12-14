@@ -100,6 +100,9 @@ def test_draft_publish_edit_withdraw_no_cached_body(site, kind):
     assert seo.ORIGIN+path not in urls(site)
     publish(site, kind, ident)
     assert get(site, path).status_code == 200
+    for prefix in ('', '/en'):
+        index = get(site, prefix + '/for-your-ai')
+        assert f'href="{prefix}{path}"' in index.text and 'INTERNAL-SECRET' not in index.text
     date = urls(site)[seo.ORIGIN+path]
     assert date and 'T' in date
     publish(site, kind, ident)
@@ -117,6 +120,9 @@ def test_draft_publish_edit_withdraw_no_cached_body(site, kind):
     assert response.status_code == 200, response.json
     page = get(site, path)
     assert page.status_code == 404 and 'UNPUBLISHED-SECRET' not in page.text
+    for prefix in ('', '/en'):
+        index = get(site, prefix + '/for-your-ai')
+        assert index.status_code == 200 and f'href="{prefix}{path}"' not in index.text
     assert seo.ORIGIN+path not in urls(site)
     assert '<script ' not in page.text and page.headers['Cache-Control'] == 'no-store'
 
@@ -169,7 +175,7 @@ def test_redirects_query_canonical_and_failure(site, monkeypatch):
     monkeypatch.setattr(reading, 'dependencies', broken)
     monkeypatch.setattr(seo, 'news', broken)
     monkeypatch.setattr(seo, 'sitemap_entries', broken)
-    for path in ('/for-you', '/news/D-01', '/sitemap.xml'):
+    for path in ('/for-you', '/for-your-ai', '/en/for-your-ai', '/news/D-01', '/sitemap.xml'):
         response = get(site, path)
         assert response.status_code == 503 and 'SECRET' not in response.text
         assert response.headers['Cache-Control'] == 'no-store'
@@ -228,6 +234,33 @@ def test_remote_sitemap_reads_one_atomic_snapshot(site, monkeypatch):
     assert urls(site) == expected
     assert len(batches) == 1
     assert len(batches[0]) == 4  # Daily archive joins the same atomic read snapshot.
+
+
+@pytest.mark.parametrize('language', ['zh', 'en'])
+def test_ai_index_reads_a_single_public_pair(site, language, monkeypatch):
+    import sqlite3
+    migrate(site)
+    prefix = '/en' if language == 'en' else ''
+    expected = []
+    for kind in ('news', 'watch'):
+        entries = site.get('/api/v1/platform/' + kind + '?lang=' + language).json['items']
+        expected.extend((prefix + '/' + kind + '/' + row['id'], row.get('title') or row['name']) for row in entries)
+    queries = []
+    connect = sqlite3.connect
+
+    def count(*args, **kwargs):
+        db = connect(*args, **kwargs)
+        db.set_trace_callback(lambda sql: queries.append(sql) if sql.startswith('SELECT') else None)
+        return db
+
+    monkeypatch.setattr(sqlite3, 'connect', count)
+    page = get(site, prefix + '/for-your-ai?q=missing')
+    assert page.status_code == 200 and page.headers['Cache-Control'] == 'no-store'
+    assert len(queries) == 1 and 'published_json' in queries[0]
+    from bs4 import BeautifulSoup
+    doc = BeautifulSoup(page.data, 'html.parser', from_encoding='utf-8')
+    assert [(a['href'], a.text) for a in doc.select('main article > h3 > a')] == expected
+    assert doc.find(id='fieldtofit-reading') is None
 
 
 @pytest.mark.parametrize('language', ['zh', 'en'])

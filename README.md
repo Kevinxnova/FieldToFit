@@ -40,15 +40,16 @@ v1.6.0 源码新增无需账号的本机关注清单及私有访问统计；浏�
 ## 当前版本与本版更新
 
 <!-- current-version:start -->
-**当前源码版本：[v1.23.0](CHANGELOG.md#v1.23.0)** · [fieldtofit-v1.23.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.23.0)
+**当前源码版本：[v1.24.0](CHANGELOG.md#v1.24.0)** · [fieldtofit-v1.24.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.24.0)
 <!-- current-version:end -->
 
-[网站运行版本](https://fieldtofit.top/api/health)与源码版本分别核验。详见[本版部署记录](FieldToFit-PM.md#reading-123-live)。
+v1.24.0 已于 2026 年 12 月 14 日部署到正式站。查看[需求和测试计划](FieldToFit-PM.md#operations-124)、[上线验收](FieldToFit-PM.md#operations-124-live)与[网站运行版本](https://fieldtofit.top/api/health)。
 
 <!-- latest-summary:start -->
-- For you 首页按四个主题组织阅读目录，可直接检索动态、持续关注档案和已存原文。
-- 从科研详情返回时保留学科与机构筛选。可将研究和已核实的前作连同出处、证据位置与限制交给自己的 AI。
-- For your AI 提供接入、查找资料、深入分析和持续跟踪四个直达入口。
+- 私密晨报逐栏记录取材和送达情况，便于补查失败来源、识别重复事件和补送遗漏的科研等栏目。
+- 日报核对证据、双语审稿与 PDF 校样，发布后对照中英文网页、接口、MCP 和 PDF。无行情时仍展示末栏商业动态。
+- 后台编辑时可核对动态、报告、信息卡和档案的关联。模型图表可分别准备 AA 与 Arena 候选，保留人工审核。
+- For your AI 双语直达页合并读取动态与档案，保留无脚本阅读内容。
 <!-- latest-summary:end -->
 
 REQ-23全站英文已正式上线v1.8.27：稳定 `/en` 地址、界面、119条动态、51项档案、5篇报告与可读历史、英文取材及双语审核；切换等待或失败不显示或导出上一语言资料。REQ-19／REQ-10差异处置沿用已上线行为，原公开内容、私密草稿及历史保留。实际验证与待验范围见[英文验收](docs/validation/2026-10-11-complete-english.md)，后续维护见[双语指南](docs/guides/english-content.md)。

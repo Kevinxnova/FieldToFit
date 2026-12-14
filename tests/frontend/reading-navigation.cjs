@@ -60,6 +60,10 @@ const pageImports = {
     useHomeReading: (_q, _type, section) => ({data: section === 'ai-science' ? {news: {items}} : null}),
   },
 };
+const {JournalReading} = load('pages/DailyJournal.tsx', {
+  ...pageImports, '../api/knowledge': {},
+  '../components/workspace/UI': {useWorkspace: () => ({...ui.useWorkspace(), zh: language.currentLanguage() === 'zh'})},
+});
 const {PublishedDetail} = load('pages/PublishedDetail.tsx', {
   ...pageImports, '../components/workspace/TechnicalMaps': {RelatedMaps: empty},
   '../components/workspace/NewsReading': {NewsReading: ({data}) => h(ScienceDetail, {item: data.items[0]})},
@@ -137,6 +141,35 @@ async function click(href, id) {
   }));
 }
 
+async function checkDailySections(prefix) {
+  location.pathname = prefix + '/for-you/daily';
+  const market = {id: 'hk', currency: 'HKD', rows: []};
+  for (const [layout, markets] of [[4, []], [3, []], [2, []], [undefined, []], [4, [market]], [2, [market]]]) {
+    const section = layout ? 'business' : 'policy';
+    const title = prefix ? 'Closing story' : '末栏故事';
+    const issue = {
+      layout_version: layout, markets, products: [], section_notes: {}, pdf: {}, date: '2026-12-14',
+      cutoff_at: '2026-12-14T08:00:00+08:00', publication: {revision: 1, history: []},
+      sources: [{id: 's', title: 'Source', url: 'https://example.org/s'}],
+      stories: [{section, title, id: 'last', summary: 'Summary', analysis: 'Analysis',
+        source_ids: ['s'], highlight: true, highlight_title: 'Lead'}],
+    };
+    await act(async () => {renderer = create(h(JournalReading, {issue}));});
+    const index = renderer.root.findByProps({className: 'dj-index'}).findAllByType('a');
+    const ids = renderer.root.findAllByType('section').map(n => n.props.id);
+    assert.deepEqual(ids, index.map(n => n.props.href.slice(1)), 'every daily index link must reach its section');
+    assert.equal(ids.includes('daily-markets'), !!markets.length);
+    const last = renderer.root.findByProps({id: 'daily-' + section});
+    assert.equal(last.findByType('h2').children[0], layout ? (prefix ? 'Business' : '商业动态') : (prefix ? 'Policy' : '监管政策'));
+    const link = renderer.root.findByProps({className: 'dj-highlights'}).findByType('h3').findByType('a');
+    const story = last.findByProps({id: link.props.href.slice(1)});
+    assert.equal(story.findByType('h3').children[0], title);
+    assert.equal(story.findByType('a').props.href, issue.sources[0].url);
+    if (markets.length && layout === 2) assert(renderer.root.findByProps({className: 'dj-market-tabs'}).findByType('button').props['aria-pressed']);
+    await close();
+  }
+}
+
 (async () => {
   const filters = {
     openai: '?month=2026-11&topic_q=API', anthropic: '?product=claude-code&topic_page=2',
@@ -146,6 +179,7 @@ async function click(href, id) {
   };
   assert.deepEqual([...sections.readingSectionNames].sort(), Object.keys(filters).sort());
   for (const prefix of ['', '/en']) {
+    await checkDailySections(prefix);
     for (const [name, filter] of Object.entries(filters)) {
       const base = prefix + '/for-you/' + name;
       await mount(name === 'ai-science' ? base : base + filter);
@@ -235,6 +269,7 @@ async function click(href, id) {
   assert.equal(sections.isReadingReturn('/for-your-ai#ai-materials'), false);
   assert.equal(sections.isReadingReturn('/for-your-ai/other?lookup=abc'), false);
   assert.equal(sections.isReadingReturn('https://example.com/for-your-ai?lookup=abc'), false);
+  console.log('PASS zh/en: daily index, last story and source survive missing market data, with legacy and populated issues');
   console.log('PASS zh/en: both search surfaces keep query, page, scroll and focus through news, profiles and library details, then clear in place');
   console.log('PASS zh/en: eight section returns, filters and scroll, prior study, lookup and Codex legacy links');
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -79,6 +79,10 @@ def test_publish_rotates_atomically_and_keeps_images_dates_private_drafts(client
     monkeypatch.setattr(ws, 'stamp', lambda: '2026-10-17T05:00:00+00:00')
     result = publish(fourth)
     after = public(client)
+    confirmation = result['public_receipt']
+    assert set(confirmation['changed_ids']) == {fourth, *old_ids}
+    assert confirmation['revision'] == after['revision']
+    assert 'PRIVATE-PENDING-EDIT' not in json.dumps(confirmation)
     assert after['hot_card_selection']['ids'] == [fourth, *old_ids[:2]]
     receipt = result['hot_card_rotation']
     assert receipt['status'] == 'published' and receipt['changed']

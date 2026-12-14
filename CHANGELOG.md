@@ -4,6 +4,27 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.24.0"></a>
+## v1.24.0 · 逐栏核对晨报与双语发布回读 · 2026-12-14
+<!-- site-deployed:2026-12-14 -->
+<!-- public-title:en: Section checks for morning briefs and bilingual publication verification -->
+<!-- release-summary:zh:start -->
+- 私密晨报逐栏记录取材和送达情况，便于补查失败来源、识别重复事件和补送遗漏的科研等栏目。
+- 日报核对证据、双语审稿与 PDF 校样，发布后对照中英文网页、接口、MCP 和 PDF。无行情时仍展示末栏商业动态。
+- 后台编辑时可核对动态、报告、信息卡和档案的关联。模型图表可分别准备 AA 与 Arena 候选，保留人工审核。
+- For your AI 双语直达页合并读取动态与档案，保留无脚本阅读内容。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Track sourcing and delivery by section in private briefs. Recheck failed sources, spot repeats and resend missed sections such as research.
+- Check evidence, bilingual review and PDF proofs for AI Daily. Compare both published languages across the website, API, MCP and PDFs. Business stories remain visible on days without market data.
+- Review links between news, reports, cards and profiles in the editor. Prepare AA and Arena chart candidates separately for human review.
+- Load news and profiles together on both For your AI pages while preserving the content available without JavaScript.
+<!-- release-summary:en:end -->
+
+对应 [REQ-11-7、11-8、24-11、7-8、10-10、10-11、15-11、8-15](FieldToFit-PM.md#operations-124)。保留公开协议与现有数据，无数据库迁移。程序和静态资源可回退至 v1.23.0，保留发布、撤回和审核记录。2026-12-14 已部署至正式站，未调整生产定时任务或编辑授权。
+
+[本地验收记录](FieldToFit-PM.md#operations-124-results)包含历史选题和双语事实回归、模拟出刊中断与恢复、隔离站编辑和发布回读、双语直达查询量及构建检查。示例导入显式使用指定的临时数据目录。[正式站验收](FieldToFit-PM.md#operations-124-live)记录了双语页面计时、首页数据对照、MCP 及静态文件校验。真实定时送达与外部来源可用性仍需另验。前端主包仍有体积警告。
+
 <a id="v1.23.0"></a>
 ## v1.23.0 · 从跨栏目检索到科研资料交接 · 2026-12-13
 <!-- site-deployed:2026-12-13 -->

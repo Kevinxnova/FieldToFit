@@ -3,13 +3,12 @@
 Unknown synthetic Chinese prose receives a visibly synthetic translation; dedicated
 bilingual tests use real source/translation pairs and assert their exact semantics.
 """
-import re
 from backend.knowledge import content_workspace as ws,locale
 
 def fixture_fields(review):
     values={}
     for source,value in review['fields'].items():
-        values[source]=value or 'Synthetic fixture text: '+' '.join(re.findall(r'https?://[^\s)\]<>]+|[A-Za-z][A-Za-z0-9._-]*\d[A-Za-z0-9._-]*|(?<![\w])\d+(?:[.,]\d+)*(?:%|[kKmMbB])?',source))
+        values[source]=value or 'Synthetic fixture text: '+' '.join(locale.protected_facts(source))
     return values
 
 def approve_fixture(kind,ident):

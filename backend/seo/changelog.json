@@ -1,7 +1,37 @@
 {
-  "version": "1.23.0",
-  "revision": "ecf2ac67d311bbfaa9d562a1c525606d77f2701b4cf22c80019813e623fa34d6",
+  "version": "1.24.0",
+  "revision": "049823d0ee3f44ff8b8ded2fa1058158088540d9fd667b39d6cb2c8ba949c26a",
   "items": [
+    {
+      "version": "1.24.0",
+      "date": "2026-12-14",
+      "deployed_on": "2026-12-14",
+      "copy": {
+        "zh": {
+          "title": "逐栏核对晨报与双语发布回读",
+          "highlights": [
+            "私密晨报逐栏记录取材和送达情况，便于补查失败来源、识别重复事件和补送遗漏的科研等栏目。",
+            "日报核对证据、双语审稿与 PDF 校样，发布后对照中英文网页、接口、MCP 和 PDF。无行情时仍展示末栏商业动态。",
+            "后台编辑时可核对动态、报告、信息卡和档案的关联。模型图表可分别准备 AA 与 Arena 候选，保留人工审核。",
+            "For your AI 双语直达页合并读取动态与档案，保留无脚本阅读内容。"
+          ],
+          "details": "",
+          "translation_available": true
+        },
+        "en": {
+          "title": "Section checks for morning briefs and bilingual publication verification",
+          "highlights": [
+            "Track sourcing and delivery by section in private briefs. Recheck failed sources, spot repeats and resend missed sections such as research.",
+            "Check evidence, bilingual review and PDF proofs for AI Daily. Compare both published languages across the website, API, MCP and PDFs. Business stories remain visible on days without market data.",
+            "Review links between news, reports, cards and profiles in the editor. Prepare AA and Arena chart candidates separately for human review.",
+            "Load news and profiles together on both For your AI pages while preserving the content available without JavaScript."
+          ],
+          "details": "",
+          "translation_available": true
+        }
+      },
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.24.0"
+    },
     {
       "version": "1.23.0",
       "date": "2026-12-13",

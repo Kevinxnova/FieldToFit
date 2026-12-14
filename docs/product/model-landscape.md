@@ -34,22 +34,28 @@ v1.8.28已开发并于2026-10-12部署；见[验收记录](../validation/2026-10
 - AA 使用来源 `releaseDate`。Arena 榜单不含日期，独立维护 `model-landscape-arena-dates.json`：匹配明确的同模型发布记录、官方公告或带完整年份的版本日期。日期只用于年份筛选，不从其他评测复制分数；不把推理配置的模型发布日期声称为该配置首次实测日期。无法确定同一版本时保留 unknown。
 - AA 整体数据更新日未给出，保留 null；Arena 采用来源投票截止日 2026-09-13。本站核验 2026-09-23 与以上日期分开。来源页面 SHA-256 保留用于复核。
 
-## 维护流程
+## 独立生成图表候选 · REQ-7-8
 
-1. 获取上述两个公开网页并保存到本地临时文件。仅抽取必需事实、名称、配置和出处；不复制原文文章、图片或免费 API 的受限数据产品。图表内外署名，参见 [AA 引用说明](https://artificialanalysis.ai/brand-kit)。
+1. 按本次审核范围保存一个或两个公开网页到本地临时文件。仅抽取必需事实、名称、配置和出处；不复制原文文章、图片或免费 API 的受限数据产品。图表内外署名，参见 [AA 引用说明](https://artificialanalysis.ai/brand-kit)。
 2. 核对 Arena 日期证据清单；同名不同版本、preview/instant 等不能模糊合并。清单记录原始模型 ID、日期、出处和依据类型，未确认项不自动补年份。
 3. AA默认页面现在仅内嵌当前型号数值；先选择Status: All并保存其公开manifest对应的完整数据，按页面自身公开加载方式解码为JSON。记录原始数据包和解码文件指纹，禁止用默认子集覆盖历史配置。候选生成器检测到分离数据时必须提供`--aa-models-json`，缺配置或重复ID会拒绝导入。Arena使用当前正式地址`https://arena.ai/leaderboard/chat/text`。
 
-4. 运行候选生成器：
+4. 分别运行或在同一命令提供两组输入。日期填实际核验日。两方同日核验时，仍可用一个 `--checked-at`。以下示例中的 `AA_DATE`、`ARENA_DATE` 须按实际情况设为 `YYYY-MM-DD`。
 
 ```bash
 .venv/bin/python scripts/maintenance/prepare_model_landscape.py \
-  --aa-html /tmp/aa.html --aa-models-json /tmp/aa-all-models.json --arena-html /tmp/arena.html \
-  --checked-at 2026-09-23 --output /tmp/model-landscape-candidate.json
+  --aa-html /tmp/aa.html --aa-models-json /tmp/aa-all-models.json \
+  --aa-checked-at "$AA_DATE" --output /tmp/aa-candidate.json
+
+.venv/bin/python scripts/maintenance/prepare_model_landscape.py \
+  --arena-html /tmp/arena.html --arena-checked-at "$ARENA_DATE" \
+  --output /tmp/arena-candidate.json
 ```
 
-5. 工具读取公开网页的内嵌数据，识别模型及选定榜单；格式变化报错停止。它不联网、不调用模型、不写生产库、不覆盖发布文件。核对候选 diff、覆盖数量、日期、价格口径与缺项，再将确认的候选替换快照。
-6. 更新 revision、checked_at、版本 z、CHANGELOG/REQ/发布说明，完成校验、浏览器验收再部署。没有数据变更不生成空版本。
+5. 工具只读本地文件。默认从仓库内的已审快照、旗舰名单和日期表取基准，可用 `--arena-dates-json` 指定日期表的工作副本。输出必须为正式内容目录外的新文件。同年度候选沿用完整 v1 结构，以 `candidate-` 标识修订。只提供一方时，另一方整段沿用原值，包括核验日、榜单截止日、指纹和备注。要合并两方最新结果，请在同一次运行中提供两组输入。
+6. 查看标准输出中的逐来源 JSON 报告。请求成功为 `candidate`，未提供为 `not_requested`，失败为 `failed` 并附原因。任一请求失败返回退出码 1，另一方成功仍会写候选；没有成功来源不写文件。参数或输出路径不合法返回 2。来源结构、地址、指标版本、单位、日期、数值或配置不符时先核对原始材料。完整目录缩减、已审年份内历史 ID 消失、旗舰与机构不匹配时需人工复核，不从旧值补分数和价格。
+7. 加 `--year 2027` 可用现有材料预演下一年。跨年输出单独使用 `fieldtofit.model-landscape.preview.v1` 和 `preview_only=true`，只列成功来源及目标年覆盖统计。其他年份只计数，日期未知项保留待核；没有该年记录可为零。核验日和来源截止日保持真实，不能将预演作为正式快照。正式换年仍需单独审定接口、网页和旗舰名单。
+8. 人工比对已审修订与当前发布修订，核对候选差异、覆盖数量、日期证据、价格口径与缺项。只有取得单独发布确认后再按发布流程更新正式数据及相关版本记录，完成校验和浏览器验收。工具不联网、不写生产库、不自动发布。没有数据变更不生成空版本。
 
 现有 Vercel `/api/cron/platform` 每 1 天调用 `model_landscape.check_sources`，现在只检查上述两个榜单，不随数百个模型扩展请求。GET 不带凭据、不跟随重定向，限制大小/超时；结果与指纹写入现有 `knowledge_workflow_runs`（model_landscape_daily）。可用不等于值已更新，也不等于已经核对了每个日期链接。失败保留既有快照。
 

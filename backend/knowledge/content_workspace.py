@@ -137,10 +137,9 @@ def reviewed_english(kind,draft,data):
     if not isinstance(fields,dict) or len(dump(fields))>4000000 or any(not isinstance(k,str) or not isinstance(v,str) or not v.strip() or locale.HAN.search(v) for k,v in fields.items()):fail('Use complete English strings for every translated field')
     required=locale.strings(locale.authored(kind,draft))
     if set(fields)-required:fail('English fields must belong to the current source')
-    def protected(value):return re.findall(r'https?://[^\s)\]<>]+|[A-Za-z][A-Za-z0-9._-]*\d[A-Za-z0-9._-]*|(?<![\w])\d+(?:[.,]\d+)*(?:%|[kKmMbB])?',value)
     for source,translated in fields.items():
         if translated==locale.catalog().get(source):continue
-        if sorted(protected(source))!=sorted(protected(translated)):fail('Preserve source numbers, versions and URLs in English: '+source[:100],'english_fact_mismatch',409)
+        if sorted(locale.protected_facts(source))!=sorted(locale.protected_facts(translated)):fail('Preserve source numbers, versions and URLs in English: '+source[:100],'english_fact_mismatch',409)
     approved=data.get('confirmed') is True
     en={'source_hash':fingerprint,'fields':fields,'state':'reviewed' if approved else 'draft','reviewed_at':stamp() if approved else None,'review_note':text(data.get('reason'),'reason',2000) if approved else ''}
     replacement={**draft,'translations':{**draft.get('translations',{}),'en':en}}
@@ -396,7 +395,17 @@ def preview(kind, ident):
                 focused['referenced_items']=dependencies
                 contextual=projection(focused['items']+dependencies, roundup_items=public['items'])
                 focused['codex_progress']['roundups']=contextual['roundups']
-        if kind=='watch':focused['groups']=[{**g,'count':sum(x['type']==g['id'] for x in focused['items'])} for g in public['groups']]
+        extra = {}
+        if kind == 'watch':
+            focused['groups'] = [{**g, 'count': sum(x['type'] == g['id'] for x in focused['items'])}
+                                 for g in public['groups']]
+            # Some profiles have no public event timeline. Show incoming links to
+            # editors without adding a timeline or private data to the public API.
+            articles = load_published('news', CONTENT / 'news.json')['items']
+            extra['linked_news'] = [
+                {'id': row['id'], 'title': row['title']} for row in articles
+                if row.get('state') == 'published' and any(ref['id'] == ident for ref in row.get('related', []))
+            ]
         from backend.knowledge.locale import project,require_review,public_fields
         try:
             fields=copy.deepcopy(public_fields())
@@ -406,7 +415,7 @@ def preview(kind, ident):
             english=project(focused,fields)
         except PlatformError as exc:
             return {'ready':False,'errors':[str(exc)],'draft_version':item['draft_version']}
-        return {'ready':True,'errors':[],'preview':focused,'preview_en':english,'review_token':token(kind,ident,item['draft_version'],revision,draft,item['materials_fingerprint']),'draft_version':item['draft_version'],'scope':'Private preview; not published', **({'hot_card_rotation':card_receipt} if card_receipt else {})}
+        return {'ready':True,'errors':[],'preview':focused,'preview_en':english,'review_token':token(kind,ident,item['draft_version'],revision,draft,item['materials_fingerprint']),'draft_version':item['draft_version'],'scope':'Private preview; not published', **extra, **({'hot_card_rotation':card_receipt} if card_receipt else {})}
 
 def collection_write(kind, previous, composed_data):
     if kind == 'charts':
@@ -442,6 +451,33 @@ def collection_write(kind, previous, composed_data):
     return sql, (dump(header), kind, dump(entries), stamp(), kind)
 
 
+def public_receipt(kind, ident, previous, composed_data, public):
+    """Pin the actual transaction, including automatic card rotation and server dates."""
+    from backend.knowledge import locale, technical_maps
+    before = {row['id']: row for row in previous['items']}
+    touched = {row['id'] for row in composed_data['items'] if row != before.get(row['id'])}
+    touched.add(ident)
+    # Profiles can reference translated news in their history. The target and any
+    # rotated cards must use the new snapshot, never draft translation fields.
+    fields = {'__objects__': {}}
+    if kind == 'watch':
+        fields['__objects__'].update(locale.reviewed_fields('news', load_published('news', CONTENT / 'news.json')['items']))
+    fields['__objects__'].update(locale.reviewed_fields(kind, composed_data['items']))
+    receipts = {}
+    for row in public['items']:
+        if row['id'] not in touched:
+            continue
+        hashes = {lang: hashlib.sha256(dump(item).encode()).hexdigest()
+                  for lang, item in [('zh', row), ('en', locale.project(row, fields))]}
+        if row.get('technical_map'):
+            hashes['map_revision'] = technical_maps.project(row)['revision']
+        receipts[row['id']] = hashes
+    if receipts.keys() != touched:
+        fail('Cannot verify all changed publications', 'incomplete_publication', 409)
+    return {'kind': kind, 'id': ident, 'revision': public['revision'],
+            'changed_ids': sorted(touched), 'items': receipts}
+
+
 def publish(kind, ident, data, withdraw=False):
     reason=text(data.get('reason'),'reason',2000)
     with editorial_transaction() as db:
@@ -460,7 +496,9 @@ def publish(kind, ident, data, withdraw=False):
         if not withdraw:
             if data.get('confirmed') is not True:fail('Review confirmation required')
             if data.get('review_token')!=token(kind,ident,item['draft_version'],revision,content,item['materials_fingerprint']):fail('Preview is out of date; review again','preview_conflict',409)
-            gate(kind,ident,content,composed_data)
+            public = gate(kind,ident,content,composed_data)
+            if kind in ('news', 'watch'):
+                receipt = public_receipt(kind, ident, previous, composed_data, public)
         else:render(kind,composed_data)
         new=({'id':ident,**composed_data} if kind=='charts' else next(x for x in composed_data['items'] if x['id']==ident))
         report_rotation = None
@@ -489,6 +527,8 @@ def publish(kind, ident, data, withdraw=False):
         publication_event(db,kind,ident,item['published'],new,context=context)
         execute_statements(db,writes)
     result = detail(kind,ident)
+    if not withdraw and kind in ('news', 'watch'):
+        result['public_receipt'] = receipt
     if card_receipt:
         result['hot_card_rotation'] = card_receipt
     if report_rotation is not None:

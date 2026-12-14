@@ -7,7 +7,7 @@
 {% if issue.layout_version in [2,3,4] %}
 <nav aria-label="{{ pick('日报栏目','Daily sections') }}">{% for key, cn, en in sections %}<a href="#daily-{{ key }}">{{ pick(cn,en) }}</a> {% endfor %}</nav>
 <section id="daily-highlights"><h2>{{ pick('今日重点','Highlights') }}</h2>{% for story in issue.stories if story.highlight %}<p><a href="#daily-story-{{ story.id }}">{{ story.highlight_title or story.title }}</a></p>{% if story.highlight_summary %}<p>{{ story.highlight_summary }}</p>{% endif %}{% endfor %}</section>
-{% for key, cn, en in sections[1:-1] %}
+{% for key, cn, en in sections if key not in ('highlights', 'markets') %}
 <section id="daily-{{ key }}"><h2>{{ pick(cn,en) }}</h2>
 {% if key == 'products' %}
 {% for fresh in [true,false] %}{% set products = issue.products|selectattr('is_new','equalto',fresh)|list %}

@@ -12,7 +12,8 @@ from pathlib import Path
 
 def run(data_dir, publish=False):
     # This loader is intentionally unable to select a production database from .env.
-    os.environ.update(PYTHON_DOTENV_DISABLED='1', TURSO_DATABASE_URL='', TURSO_AUTH_TOKEN='', METIS_DATA_DIR=str(Path(data_dir).resolve()))
+    os.environ.update(PYTHON_DOTENV_DISABLED='1', TURSO_DATABASE_URL='', TURSO_AUTH_TOKEN='',
+                      FIELDTOFIT_DATA_DIR=str(Path(data_dir).resolve()))
     from backend.db import init_db
     from backend.knowledge import store, platform
     init_db()

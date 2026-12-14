@@ -254,9 +254,13 @@ def validate_quality(data,evidence):
 def validate_source_checks(data,evidence):
     if evidence.get('date')!=data['date']: raise ValueError('Evidence date differs from copy')
     rows=evidence.get('source_checks')
-    if not isinstance(rows,list) or any(not isinstance(c,dict) for c in rows): raise ValueError('Source checks are required')
+    if (not isinstance(rows, list) or not rows
+            or any(not isinstance(c, dict) or not isinstance(c.get('source_id'), str) for c in rows)):
+        raise ValueError('Source checks are required')
     index={c.get('source_id'):c for c in rows}
     if len(index)!=len(rows): raise ValueError('Duplicate source checks')
+    if set(index) != {s['id'] for s in data['sources']}:
+        raise ValueError('Source checks must match the registered sources')
     for source in data['sources']:
         row=index.get(source['id'],{})
         if row.get('url')!=source['url'] or row.get('checked_at')!=source['checked_at'] or len(text(row.get('excerpt'),'source excerpt',12000))<20:

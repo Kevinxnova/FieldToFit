@@ -1,0 +1,70 @@
+.editorial-scope {
+  margin: 16px 0 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--line, #dce2d9);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.editorial-scope h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.editorial-scope p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+.editorial-scope .editorial-diff {
+  color: var(--green);
+}
+.editorial-attachments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  padding: 12px 0;
+  margin: 12px 0;
+  border-block: 1px solid var(--line, #dce2d9);
+  font-size: 14px;
+}
+.editorial-refs {
+  font-weight: 600;
+}
+.editorial-scope ul {
+  padding: 0;
+  list-style: none;
+  max-height: 15rem;
+  overflow-y: auto;
+  margin: 6px 0;
+}
+.editorial-scope li {
+  font-size: 13px;
+}
+.editorial-scope .text-button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  margin-right: 8px;
+}
+.management-page fieldset.editorial-controls {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.management-editor-side,
+.management-edit-fields,
+.management-preview,
+.management-publication,
+.management-english {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .editorial-scope {
+    padding: 16px;
+  }
+  .editorial-attachments {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

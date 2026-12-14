@@ -43,7 +43,7 @@ npm run dev
 curl http://127.0.0.1:8000/api/health
 ```
 
-本版返回 `status: ok` 和 `version: v1.0.0`。
+检查 `status` 为 `ok` 并核对 `version` 与 [当前源码版本](../../backend/__init__.py) 一致。
 
 ## 第一次没有资料
 
@@ -94,6 +94,18 @@ python scripts/maintenance/check_repository.py
 ```bash
 node tests/browser/reading-workspace.cjs
 node tests/browser/reading-motion.cjs
+node tests/browser/editorial-workspace.cjs
 ```
 
-第一组从双语页面复制研究读取参数，并在本地 MCP 核对分段和哈希。第二组使用模拟响应检查手机导航、焦点、动效与异常恢复。两组都不需要连接正式站。
+第一组从双语页面复制研究读取参数，并在本地 MCP 核对分段和哈希。第二组使用模拟响应检查手机导航、焦点、动效与异常恢复。第三组使用临时站中的合成研究，覆盖编辑关联、预览失效、审核、发布、下载回执与权限失效。三组都不需要连接正式站。
+
+
+### 内容质量与双语直达性能
+
+```sh
+python -m pytest -q tests/test_briefing_handoff.py tests/test_editorial_quality.py tests/test_publication_readback.py
+python tests/reading_benchmark.py . /for-your-ai
+python tests/reading_benchmark.py . /en/for-your-ai
+```
+
+质量样例基于仓库内已审内容与合成异常，按案例追溯来源、双语事实及发布范围。基准脚本使用临时 SQLite，记录一次首读、五次重复读取、查询数、连接数和无脚本主体哈希。对比不同版本时将第一个参数换成对应源码目录。使用相同数据、解释器和页面地址，分别启动新进程。结果只反映本机渲染路径。

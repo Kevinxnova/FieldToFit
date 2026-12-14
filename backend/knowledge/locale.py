@@ -52,14 +52,28 @@ def language(value=None):
     if value not in ('zh','en'): raise PlatformError('Use lang=zh or lang=en','invalid_language',400)
     return value
 
+def protected_facts(value):
+    """Keep dates and dotted versions whole, even next to Chinese text.
+
+    Plain prose counts retain the existing word-boundary rule. Chinese and
+    English dates in prose can spell out different components (11月11日 vs
+    November 11) and require human review.
+    """
+    return re.findall(
+        r'https?://[^\s)\]<>]+|[A-Za-z][A-Za-z0-9._-]*\d[A-Za-z0-9._-]*'
+        r'|(?<![A-Za-z0-9_])(?:\d{4}-\d{2}-\d{2}(?!\d)|\d+(?:[.,]\d+)+(?:%|[kKmMbB])?|\d+%)'
+        r'|(?<!\w)\d+(?:[kKmMbB])?',
+        value,
+    )
+
+
 def reviewed_note(source,data,field='public_note_en'):
     """Public operational notes require the same explicit bilingual check as prose."""
     if not HAN.search(source):return source
     translated=data.get(field)
     if data.get('english_confirmed') is not True or not isinstance(translated,str) or not translated.strip() or HAN.search(translated):
         raise PlatformError('Complete and confirm the English public note','english_review_required',409)
-    protected=lambda v:re.findall(r'https?://[^\s)\]<>]+|[A-Za-z][A-Za-z0-9._-]*\d[A-Za-z0-9._-]*|(?<![\w])\d+(?:[.,]\d+)*(?:%|[kKmMbB])?',v)
-    if sorted(protected(source))!=sorted(protected(translated)):
+    if sorted(protected_facts(source))!=sorted(protected_facts(translated)):
         raise PlatformError('Preserve source numbers, versions and URLs in the English public note','english_fact_mismatch',409)
     return translated.strip()
 
@@ -163,6 +177,18 @@ def public_snapshot(kind,source,payload):
     """Use the English approval of this exact historical publication."""
     return project(payload,require_review(kind,source) if strings(authored(kind,source)) else {}) if is_english() else {k:v for k,v in payload.items() if k!='translations'}
 
+def reviewed_fields(kind, items):
+    """Reviewed translations scoped to the exact public objects in a projection."""
+    result = {}
+    for item in items:
+        if kind in ('news', 'watch') and item.get('state') != 'published':
+            continue
+        en = item.get('translations', {}).get('en', {})
+        if en.get('state') == 'reviewed' and en.get('source_hash') == source_hash(kind, item):
+            result[item['id']] = en.get('fields', {})
+    return result
+
+
 def public_fields():
     """Current published translations only; never reads unreviewed draft text."""
     from flask import has_request_context,g
@@ -176,15 +202,10 @@ def public_fields():
             items=[{'id':'snapshot',**data}]
         else:
             data=load_published(kind,CONTENT/(kind+'.json'));items=data['items']
-        for item in items:
-            if kind!='charts' and item.get('state')!='published': continue
-            en=item.get('translations',{}).get('en',{})
-            if en.get('state')=='reviewed' and en.get('source_hash')==source_hash(kind,item):fields['__objects__'][item['id']]=en.get('fields',{})
+        fields['__objects__'].update(reviewed_fields(kind, items))
     from backend.db import get_db
     with get_db() as db:
         rows=g.reading_library if has_request_context() and hasattr(g, 'reading_library') else db.execute("SELECT p.snapshot FROM knowledge_publications p JOIN knowledge_selections s ON s.record_id=p.record_id AND s.state='published' AND s.revision=p.seq").fetchall()
-        for row in rows:
-            item=json.loads(row['snapshot']);en=item.get('translations',{}).get('en',{})
-            if en.get('state')=='reviewed' and en.get('source_hash')==source_hash('library',item):fields['__objects__'][item['id']]=en.get('fields',{})
+        fields['__objects__'].update(reviewed_fields('library', (json.loads(row['snapshot']) for row in rows)))
     if has_request_context():g.english_published_fields=fields
     return fields

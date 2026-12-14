@@ -2,6 +2,25 @@
 
 对应 [REQ-24](../../FieldToFit-PM.md#req-24)。本模块与既有 08:00 私密选题日报分开，主导航仍只有 For you / For your AI。v1.9.0已于2026-10-14部署，已确认的10月13日晚间样刊已发布；此后所有者选择本地Codex GPT自动日更，云端模型流水线保持关闭。初始接入记录见[本地运行验证](../validation/2026-10-14-local-gpt-daily.md)，历史样刊见[正式验收](../validation/2026-10-14-daily-journal.md#production-deployment)。
 
+## 证据、校样与出刊复查
+
+[REQ-24-11](../../FieldToFit-PM.md#req-24-11) 沿用既有 09:00 授权和本地 `local_daily_journal.py`。准备、审批和复查的次序如下。
+
+1. 使用 `plan` 取得当期取材任务。本地编辑完成实际取材、生成双语稿和独立复核。每个 `source_id` 对应唯一的原文核验记录。来源集合、地址和核验时刻须与稿件一致。检索过但未列入正文的候选另存取材记录。每次修改后重新核对正文和证据的哈希。
+2. `validate` 只读本地稿件，`stage` 将已验证的同一份证据交给服务端，核实远端草稿版本和复核结果，取回中英文私密校样。实际逐页核对两份 PDF 后再填写 `layout-review.json`。目录内保留校样和原始审核文件。
+3. 到达本期发布时刻后，`publish` 复查当前草稿和校样。收到响应后按实际修订核对两种语言的 HTTP 正文、MCP、网页和 PDF。网页检查标题、期日、修订、各条报道与来源、产品版本和下载地址。公开 PDF 与发布哈希、页数和本地校样相符后才写成功回执。布局 1 的历史期次允许无本地校样，此时明确标注 `proof_matched=false`。
+4. 查看 `last-run.json` 的日期、操作、步骤和状态。失败保留以前的成功回执。遇到连接中断、发布回执不确定或公开入口不一致时，先用 `status` 读取远端，再用 `check` 复核。复查允许指定过往日期，使用原始本地目录，禁止借此补发旧刊。已发同稿再次执行只做回读。已撤回、他人更正或本地稿件不匹配时停下核对。
+
+下列命令用于对已发布的当期进行只读复查，访问正式站但不会提交草稿或重新发布。公开请求使用独立会话，不带管理员凭据。
+
+```sh
+day=$(TZ=Asia/Shanghai date +%F)
+python scripts/maintenance/local_daily_journal.py status --day "$day"
+python scripts/maintenance/local_daily_journal.py check --day "$day"
+```
+
+检查 `publication.json` 中的 `checks` 八项记录和 `pdfs`。回读通过只能确认本次检查各入口的一致性。排版、事实真伪和双语语义仍须实际审核。
+
 ## 阅读、发布和版本
 
 - `/for-you/daily` 打开最新真实期次；日期页 `/for-you/daily/YYYY-MM-DD`，归档 `/for-you/daily/archive`；英文加 `/en`。
