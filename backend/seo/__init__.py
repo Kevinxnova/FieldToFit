@@ -186,6 +186,17 @@ def document(dist, title, description, path, body='', status=200, index=True, bo
     if not source.exists():
         return Response('Frontend build unavailable', status=503, headers={'Cache-Control': 'no-store'})
     content = source.read_text()
+    content = re.sub(r'<!--english-entry:(/assets/[\w.-]+\.js)-->',
+                     r'<link rel="modulepreload" crossorigin href="\1">' if english and status == 200 else '', content)
+    if clean == '/for-you' and status == 200 and bootstrap and 'id="home-critical"' in content:
+        # Let the browser paint the already styled lead while fetching the rest
+        # of the CSS. The real stylesheet stays outside React's replaceable root.
+        styles = re.findall(r'<link rel="stylesheet"[^>]*>', content)
+        for style in styles:
+            content = content.replace(style, style.replace('rel="stylesheet"', 'rel="preload" as="style"'), 1)
+        content = content.replace('</body>', ''.join(styles) + '</body>')
+        content = content.replace('</head>', render_template('home_shell.html') + '<link rel="preload" as="image" fetchpriority="high" '
+                                  'href="/assets/for-you-scene/poster.webp"></head>')
     content=re.sub(r'<html[^>]*>', '<html lang="'+('en' if english else 'zh-CN')+'">',content,count=1)
     # Replace, never append conflicting canonical or Open Graph tags.
     content = re.sub(r'<title>.*?</title>', '', content, flags=re.S)

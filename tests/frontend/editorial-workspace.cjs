@@ -231,6 +231,16 @@ async function prepare() {
   await click('CW-T03 · Tool');
   assert.deepEqual(opened, ['watch', 'CW-T03']);
   await prepare();
+  const locale = modules['../../locale/language'];
+  locale.loadEnglish = async () => { throw new Error('offline'); };
+  await click('English preview');
+  assert.equal(button('中文预览').props['aria-pressed'], true);
+  assert(text(preview()).includes('英文预览加载失败'));
+  locale.loadEnglish = async () => {};
+  await click('English preview');
+  assert.equal(button('English preview').props['aria-pressed'], true);
+  assert(!text(preview()).includes('英文预览加载失败'));
+  await click('中文预览');
   assert(button('整理完成，提交复核').props.disabled);
   await click('For your AI 数据预览');
   assert.deepEqual(JSON.parse(text(byClass('management-json-preview')[0])), project(initial));

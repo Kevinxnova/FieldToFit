@@ -24,4 +24,3 @@ export function MapReportReading({map,sources,highlightNode,prefix='',onRoute}:{
  {!!reading.editorial.length&&<aside className="map-editorial"><h2>{pick('FieldToFit 的判断','FieldToFit interpretation')}</h2>{reading.editorial.length>1?<ol>{reading.editorial.map((s,i)=><li key={i}>{s}</li>)}</ol>:<p>{reading.editorial[0]}</p>}</aside>}
  </section>;
 }
-export function mapThumbnail(map:TechnicalMap){return map.source_reading?map.source_reading.blocks.find(b=>b.kind==='figure'&&b.display==='embedded'):map.reading?.findings.flatMap(f=>f.blocks).find(b=>b.kind==='figure');}

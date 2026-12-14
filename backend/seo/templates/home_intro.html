@@ -1,0 +1,44 @@
+{# Keep the first link, date and destination in sync with ForYouHero. #}
+{% set issue = daily_preview.issue %}
+{% set story = issue.highlights|first if issue else none %}
+{% set news_id = data.home_preview.highlights|first %}
+{% set news = items.get(news_id) if news_id else none %}
+{% set groups = [
+  ('daily-preview', '今日动态', 'Today', [('/for-you/daily','AI 日报','AI Daily'),('/for-you/news','近期动态','News')]),
+  ('technical-evolution-maps', '深入理解', 'In depth', [('/maps','技术报告','Reports'),('/for-you/ai-science','AI 科学研究','Research')]),
+  ('openai-updates', '持续关注', 'Following', [('/for-you/models','模型图表','Charts'),('/for-you/watch','对象档案','Profiles')]),
+  ('historical-topics', '历史与探索', 'Explore', [('/for-you/codex','Codex 日志','Codex log'),('/community#developer-projects','社区投稿','Community')])
+] %}
+<header class="for-you-hero">
+  <div class="for-you-hero-banner">
+    <div class="for-you-scene">
+      <img class="for-you-scene-poster" src="/assets/for-you-scene/poster.webp" width="1100" height="525" alt="" fetchpriority="high">
+    </div>
+    <div class="for-you-hero-shade"></div>
+    <div class="for-you-hero-intro">
+      <p class="for-you-hero-eyebrow">FOR YOU · {{ 'CURATED READING' if english else '给你看' }}</p>
+      <h1>{{ heading }}</h1>
+      <p class="for-you-hero-summary">{{ description }}</p>
+      <p class="for-you-hero-meta"><span>{{ 'Daily source checks · Reviewed updates' if english else '每日检查来源 · 内容经审核更新' }}</span><a href="/about">{{ 'Why FieldToFit' if english else '为什么做 FieldToFit' }} ↗</a></p>
+    </div>
+  </div>
+  <div class="home-lead">
+    {% if story %}
+      <span>{% if issue.kind == 'review_sample' %}{{ 'Evening review sample' if english else '晚间审阅样刊' }}{% else %}{{ 'AI Daily' if english else 'AI 日报' }}{% endif %} · <time datetime="{{ issue.date }}">{{ issue.date }}</time></span>
+      <a href="{{ issue.path }}?revision={{ issue.publication.revision }}#daily-story-{{ story.id }}">{{ story.highlight_title or story.title }}</a>
+    {% elif news %}
+      <span>{{ 'Recent highlights' if english else '近期精选' }}</span>
+      <a href="/news/{{ news.id }}">{{ news.title }}</a>
+    {% else %}
+      <span>{{ 'No reviewed highlights yet.' if english else '暂无已审精选。' }}</span>
+    {% endif %}
+  </div>
+  <nav class="for-you-hero-links" aria-label="{{ 'Reading sections' if english else '阅读入口' }}">
+    {% for anchor,zh,en,links in groups %}
+    <div>
+      <a class="hero-group" href="#{{ anchor }}"><span class="for-you-hero-number" aria-hidden="true">0{{ loop.index }}</span><strong>{{ en if english else zh }}</strong><span class="for-you-hero-arrow" aria-hidden="true">↓</span></a>
+      <div class="hero-shortcuts">{% for href,cn,label in links %}<a href="{{ href }}">{{ label if english else cn }}</a>{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </nav>
+</header>

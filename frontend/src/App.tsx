@@ -1,14 +1,10 @@
 import { ReadingSession } from './components/workspace/ReadingSession';
 import { readingSectionNames, readingSections } from './components/workspace/readingSections';
-import { ForYouSection } from './pages/ForYouSection';
-import {MapsPage} from './components/workspace/TechnicalMaps';
+import { ForYou } from './pages/ForYou';
 import { PageMetadata, searchPages } from './search';
-import { PublishedDetail } from './pages/PublishedDetail';
-import { SiteVisits } from "./components/workspace/SiteVisits";
+import { SiteVisits, VisitConfigProvider } from "./components/workspace/SiteVisits";
 import { MobileNavigation } from "./components/workspace/MobileNavigation";
 import { OpenSourceLink } from "./components/workspace/OpenSourceLink";
-import { Community } from "./pages/Community";
-import { ForYou, ForAI, AboutFieldToFit, LegacyPlatformEntry } from "./pages/Platform";
 import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
@@ -26,6 +22,13 @@ import {
 } from "./components/workspace/UI";
 import "./workspace.css";
 
+const ForYouSection = lazy(() => import("./pages/ForYouSection").then(m => ({ default: m.ForYouSection })));
+const MapsPage = lazy(() => import("./components/workspace/TechnicalMaps").then(m => ({ default: m.MapsPage })));
+const PublishedDetail = lazy(() => import("./pages/PublishedDetail").then(m => ({ default: m.PublishedDetail })));
+const Community = lazy(() => import("./pages/Community").then(m => ({ default: m.Community })));
+const ForAI = lazy(() => import("./pages/ForAI").then(m => ({ default: m.ForAI })));
+const AboutFieldToFit = lazy(() => import("./pages/Platform").then(m => ({ default: m.AboutFieldToFit })));
+const LegacyPlatformEntry = lazy(() => import("./pages/Platform").then(m => ({ default: m.LegacyPlatformEntry })));
 const Evolution = lazy(() => import("./features/evolution/Evolution"));
 const Manage = lazy(() => import("./pages/ContentManagement"));
 const DailyJournal = lazy(() => import("./pages/DailyJournal"));
@@ -43,7 +46,7 @@ const NotFound = lazy(() => import("./pages/WorkspacePages").then(m => ({ defaul
 const Sources = lazy(() => import("./pages/WorkspacePages").then(m => ({ default: m.Sources })));
 
 function Shell() {
-  const { pick, zh, dark, toggleLang, toggleTheme, compare, clearCompare } =
+  const { pick, zh, dark, loadingEnglish, toggleLang, toggleTheme, compare, clearCompare } =
     useWorkspace();
   const location = useLocation();
   const links = [
@@ -158,8 +161,9 @@ function Shell() {
             >
               <Icon name={dark ? "sun" : "moon"} size={18} />
             </button>
-            <button className="language-button" onClick={toggleLang}>
-              {zh ? "EN" : "中文"}
+            <button className="language-button" onClick={toggleLang}
+              aria-busy={loadingEnglish} aria-label={loadingEnglish ? "取消加载英文界面" : undefined}>
+              {loadingEnglish ? "…" : zh ? "EN" : "中文"}
             </button>
             <Link
               to="/collection"
@@ -276,7 +280,7 @@ export default function App() {
   return (
     <WorkspaceProvider>
       <BrowserRouter>
-        <Shell />
+        <VisitConfigProvider><Shell /></VisitConfigProvider>
       </BrowserRouter>
     </WorkspaceProvider>
   );

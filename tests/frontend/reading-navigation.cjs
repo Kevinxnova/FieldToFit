@@ -90,10 +90,13 @@ const {UnifiedLookup} = load('components/workspace/UnifiedLookup.tsx', {
     data: path ? {items: hits, total: hits.length, coverage: {}} : null, dataPath: path,
   })},
 });
-const {ForYou} = load('pages/Platform.tsx', {
-  ...pageImports, './ForAI': {}, './ForYouHome': {ForYouHome: Home}, '../../package.json': {},
+const platform = load('pages/Platform.tsx', {
+  ...pageImports, '../../package.json': {},
   '../components/workspace/PublicationHistory': {}, '../components/workspace/SourceStatus': {},
   '../components/workspace/MaterialPackage': {}, '../api/knowledge': {useRemote: () => ({loading: true})},
+});
+const {ForYou} = load('pages/ForYou.tsx', {
+  '@fieldtofit/locale/router': router, './ForYouHome': {ForYouHome: Home}, './Platform': platform,
 });
 let updates;
 const {ReadingSession} = load('components/workspace/ReadingSession.tsx', {

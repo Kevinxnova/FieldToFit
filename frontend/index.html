@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('fieldtofit-workspace-dark') === 'true') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch { /* Storage is optional. */ }
+    </script>
     <meta name="theme-color" content="#f7f8f4" />
     <meta name="description" content="FieldToFit 是人与 AI 共享的动态 AI 地图：看清已有方案，判断是否适配，选择正确的采用与构建路线。" />
     <title>FieldToFit · FIELD → FIT</title>

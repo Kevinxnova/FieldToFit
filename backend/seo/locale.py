@@ -12,7 +12,7 @@ class EnglishHTML(HTMLParser):
         attributes=[]
         for key,value in attrs:
             if value is not None and not original and key in ('title','alt','aria-label','placeholder'):value=locale.text(value)
-            if key=='href' and value and __import__('re').match(r'^/(for-you|for-your-ai|news|watch|maps|sources|about|community|feedback|collection)([/?#]|$)',value):value='/en'+value
+            if key=='href' and value and ('hreflang','zh-CN') not in attrs and __import__('re').match(r'^/(for-you|for-your-ai|news|watch|maps|sources|about|community|feedback|collection)([/?#]|$)',value):value='/en'+value
             attributes.append(key if value is None else key+'="'+html.escape(value,quote=True)+'"')
         self.output.append('<'+tag+(' '+' '.join(attributes) if attributes else '')+'>')
         if tag not in ('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'):self.stack.append((tag,original))

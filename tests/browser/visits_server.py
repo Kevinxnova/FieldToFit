@@ -18,7 +18,9 @@ config.DATA_DIR = root
 database.DATA_DIR = root
 database.TURSO_URL = ''
 database.TURSO_TOKEN = ''
-from backend.api.main import app
+from backend.api import main
 
+if os.getenv('FIELDTOFIT_TEST_DIST'):
+    main.CLIENT_DIST = Path(os.environ['FIELDTOFIT_TEST_DIST']).resolve(strict=True)
 database.init_db()
-app.run(host='127.0.0.1', port=port)
+main.app.run(host='127.0.0.1', port=port, use_reloader=False)

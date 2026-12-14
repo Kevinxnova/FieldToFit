@@ -2,7 +2,6 @@
 import json
 from datetime import datetime, timezone
 
-from backend.db import get_db
 from .schema import TZ, project, fail
 from .schedule import PUBLISH_AT, local_time
 
@@ -21,19 +20,21 @@ def clock(now=None):
             'due': local_time(now) >= PUBLISH_AT, 'timezone': 'Asia/Shanghai'}
 
 
-def preview(rows, timing, lang='zh'):
-    result = {**timing, 'status': 'delayed' if timing['due'] else 'scheduled', 'issue': None}
-    selected = next((row for row in rows if row['day'] <= timing['today']), None)
-    if selected is None:
-        return result
-    with get_db() as db:
-        row = db.execute("""SELECT p.snapshot_json FROM fieldtofit_daily_publications p
+def snapshot_query(selected):
+    """Read only the published revision picked from the checked daily manifest."""
+    return ("""SELECT p.snapshot_json FROM fieldtofit_daily_publications p
           JOIN fieldtofit_daily_issues i ON i.day=p.day AND i.published_revision=p.revision
           WHERE i.state='published' AND p.day=? AND p.revision=? AND p.content_hash=?""",
-          (selected['day'], selected['revision'], selected['content_hash'])).fetchone()
-    if row is None:
+            (selected['day'], selected['revision'], selected['content_hash']))
+
+
+def preview(selected, timing, snapshots, lang='zh'):
+    result = {**timing, 'status': 'delayed' if timing['due'] else 'scheduled', 'issue': None}
+    if selected is None:
+        return result
+    if len(snapshots) != 1:
         fail('Daily publication changed during reading; retry', 'reading_changed', 503)
-    raw = json.loads(row['snapshot_json'])
+    raw = json.loads(snapshots[0]['snapshot_json'])
     issue = project({key: raw[key] for key in ('date', 'kind', 'headline', 'intro')}, lang)
     issue['highlights'] = project([
         {**{key: story[key] for key in ('id', 'section', 'title', 'summary')},

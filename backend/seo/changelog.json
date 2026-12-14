@@ -1,7 +1,35 @@
 {
-  "version": "1.24.2",
-  "revision": "4fda6847843c67310b790c321011688adb5d38b1b87a721b662c6cb515484d8e",
+  "version": "1.25.0",
+  "revision": "363b516ee6df0ddc1057d0b452a567b735d4252ac6c307e794f4e07deb90711f",
   "items": [
+    {
+      "version": "1.25.0",
+      "date": "2026-12-14",
+      "deployed_on": "2026-12-14",
+      "copy": {
+        "zh": {
+          "title": "首页首屏阅读与资源加载",
+          "highlights": [
+            "首页在脚本加载前提供首条日报重点或近期精选的直接链接，保留期次与来源页面。手机端压缩横幅和入口间距。",
+            "中文首页按需载入英文词库和其他页面。优先显示静态首图，动效、技术演进专题与图表在需要时加载。",
+            "合并公开内容版本查询，减少重复的统计配置请求，复访时复用带内容指纹的脚本和样式。"
+          ],
+          "details": "",
+          "translation_available": true
+        },
+        "en": {
+          "title": "Reading the homepage while it loads",
+          "highlights": [
+            "Open the lead story from the dated daily edition or recent highlights before scripts finish loading. The mobile banner and navigation take up less space.",
+            "Load the English catalog and other pages on demand from the Chinese homepage. Show the poster first and load animation, the evolution atlas and charts when needed.",
+            "Batch publication checks, share traffic configuration requests and reuse fingerprinted scripts and styles on repeat visits."
+          ],
+          "details": "",
+          "translation_available": true
+        }
+      },
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.25.0"
+    },
     {
       "version": "1.24.2",
       "date": "2026-12-14",

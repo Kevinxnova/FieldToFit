@@ -71,3 +71,8 @@
   .unified-lookup .platform-search .button { flex: 1; }
   .for-you-home .toc-group a { padding-block: 10px; }
 }
+
+/* Reserve the chart's true viewBox before its SVG renderer is needed. */
+.home-chart-image .preview-model-landscape { aspect-ratio: 1400 / 1200; display: grid; align-items: center; }
+.home-chart-image .preview-model-landscape > span { color: #285440; text-align: center; }
+.preview-llm-evolution .evolution-link { min-height: 420px; }

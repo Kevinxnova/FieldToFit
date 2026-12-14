@@ -21,6 +21,18 @@ ALLOWED_ORIGINS=http://127.0.0.1:8000,http://localhost:5173
 
 对外提供服务时配置 HTTPS 反向代理、`ALLOWED_ORIGINS` 和 `FRONTEND_URL`。管理访问使用 `ADMIN_PASSWORD`，定时 API 使用不同的 `CRON_SECRET`，可选的 `FIELDTOFIT_READ_TOKEN` 用于限制资料读取。
 
+### 首页资源缓存与切换
+
+发布包要包含同次构建的 `frontend/dist/index.html`、`backend/seo/client.html`、`frontend/dist/.vite/manifest.json`（隐藏目录）及清单内资源。Flask 只对清单中带内容指纹的 JS／CSS 返回一年 `immutable`。代理应透传响应头。旧构建没有清单时继续重新验证。固定名图片、HTML、接口和错误响应不使用此策略。
+
+采用独立版本目录时，在仓库根目录执行以下操作。两个参数分别指向已核验的上一版和待切换版 `frontend/dist`，仅向待切换目录补齐缺少的文件。
+
+```bash
+python3 -m scripts.maintenance.retain_frontend_assets "$PREVIOUS_DIST" "$STAGED_DIST"
+```
+
+该[工具](../../scripts/maintenance/retain_frontend_assets.py)不覆盖同名文件。如果文件内容冲突应先核对构建。没有旧清单时只复制旧公开资源目录下符合打包命名的 JS／CSS。保留上一版完整目录供回退。切换后从旧标签页打开此前未访问的栏目，核对旧包可读，再用新浏览器检查新入口及缓存头。回退后核对原入口及脚本，保留已有数据库和内容撤回记录。
+
 ## 每日采集
 
 ```bash

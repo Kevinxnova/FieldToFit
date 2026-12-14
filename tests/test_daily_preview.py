@@ -169,3 +169,29 @@ def test_direct_html_bootstrap_api_and_daily_anchors_are_same_edition(site, issu
             assert 'id="daily-story-'+story['id']+'"' in detail.text
         if lang == 'en':
             assert not re.search(r'[\u4e00-\u9fff]',section)
+
+
+def test_first_link_uses_reviewed_issue_language_revision_and_withdrawal(site, issue):
+    from bs4 import BeautifulSoup
+
+    def read(prefix):
+        response = site.get(prefix + '/for-you')
+        assert response.status_code == 200
+        return BeautifulSoup(response.text, 'html.parser')
+
+    assert not read('').select_one('.home-lead a')
+    frozen_publication(issue, '2026-10-13')
+    frozen_publication(issue, '2026-10-15', revision=2)
+    for prefix in ('', '/en'):
+        page = read(prefix)
+        link = page.select_one('.home-lead a')
+        first = page.select_one('#daily-preview article h4 a')
+        assert link['href'] == first['href']
+        assert link.text == first.text
+        assert link['href'].startswith(prefix + '/for-you/daily/2026-10-15?revision=2#daily-story-')
+        assert page.select_one('.home-lead time')['datetime'] == '2026-10-15'
+        assert page.select_one('.language-button')['href'] == ('/for-you' if prefix else '/en/for-you')
+    service.withdraw('2026-10-15', 2, REASON)
+    assert read('').select_one('.home-lead time')['datetime'] == '2026-10-13'
+    service.withdraw('2026-10-13', 1, REASON)
+    assert not read('/en').select_one('.home-lead a')

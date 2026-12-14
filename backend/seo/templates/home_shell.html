@@ -1,0 +1,58 @@
+<style>
+/* Match the responsive app frame before the full workspace stylesheet arrives. */
+body { margin:0 }
+.home-document.search-document {
+  --bg:#f7f8f4; --sidebar:#f0f2eb; --surface:#fff; --surface-soft:#f0f3ec; --ink:#29342e; --green:#285440; --line:#e1e5dc; --muted:#778078;
+  font:16px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-synthesis:none; -webkit-font-smoothing:antialiased; color:var(--ink); background:var(--bg); margin:0; padding:0; max-width:none;
+}
+[data-theme="dark"] .home-document {
+  --bg:#171e1b; --sidebar:#1c251f; --surface:#202a24; --surface-soft:#263129; --ink:#e3e9df; --green:#b9d69e; --line:#354237; --muted:#a4afa4;
+}
+.home-document *, .home-document *::before, .home-document *::after { box-sizing:border-box }
+.home-document :where(a) { color:inherit; text-decoration:none }
+.home-document .sidebar { position:fixed; inset:0 auto 0 0; width:226px; background:var(--sidebar); padding:37px 22px; border-right:1px solid var(--line) }
+.home-document .brand { font:bold 32px Georgia,serif; letter-spacing:-1px; color:var(--green) }
+.home-document .primary-nav { display:grid; gap:12px; margin-top:36px }
+.home-document .workspace-main { margin-left:226px }
+.home-document .topbar { height:79px; display:flex; align-items:center; justify-content:space-between; padding-inline:44px; border-bottom:1px solid var(--line) }
+.home-document .breadcrumb { display:flex; align-items:center; gap:15px; font-size:11px; color:var(--muted) }
+.home-document .breadcrumb strong { font-weight:500; color:var(--ink) }
+.home-document .language-button { font-size:11px }
+.home-document .page-content { max-width:1450px; margin:auto; padding:42px 44px 0 }
+.home-document .platform-page { max-width:1100px; margin:auto }
+.home-document .home-text { line-height:1.65; overflow-wrap:anywhere; padding-bottom:3rem }
+.home-document .home-text a { text-decoration:underline; text-underline-offset:3px }
+.home-document .home-text nav { display:block }
+.home-document .home-text img { max-width:100%; height:auto }
+.home-document .for-you-hero-links { display:grid; gap:0 }
+@media(min-width:1600px){
+  .home-document .sidebar { width:245px }
+  .home-document .workspace-main { margin-left:245px }
+  .home-document .page-content { padding-top:52px }
+}
+@media(max-width:1200px){
+  .home-document .sidebar { width:196px; padding-inline:16px }
+  .home-document .workspace-main { margin-left:196px }
+  .home-document .page-content { padding:32px 28px 0 }
+  .home-document .topbar { padding-inline:28px }
+}
+@media(max-width:950px){
+  .home-document .sidebar { width:175px; padding-inline:12px }
+  .home-document .workspace-main { margin-left:175px }
+  .home-document .page-content { padding:30px 24px 0 }
+  .home-document .topbar { height:68px; padding-inline:24px }
+}
+@media(max-width:700px){
+  .home-document .sidebar { display:none }
+  .home-document .workspace-main { margin-left:0 }
+  .home-document .page-content { padding:14px 20px 67px }
+  .home-document .topbar { height:61px; padding-inline:20px }
+  .home-document .breadcrumb { gap:10px; font-size:10px }
+  .home-document .breadcrumb>span:first-child { font:bold 20px Georgia,serif; color:var(--green); letter-spacing:-.8px }
+}
+@media(max-width:400px){
+  .home-document .topbar { padding-inline:16px }
+  .home-document .breadcrumb { gap:6px }
+}
+</style>

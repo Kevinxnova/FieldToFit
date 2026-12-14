@@ -40,15 +40,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.24.2](CHANGELOG.md#v1.24.2)** · [fieldtofit-v1.24.2](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.24.2)
+**Current source version: [v1.25.0](CHANGELOG.md#v1.25.0)** · [fieldtofit-v1.25.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.25.0)
 <!-- current-version:end -->
 
-FieldToFit v1.24.2 went live on December 14, 2026. See the [build and deployment checks](FieldToFit-PM.md#ci-1242), [v1.24.0 requirements and test plan](FieldToFit-PM.md#operations-124) and [running version](https://fieldtofit.top/api/health).
+FieldToFit v1.25.0 went live on December 14, 2026. See the [homepage improvements](FieldToFit-PM.md#home-125), [production checks](FieldToFit-PM.md#home-125-live) and [running version](https://fieldtofit.top/api/health).
 
 <!-- latest-summary:start -->
-- Build the frontend in the Python test environment so a missing entry page no longer causes HTTP 503 responses.
-- Check that the entry page is nonempty and that the frontend and backend HTML files match before running page tests.
-- Update the local setup guide so a fresh checkout follows the same test sequence.
+- Open the lead story from the dated daily edition or recent highlights before scripts finish loading. The mobile banner and navigation take up less space.
+- Load the English catalog and other pages on demand from the Chinese homepage. Show the poster first and load animation, the evolution atlas and charts when needed.
+- Batch publication checks, share traffic configuration requests and reuse fingerprinted scripts and styles on repeat visits.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).

@@ -2,6 +2,8 @@
 import copy
 import hashlib
 import json
+import re
+import sqlite3
 import time
 from collections import OrderedDict
 from pathlib import Path
@@ -15,7 +17,10 @@ from backend.knowledge.platform import PlatformError
 _CACHE = OrderedDict()
 _LOCK = RLock()
 MAX_BYTES = 24 * 1024 * 1024
-TABLES = ('fieldtofit_steward_aliases', 'fieldtofit_steward_links', 'fieldtofit_steward_checks')
+TABLES = {'fieldtofit_steward_aliases': 'source_id', 'fieldtofit_steward_links': 'id',
+          'fieldtofit_steward_checks': 'object_id,material_id'}
+LIBRARY_JOIN = """FROM knowledge_publications p JOIN knowledge_selections s
+    ON s.record_id=p.record_id AND s.state='published' AND s.revision=p.seq"""
 
 
 def digest(value):
@@ -28,60 +33,109 @@ def timed(name, started):
         g.reading_timings.append((name, (time.perf_counter() - started) * 1000))
 
 
-def batch(db, statements):
-    if isinstance(db, TursoConnection):
-        cursors = db.atomic_statements(statements, read_only=True)
-    else:
-        db.execute('BEGIN')
-        cursors = [db.execute(sql, args) for sql, args in statements]
-    return [[dict(row) for row in cursor.fetchall()] for cursor in cursors]
+def batch(queries):
+    """Read named queries from one consistent view, one roundtrip on Turso."""
+    if not queries:
+        return {}
+    with get_db() as db:
+        if isinstance(db, TursoConnection):
+            cursors = db.atomic_statements(list(queries.values()), read_only=True)
+        else:
+            db.execute('BEGIN')
+            cursors = [db.execute(sql, args) for sql, args in queries.values()]
+        return {key: [dict(row) for row in cur.fetchall()]
+                for key, cur in zip(queries, cursors, strict=True)}
+
+
+def current_dependencies():
+    from backend.daily_briefing.home import MANIFEST_SQL
+    queries = {
+        'sets': ('SELECT kind,revision FROM fieldtofit_content_sets ORDER BY kind', ()),
+        **{table: (f'SELECT * FROM {table} ORDER BY {order}', ()) for table, order in TABLES.items()},
+        'library': (f'SELECT p.seq {LIBRARY_JOIN} ORDER BY p.seq', ()),
+        'daily': (MANIFEST_SQL, ()),
+    }
+    try:
+        return batch(queries)
+    except (sqlite3.OperationalError, RuntimeError) as exc:
+        # Source-only installations may predate optional tables. Only a confirmed
+        # missing table can select that compatibility path, never a transport error.
+        tables = {
+            'sets': {'fieldtofit_content_sets'},
+            **{table: {table} for table in TABLES},
+            'library': {'knowledge_publications', 'knowledge_selections'},
+            'daily': {'fieldtofit_daily_issues', 'fieldtofit_daily_publications'},
+        }
+        match = re.search(r'no such table: (?:main\.)?(\w+)', str(exc), re.I)
+        if not match or match[1] not in set().union(*tables.values()):
+            raise
+        schema = ("SELECT name FROM sqlite_master WHERE type='table'", ())
+        names = {row['name'] for row in batch({'schema': schema})['schema']}
+        if match[1] in names or ('fieldtofit_content_items' in names and 'fieldtofit_content_sets' not in names):
+            raise
+        # Half-migrated permission and alias tables cannot establish visibility.
+        for required in (tables['library'], set(TABLES)):
+            if names & required and not required <= names:
+                raise
+        # Re-check capabilities in the same snapshot so a concurrent migration
+        # cannot be missed. Never retain a partial schema across requests.
+        available = {key: value for key, value in queries.items() if tables[key] <= names}
+        subset = batch({'schema': schema, **available})
+        if names != {row['name'] for row in subset.pop('schema')}:
+            raise
+        return subset
 
 
 def dependencies():
     """Always read current shared state. Failure never authorizes a stale cache hit."""
     started = time.perf_counter()
-    with get_db() as db:
-        names = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
-    queries = [('sets', 'SELECT kind,revision FROM fieldtofit_content_sets ORDER BY kind')]
-    queries += [(t, 'SELECT * FROM '+t+' ORDER BY '+{'fieldtofit_steward_aliases':'source_id','fieldtofit_steward_checks':'object_id,material_id','fieldtofit_steward_links':'id'}[t]) for t in TABLES]
-    queries += [('library', "SELECT p.seq FROM knowledge_publications p JOIN knowledge_selections s ON s.record_id=p.record_id AND s.state='published' AND s.revision=p.seq ORDER BY p.seq")]
-    queries = [(key, sql) for key, sql in queries if ('fieldtofit_content_sets' if key == 'sets' else 'knowledge_publications' if key == 'library' else key) in names]
-    from backend.daily_briefing.home import MANIFEST_SQL, clock
-    if {'fieldtofit_daily_issues', 'fieldtofit_daily_publications'} <= names:
-        queries.append(('daily', MANIFEST_SQL))
-    with get_db() as db:
-        results = batch(db, [(sql, ()) for _, sql in queries])
-    dep = {key: rows for (key, _), rows in zip(queries, results)}
+    from backend.daily_briefing.home import clock
+    dep = current_dependencies()
+    timed('reading_manifest', started)
+    hashing = time.perf_counter()
     dep['daily_clock'] = clock()
     # Source deployments and tests may use released files before a content migration.
-    files = [(str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in sorted(Path(__file__).parent.joinpath('content').rglob('*.json'))]
+    files = []
+    for path in sorted(Path(__file__).parent.joinpath('content').rglob('*.json')):
+        stat = path.stat()
+        files.append((str(path), stat.st_mtime_ns, stat.st_size))
     from backend import config, db as database
     identity = [str(config.DB_PATH), database.TURSO_URL, digest(database.TURSO_TOKEN)]
     revision = digest([__version__, identity, files, dep])
+    timed('reading_digest', hashing)
     timed('reading_revision', started)
     return revision, dep
 
 
 def prepare(dep):
+    from backend.daily_briefing import home
+    from backend.knowledge import locale
     started = time.perf_counter()
-    raw = {}
+    english = locale.is_english()
+    timing = dep['daily_clock']
+    selected = next((row for row in dep.get('daily', []) if row['day'] <= timing['today']), None)
+    queries = {}
     if 'sets' in dep:
-        with get_db() as db:
-            for row in db.execute('SELECT kind,published_json FROM fieldtofit_content_sets').fetchall():
-                raw[row['kind']] = json.loads(row['published_json'])
+        queries['sets'] = ('SELECT kind,published_json FROM fieldtofit_content_sets', ())
+    if english and dep.get('library'):
+        queries['library'] = (f'SELECT p.snapshot {LIBRARY_JOIN}', ())
+    if selected is not None:
+        queries['daily'] = home.snapshot_query(selected)
+    try:
+        bodies = batch(queries)
+    except Exception as exc:
+        raise PlatformError('Current publication state is unavailable', 'reading_unavailable', 503) from exc
+    raw = {row['kind']: json.loads(row['published_json']) for row in bodies.get('sets', [])}
     from backend.knowledge.content_workspace import CONTENT
     for kind in ('news', 'watch'):
         if kind not in raw: raw[kind] = json.loads((CONTENT/(kind+'.json')).read_text())
     raw.setdefault('charts', None)
     g.reading_raw = raw
     g.reading_tables = {t: dep.get(t, []) for t in TABLES}
-    from backend.knowledge import locale
-    if locale.is_english() and dep.get('library'):
-        with get_db() as db:
-            g.reading_library = [dict(r) for r in db.execute("SELECT p.snapshot FROM knowledge_publications p JOIN knowledge_selections s ON s.record_id=p.record_id AND s.state='published' AND s.revision=p.seq").fetchall()]
-    else: g.reading_library = []
+    g.reading_library = bodies.get('library', [])
+    daily = home.preview(selected, timing, bodies.get('daily', []), 'en' if english else 'zh')
     timed('reading_database', started)
-    return raw
+    return raw, daily
 
 
 def slim_news(collection):
@@ -130,7 +184,7 @@ def safety(raw, dep):
 
 
 def build(revision, dep):
-    raw = prepare(dep)
+    raw, daily = prepare(dep)
     started = time.perf_counter()
     from backend.knowledge.platform_news import news
     from backend.knowledge.platform_watch import watch
@@ -144,8 +198,6 @@ def build(revision, dep):
     n, w, chart = project(n), project(w), project(snapshot())
     # Index the already translated full profile before dropping its heavy fields.
     search = {i['id']: json.dumps({k:v for k,v in i.items() if k!='maintenance'}, ensure_ascii=False).casefold() for i in w['items']}
-    from backend.daily_briefing.home import preview
-    daily = preview(dep.get('daily', []), dep['daily_clock'], 'en' if locale.is_english() else 'zh')
     result = {'revision': revision, 'safety': safety(raw, dep), 'news': slim_news(n), 'watch': slim_watch(w), 'charts': chart, 'daily': daily}
     timed('reading_projection', started)
     return result, search

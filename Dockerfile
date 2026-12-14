@@ -4,6 +4,7 @@ COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
 COPY backend/seo/pages.json /build/backend/seo/pages.json
+COPY backend/seo/templates/home_shell.html /build/backend/seo/templates/home_shell.html
 RUN npm run build
 
 FROM python:3.13-slim

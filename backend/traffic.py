@@ -133,7 +133,10 @@ def summary(start,end,now=None):
 def no_store(response):response.headers['Cache-Control']='private, no-store';return response
 
 @bp.get('/api/analytics/config')
-def public_config():return jsonify(config())
+def public_config():
+    # Legacy session counting can be active without detailed analytics. Let the
+    # page check that policy without querying the footer's database-backed total.
+    return jsonify({**config(), 'collection_enabled': a.enabled()})
 
 @bp.post('/api/analytics/events')
 def events():

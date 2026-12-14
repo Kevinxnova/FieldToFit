@@ -27,7 +27,7 @@ async function surface(admin=false){
   return {get result(){return result;},snapshots,async switch(lang){selected=lang;await act(async()=>renderer.update(element()));},async close(){await act(async()=>renderer.unmount());}};
 }
 async function respond(index,body,ok=true){await act(async()=>{pending[index].resolve({ok,status:ok?200:503,json:async()=>body});});}
-function scrollChecks(){
+async function scrollChecks(){
   let frames=[],events={},anchorCalls=0,scrolls=[];
   const location={pathname:'/for-you',search:'?q=REA',hash:'#watch-cw-t16'};
   global.location=location;
@@ -38,14 +38,40 @@ function scrollChecks(){
   const source=fs.readFileSync(path.join(root,'frontend/src/locale/language.ts'),'utf8');
   const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
   const module={exports:{}};
-  new Function('require','module','exports',compiled)(name=>name==='./en.json'?frontendRequire('./src/locale/en.json'):frontendRequire(name),module,module.exports);
+  let requests=0;
+  const requireCatalog=name=>{
+    if(name!=='./en.json')return frontendRequire(name);
+    if(++requests===1)throw new Error('Simulated failed translation request');
+    return frontendRequire('./src/locale/en.json');
+  };
+  new Function('require','module','exports',compiled)(requireCatalog,module,module.exports);
   const flush=()=>{while(frames.length)frames.shift()();};
-  module.exports.changeLanguage('en');flush();
+  assert.equal(requests,0,'Chinese startup must not request the English dictionary');
+  await assert.rejects(module.exports.changeLanguage('en'),/failed translation/);
+  assert.equal(location.pathname,'/for-you');
+  assert.equal(requests,1);
+  const retry=module.exports.changeLanguage('en');
+  const concurrent=module.exports.loadEnglish();
+  assert.equal(location.pathname,'/for-you','the URL must wait for the dictionary');
+  await module.exports.changeLanguage('zh');
+  await Promise.all([retry,concurrent]);
+  assert.equal(requests,2,'the preview and navigation share one pending request');
+  assert.equal(location.pathname,'/for-you','a cancelled change may not update the URL');
+  assert.equal(module.exports.english('资料详情'),'Dossier');
+  assert.equal(module.exports.english(' 资料详情 '),' Dossier ');
+  assert.equal(module.exports.english('[资料详情]'),'[Dossier]');
+  const stale=module.exports.changeLanguage('en');
+  location.search='?q=new';
+  await stale;
+  assert.equal(location.pathname,'/for-you','late success must not change another route');
+  location.search='?q=REA';
+  console.log('PASS: English is lazy, retriable and shared, and stale switches cannot replace the current route');
+  await module.exports.changeLanguage('en');flush();
   assert.equal(location.pathname,'/en/for-you');assert.equal(location.search,'?q=REA');assert.equal(location.hash,'#watch-cw-t16');
   module.exports.restoreLanguageScroll('en');flush();assert.equal(anchorCalls,1);
   console.log('PASS: delayed restoration keeps the query and fragment and returns to the reading anchor');
   module.exports.restoreLanguageScroll('en');events.pointerdown.forEach(fn=>fn());flush();assert.equal(anchorCalls,1);
-  location.hash='';module.exports.changeLanguage('zh');flush();module.exports.restoreLanguageScroll('zh');flush();assert.deepEqual(scrolls.at(-1),[0,830]);
+  location.hash='';await module.exports.changeLanguage('zh');flush();module.exports.restoreLanguageScroll('zh');flush();assert.deepEqual(scrolls.at(-1),[0,830]);
   console.log('PASS: reader input cancels pending restoration; unanchored reading retains the numeric position');
 }
 (async()=>{
@@ -72,5 +98,5 @@ function scrollChecks(){
   s=await surface(true);await respond(0,{draft:'尚未保存的原稿'});await s.switch('en');
   assert.equal(pending.length,1);assert.equal(s.result.data.draft,'尚未保存的原稿');assert.equal(s.result.loading,false);assert.deepEqual(restored,[]);await s.close();
   console.log('PASS: private canonical editor data survives language changes without another request');
-  scrollChecks();
+  await scrollChecks();
 })().catch(error=>{console.error(error);process.exitCode=1;});

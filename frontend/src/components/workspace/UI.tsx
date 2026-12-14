@@ -8,9 +8,9 @@ import {
   type ReactNode,
 } from "react";
 import type { Context as ReactContext } from "react";
-import { useLanguage, changeLanguage } from "../../locale/language";
+import { useLanguage, changeLanguage, languagePath } from "../../locale/language";
 import { Link } from "@fieldtofit/locale/router";
-import { request, send, safeURL, type RecordItem } from "../../api/knowledge";
+import { BASE, request, send, safeURL, type RecordItem } from "../../api/knowledge";
 
 const paths: Record<string, ReactNode> = {
   more: <><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>,
@@ -167,6 +167,7 @@ type CollectionItem = {
 };
 interface WorkspaceContext {
   zh: boolean;
+  loadingEnglish: boolean;
   toggleLang: () => void;
   dark: boolean;
   toggleTheme: () => void;
@@ -194,8 +195,16 @@ function saveLocal(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)); }
   catch { /* Reading still works when browser storage is unavailable. */ }
 }
+// Read the server's negative hint before React replaces the initial document.
+// HttpOnly sessions, old shells and separately hosted APIs still use /account.
+const anonymousHome = typeof document !== "undefined"
+  && !!document.querySelector?.("#root .search-document[data-anonymous]")
+  && new URL(BASE, window.location.href).origin === window.location.origin;
+
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const zh = useLanguage() === "zh";
+  const [loadingEnglish, setLoadingEnglish] = useState(false);
+  const [englishFailed, setEnglishFailed] = useState(false);
   const [dark, setDark] = useState(() => local("fieldtofit-workspace-dark", false));
   const [collection, setCollection] = useState<CollectionItem[]>(() =>
     local("fieldtofit-collection", []),
@@ -230,6 +239,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(id);
   }, [toast]);
   useEffect(() => {
+    if (anonymousHome) return;
     request<{ user: { id: string } | null }>("/v1/account")
       .then(async (r) => {
         if (!r.user) return;
@@ -285,7 +295,23 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         zh,
         dark,
         pick,
-        toggleLang: () => changeLanguage(zh ? "en" : "zh"),
+        loadingEnglish,
+        toggleLang: async () => {
+          // The browser can cache a failed module import for the entire document.
+          // Only an explicit retry may leave the still-readable original page.
+          if (zh && englishFailed) {
+            window.location.assign(languagePath(location.pathname, "en") + location.search + location.hash);
+            return;
+          }
+          const toEnglish = zh && !loadingEnglish;
+          setLoadingEnglish(toEnglish);
+          try { await changeLanguage(toEnglish ? "en" : "zh"); }
+          catch {
+            setEnglishFailed(true);
+            notify("英文界面加载失败。请先保存改动，再点 EN 将重新打开英文页面。");
+          }
+          finally { setLoadingEnglish(false); }
+        },
         toggleTheme: () => setDark(!dark),
         collection,
         toggleCollection,

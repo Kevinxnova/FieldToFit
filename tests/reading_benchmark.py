@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import statistics
 import sys
 import tempfile
@@ -64,7 +65,11 @@ def benchmark(repo, root, path, sample):
     def connect(*args, **kwargs):
         conn = original(*args, **kwargs)
         connections.append(True)
-        conn.set_trace_callback(lambda sql: queries.append(True) if sql.lstrip().upper().startswith('SELECT') else None)
+        # Only retain query counts. Never log expanded SQL or editorial bodies.
+        def trace(sql):
+            if sql.lstrip().upper().startswith('SELECT'):
+                queries.append('sqlite_master' in sql.lower())
+        conn.set_trace_callback(trace)
         return conn
 
     db.sqlite3.connect = connect
@@ -76,7 +81,14 @@ def benchmark(repo, root, path, sample):
         response = client.get(url)
         elapsed = (time.perf_counter() - start) * 1000
         assert response.status_code == 200, response.text[:200]
+        metrics = re.findall(r'(reading_\w+);dur=([\d.]+)', response.headers.get('Server-Timing', ''))
+        # A rebuild checks the revision twice. Include both in the per-page sum.
+        totals = {}
+        for name, duration in metrics:
+            totals[name] = round(totals.get(name, 0) + float(duration), 2)
         return response.data, {'ms': round(elapsed, 2), 'selects': len(queries), 'connections': len(connections),
+                               'schema_probes': sum(queries), 'server_ms': totals,
+                               'revision_checks': sum(name == 'reading_revision' for name, _ in metrics),
                                'bytes': len(response.data), 'gzip': len(gzip.compress(response.data))}
 
     rows = []

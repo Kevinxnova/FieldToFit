@@ -40,15 +40,15 @@ v1.6.0 源码新增无需账号的本机关注清单及私有访问统计；浏�
 ## 当前版本与本版更新
 
 <!-- current-version:start -->
-**当前源码版本：[v1.24.2](CHANGELOG.md#v1.24.2)** · [fieldtofit-v1.24.2](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.24.2)
+**当前源码版本：[v1.25.0](CHANGELOG.md#v1.25.0)** · [fieldtofit-v1.25.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.25.0)
 <!-- current-version:end -->
 
-v1.24.2 已于 2026 年 12 月 14 日部署。查看[构建与上线验收](FieldToFit-PM.md#ci-1242)、[v1.24.0 需求与测试计划](FieldToFit-PM.md#operations-124)及[网站运行版本](https://fieldtofit.top/api/health)。
+v1.25.0 已于 2026 年 12 月 14 日部署。查看[首页首访优化](FieldToFit-PM.md#home-125)、[正式站验收](FieldToFit-PM.md#home-125-live)及[网站运行版本](https://fieldtofit.top/api/health)。
 
 <!-- latest-summary:start -->
-- 后端测试在独立环境中构建前端，避免因缺少网页入口而返回 503。
-- 运行页面测试前，检查入口文件非空，并核对前端和后端使用的 HTML 是否一致。
-- 更新本地验证步骤，让首次检出源码的开发者也能按相同顺序运行测试。
+- 首页在脚本加载前提供首条日报重点或近期精选的直接链接，保留期次与来源页面。手机端压缩横幅和入口间距。
+- 中文首页按需载入英文词库和其他页面。优先显示静态首图，动效、技术演进专题与图表在需要时加载。
+- 合并公开内容版本查询，减少重复的统计配置请求，复访时复用带内容指纹的脚本和样式。
 <!-- latest-summary:end -->
 
 REQ-23全站英文已正式上线v1.8.27：稳定 `/en` 地址、界面、119条动态、51项档案、5篇报告与可读历史、英文取材及双语审核；切换等待或失败不显示或导出上一语言资料。REQ-19／REQ-10差异处置沿用已上线行为，原公开内容、私密草稿及历史保留。实际验证与待验范围见[英文验收](docs/validation/2026-10-11-complete-english.md)，后续维护见[双语指南](docs/guides/english-content.md)。

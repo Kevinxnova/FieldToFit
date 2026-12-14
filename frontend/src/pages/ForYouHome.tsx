@@ -2,15 +2,15 @@ import { UnifiedLookup } from '../components/workspace/UnifiedLookup';
 import { readingGroups } from '../components/workspace/readingGroups';
 import { ScienceList } from '../components/workspace/ScienceResearch';
 import { CompanyUpdatesHome, HistoricalTopics } from '../components/workspace/CompanyUpdates';
-import { lazy, Suspense, useState, type ReactNode } from 'react';
+import { lazy, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from '@fieldtofit/locale/router';
 import { useHomeReading, type ChartPreview } from '../api/reading';
 import { ForYouHero } from '../components/workspace/ForYouHero';
 import { DailyPreview } from '../components/workspace/DailyPreview';
 import { FollowUpdates } from '../components/workspace/FollowUpdates';
 import { HotCardHighlights } from '../components/workspace/HotCards';
-import { ModelChart } from '../components/workspace/ModelChart';
-import { MapCards } from '../components/workspace/TechnicalMaps';
+import { ReadingPreview } from '../components/workspace/ReadingPreview';
+import { MapCardList as MapCards } from '../components/workspace/MapCards';
 import { ReadingContents } from '../components/workspace/ReadingContents';
 import { VisitReady } from '../components/workspace/SiteVisits';
 import { AliasNotice } from '../components/workspace/PublicMaintenance';
@@ -20,6 +20,7 @@ import { legacyForYouTarget, legacyReadingTargets } from '../components/workspac
 import { contentPath } from '../search';
 import type { NewsItem } from '../components/workspace/NewsReading';
 import './for-you-preview.css';
+const ModelChart = lazy(() => import('../components/workspace/ModelChart').then(m => ({default:m.ModelChart})));
 const EvolutionHome = lazy(() => import('../features/evolution/Evolution').then(m=>({default:m.EvolutionHome})));
 
 export function PreviewHeading({id,title,to,action,children}:{id:string;title:string;to:string;action:string;children?:ReactNode}){
@@ -43,7 +44,7 @@ function Home(){
   const empty=<p className="muted">{pick('暂无已审内容，完成审核后会在这里展示。','Reviewed content will appear here when available.')}</p>;
   const targets=legacyReadingTargets(params);
   return <div className="platform-page for-you-home"><VisitReady ready={!!data&&!home.error}/><AliasNotice/>
-    <ForYouHero onRead={()=>setFollowing(false)}/>
+    <ForYouHero daily={home.error ? undefined : data?.daily} highlight={highlights?.[0]} onRead={()=>setFollowing(false)}/>
     {targets.length>1&&<nav className="platform-notice legacy-reading-options" aria-label={pick('原链接中的栏目筛选','Filters from this link')}><p>{pick('原链接包含多个栏目的筛选，请选择要继续阅读的栏目：','This link contains filters for several sections. Continue in a section:')}</p>{targets.map(target=><Link key={target} to={'/for-you/'+target+'?'+params}>{pick(...({news:['近期动态','Developments'],models:['模型能力与价格','Model charts'],watch:['持续关注','Ongoing watch'],codex:['Codex日志','Codex log']} as Record<string,[string,string]>)[target])} →</Link>)}</nav>}
     <UnifiedLookup key={zh?'zh':'en'} home/>
     <FollowUpdates active={following} onActive={setFollowing}/>
@@ -62,7 +63,15 @@ function Home(){
       <GroupHeading index={1}/>
       {data?<MapCards items={selected(data.home_preview?.reports)} selection={data.news.report_selection} home/>:<section className="home-section"><PreviewHeading id="technical-evolution-maps" title={pick('技术报告精选&分析','Selected Technical Reports & Analysis')} to="/maps" action={pick('全部精选','All reports')}/></section>}
       <section className="home-section"><PreviewHeading id="ai-science" title={pick('AI科学研究','AI science research')} to="/for-you/ai-science" action={pick('查看全部研究','All research')}/>{data&&<ScienceList items={selected(data.home_preview?.ai_science)}/>}</section>
-      <Suspense fallback={<p role="status">{pick('载入大模型专题…','Loading LLM topic…')}</p>}><EvolutionHome/></Suspense>
+      <ReadingPreview anchor="llm-evolution" fallback={
+        <section className="home-section evolution-link">
+          <PreviewHeading id="llm-evolution" title={pick('大模型技术演进','LLM technical evolution')}
+            to="/for-you/evolution" action={pick('探索完整图谱','Explore full maps')}/>
+          <Link to="/for-you/evolution/questions">{pick('查看问题目录','Browse questions')} ↗</Link>
+        </section>
+      }>
+        <EvolutionHome/>
+      </ReadingPreview>
       <GroupHeading index={2}/>
       {(['openai','anthropic'] as const).map(company=><CompanyUpdatesHome key={company} company={company} items={selected(data?.home_preview?.companies?.[company])} ready={!!data}/>)}
       <section className="home-section home-models"><PreviewHeading id="model-landscape" title={pick('模型能力与价格','Model capability & pricing')} to="/for-you/models" action={pick('完整图表','Full charts')}>{pick('能力与成本一起看，配置与来源分开比较。','Read capability alongside cost, within each source and configuration.')}</PreviewHeading><div className="home-model-previews">{data?.chart_previews?.map(source=><ModelPreview key={source.id} source={source}/>)}</div>{data&&!data.chart_previews?.length&&empty}</section>
@@ -79,7 +88,9 @@ function ModelPreview({source}:{source:ChartPreview}){
   const {pick}=useWorkspace();const to='/for-you/models?chart='+source.id;
   return <article>
     <div className="platform-section-heading"><h3><Link to={to}>{source.name}</Link></h3><span>{source.coverage.plotted} {pick('个配置','configurations')}</span></div>
-    {!!source.plot_points?.length&&<Link to={to} className="home-chart-image landscape-plot" aria-label={source.name+pick('：查看完整图表与配置',' — open full chart and configurations')}><ModelChart source={{...source,points:source.plot_points}}/></Link>}
+    {!!source.plot_points?.length&&<Link to={to} className="home-chart-image landscape-plot" aria-label={source.name+pick('：查看完整图表与配置',' — open full chart and configurations')}><ReadingPreview anchor="model-landscape" fallback={<span>{source.name} · {pick('查看完整图表','View full chart')} ↗</span>}>
+          <ModelChart source={{...source,points:source.plot_points}}/>
+        </ReadingPreview></Link>}
     <p className="home-meta">{pick('来源日期：','Source date: ')}{source.source_updated_at||pick('来源未标注','Not provided')} · {pick('核对：','Checked: ')}{source.checked_at}</p>
     <div className="platform-actions"><Link to={to}>{pick('查看完整图表与配置','Open full chart and configurations')} ↗</Link><SourceLink url={source.source_url}>{pick('原始来源','Original source')}</SourceLink></div>
   </article>;

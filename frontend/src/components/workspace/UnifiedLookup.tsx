@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useSearchParams, useNavigate } from '@fieldtofit/locale/router';
 import { restoreReadingPosition } from './readingPosition';
 import { BASE, useRemote } from '../../api/knowledge';
@@ -27,7 +27,15 @@ export function UnifiedLookup({home=false}:{home?:boolean}){
  const {pick}=useWorkspace();const [params,setParams]=useSearchParams();
  const q=params.get('lookup')||'',scope=params.get('lookup_scope')||'all',type=params.get('lookup_type')||'',cursor=params.get('lookup_cursor')||'';
  const [input,setInput]=useState(q),[selected,setSelected]=useState<PackageRef[]>([]),[copyText,setCopyText]=useState(''),[copyState,setCopyState]=useState('');
- useEffect(()=>setInput(q),[q]);
+ // A clear updates the input immediately. When the router catches up, do
+ // not clear it a second time over the reader's next keystrokes.
+ const syncedQuery = useRef(q);
+ useLayoutEffect(()=>{
+   if (syncedQuery.current !== q) {
+     syncedQuery.current = q;
+     setInput(q);
+   }
+ },[q]);
  const search=new URLSearchParams({q,scope,object_type:type,limit:'10',...(cursor?{cursor}:{})});
  const path = q ? '/v1/platform/lookup?' + search : null;
  const result = useRemote<Results>(path, false, true);
@@ -88,6 +96,7 @@ export function UnifiedLookup({home=false}:{home?:boolean}){
    const next=new URLSearchParams(params);
    for(const key of ['lookup','lookup_type','lookup_cursor','lookup_scope'])next.delete(key);
    navigate(route.pathname+(next.size?'?'+next:'')+(home?'':'#ai-materials'));
+   syncedQuery.current = '';
    setInput('');
    setSelected([]);
    setCopyText('');

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LanguageContext } from '../../locale/language';
+import { LanguageContext, loadEnglish } from '../../locale/language';
 import { NewsReading, type NewsCollection } from './NewsReading';
 import { ContinuousWatch, type WatchCollection } from './ContinuousWatch';
 import { ModelLandscape, type Landscape } from './ModelLandscape';
@@ -36,6 +36,15 @@ function PrivatePreview({
 }) {
   const { pick } = useWorkspace();
   const [language, setLanguage] = useState<'zh' | 'en'>('zh');
+  const [englishState, setEnglishState] = useState<'idle' | 'loading' | 'failed'>('idle');
+  async function previewEnglish() {
+    setEnglishState('loading');
+    try {
+      await loadEnglish();
+      setLanguage('en');
+      setEnglishState('idle');
+    } catch { setEnglishState('failed'); }
+  }
   const [view, setView] = useState<'person' | 'ai'>('person');
   const data = language === 'en' ? preview.preview_en : preview.preview;
   const bodies = {
@@ -47,12 +56,13 @@ function PrivatePreview({
         {pick('发布前预览', 'Pre-publication preview')} · {item.id} · v{item.draft_version}
       </h3>
       <div className="platform-actions">
-        <button className="button" aria-pressed={language === 'zh'} onClick={() => setLanguage('zh')}>
+        <button className="button" aria-pressed={language === 'zh'} disabled={englishState === 'loading'} onClick={() => setLanguage('zh')}>
           {pick('中文预览', 'Chinese preview')}
         </button>
-        <button className="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>
+        <button className="button" aria-pressed={language === 'en'} disabled={englishState === 'loading'} onClick={previewEnglish}>
           English preview
         </button>
+        {englishState === 'failed' && <span role="alert">{pick('英文预览加载失败，请保存改动后刷新重试。', 'English preview failed to load. Save your changes and reload to retry.')}</span>}
       </div>
       <button className="button" disabled={disabled || !item.has_changes} onClick={submit}>
         {pick('整理完成，提交复核', 'Submit for review')}

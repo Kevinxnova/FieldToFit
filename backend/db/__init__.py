@@ -1,9 +1,11 @@
 """Database layer. Uses Turso HTTP API when deployed, local SQLite for dev."""
 
+import hashlib
 import os
 import ssl
 import sqlite3
 import json
+from threading import local
 import httpx
 from urllib.parse import urlsplit
 import certifi
@@ -12,6 +14,7 @@ from contextlib import contextmanager
 from backend.config import DATA_DIR
 
 _SSL_CTX = ssl.create_default_context(cafile=certifi.where())
+_READ_HTTP = local()
 
 TURSO_URL = os.getenv("TURSO_DATABASE_URL", "").strip()
 TURSO_TOKEN = os.getenv("TURSO_AUTH_TOKEN", "").strip()
@@ -43,7 +46,7 @@ class TursoRow:
 
 
 class TursoConnection:
-    """sqlite3-compatible connection using Turso HTTP API via urllib."""
+    """sqlite3-compatible connection using the Turso HTTP API."""
 
     def __init__(self):
         self._base = _turso_http_url().rstrip('/')
@@ -68,6 +71,32 @@ class TursoConnection:
         )
         response.raise_for_status()
         return response.json()
+
+    def _post_read_batch(self, payload):
+        """Reuse one idle HTTP client per worker thread, never a database stream.
+
+        Only self-contained, read-only batches ending in close enter this pool.
+        A client with a failed request is discarded. No request is replayed.
+        """
+        identity = (os.getpid(), self._base, hashlib.sha256(self._token.encode()).digest())
+        idle = getattr(_READ_HTTP, 'idle', None)
+        _READ_HTTP.idle = None
+        if idle is not None:
+            if idle[0] == identity:
+                self._http = idle[1]
+            else:
+                idle[1].close()
+        try:
+            data = self._post(payload)
+            if self._http is not None:
+                self._http.cookies.clear()
+                _READ_HTTP.idle = (identity, self._http)
+                self._http = None
+            return data
+        finally:
+            if self._http is not None:
+                self._http.close()
+                self._http = None
 
     @staticmethod
     def _statement(sql, params):
@@ -144,7 +173,8 @@ class TursoConnection:
             steps.append(step)
         steps.append({'condition':{'type':'not','cond':{'type':'ok','step':len(sqls)-1}},
                       'stmt':self._statement('ROLLBACK',())['stmt']})
-        data=self._post({'requests':[{'type':'batch','batch':{'steps':steps}},{'type':'close'}]})
+        payload = {'requests': [{'type': 'batch', 'batch': {'steps': steps}}, {'type': 'close'}]}
+        data = self._post_read_batch(payload) if read_only and self._http is None else self._post(payload)
         result=data.get('results',[{}])[0]
         if result.get('type')!='ok':
             raise RuntimeError(result.get('error',{}).get('message','Atomic database batch failed'))

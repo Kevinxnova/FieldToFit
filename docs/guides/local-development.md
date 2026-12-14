@@ -104,6 +104,26 @@ node tests/browser/editorial-workspace.cjs
 第一组从双语页面复制研究读取参数，并在本地 MCP 核对分段和哈希。第二组使用模拟响应检查手机导航、焦点、动效与异常恢复。第三组使用临时站中的合成研究，覆盖编辑关联、预览失效、审核、发布、下载回执与权限失效。三组都不需要连接正式站。
 
 
+### 首页首次打开与复访
+
+生产构建会按 Vite 清单去重统计中文入口 JS、CSS 及内联代码。gzip 合计超过 200,000 字节时构建失败。完整英文词库按需加载，单独记录体积。首页基准需要在仓库根目录运行，先按上节配置浏览器，再用一个终端启动隔离样刊站。
+
+```bash
+PYTHON_DOTENV_DISABLED=1 TURSO_DATABASE_URL='' TURSO_AUTH_TOKEN='' python -B tests/browser/daily-preview_server.py
+```
+
+另开终端进行测量。脚本只访问本机 18065 端口或本地构建。需要留存结果时，将 `READING_OUTPUT` 指向已建好的临时目录。
+
+```bash
+node tests/browser/home-performance.cjs
+HOME_ACTION_RUNS=10 node tests/browser/home-first-read.cjs
+node tests/browser/language-chunks.cjs
+python tests/reading_benchmark.py . /for-you
+python tests/reading_benchmark.py . /en/for-you
+```
+
+首个脚本默认中英文、两种视口、首访与复访各 10 次，数组依次为中位数、P75 和最大值。复访保留 HTTP 缓存，不能用会禁用缓存的请求拦截替代。对旧版测试站加 `--baseline` 仅采样。第二个脚本单独验证实际操作、首屏内容在延迟加载期间的位置、无脚本链接、动效和模拟弱网，第三个脚本拦截英文词库请求验证失败恢复。隔离样刊站使用临时 SQLite，默认响应未压缩，不能据此推算正式站耗时。结束后用 Ctrl+C 停止测试站。
+
 ### 内容质量与双语直达性能
 
 ```sh

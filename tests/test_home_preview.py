@@ -192,3 +192,26 @@ def test_home_plot_follows_reviewed_changes_without_mutating_source(client):
     source['points'] = []
     preview = project(full, 'home')['chart_previews'][0]
     assert preview['plot_points'] == [] and preview['image'] is None
+
+
+def test_home_only_critical_styles_and_current_build_english_hint(site):
+    from backend.api import main
+    # Use one synthetic production shell to check link order independent of build hashes.
+    shell = main.CLIENT_DIST / 'index.html'
+    shell.write_text(shell.read_text().replace('</head>', '''
+      <link rel="stylesheet" crossorigin href="/assets/index-fixture.css">
+      <style id="home-critical">.home-lead{display:flex}</style>
+      <!--english-entry:/assets/en-fixture.js--></head>'''))
+    for prefix in ('', '/en'):
+        home = BeautifulSoup(site.get(prefix+'/for-you').text, 'html.parser')
+        assert home.select_one('head link[rel=preload][as=image]')['href'] == home.select_one('.for-you-scene-poster')['src']
+        assert home.select_one('head link[rel=preload][as=style]')['href'] == home.select_one('body > link[rel=stylesheet]')['href']
+        assert not home.select_one('head link[rel=stylesheet]')
+        assert bool(home.select_one('link[rel=modulepreload][href="/assets/en-fixture.js"]')) == bool(prefix)
+        boot = json.loads(home.select_one('#fieldtofit-reading').string)['data']
+        assert boot['daily']['issue'] is None
+        first = boot['home_preview']['highlights'][0]
+        assert home.select_one('.home-lead a')['href'] == prefix+'/news/'+first
+        section = BeautifulSoup(site.get(prefix+'/for-you/news').text, 'html.parser')
+        assert not section.select_one('.home-lead, link[as=image]')
+        assert section.select_one('head link[rel=stylesheet]')

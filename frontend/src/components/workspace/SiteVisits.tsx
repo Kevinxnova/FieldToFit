@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from '@fieldtofit/locale/router';
 import { TrafficReady } from './Traffic';
-import { BASE, useRemote } from '../../api/knowledge';
+import { BASE, request } from '../../api/knowledge';
 import { useWorkspace } from './UI';
 import './site-visits.css';
 
@@ -12,6 +12,30 @@ const ADMIN_OUT = 'fieldtofit-visits-admin';
 const CHANGE = 'fieldtofit-visits-preference';
 const UPDATED = 'fieldtofit-visits-updated';
 type Total = { total: number; started_at: string | null; updated_at: string | null; status: 'active' | 'paused'; collection_enabled: boolean; collection_origin: string };
+type VisitConfig = {enabled: boolean; origin: string; consent_required: boolean; collection_enabled?: boolean};
+const VisitConfigContext = createContext<VisitConfig | null>(null);
+const privatePage = /^\/(admin|account|tasks|compare|collection|feedback|legacy)(\/|$)/;
+
+/** Both the ready signal and footer consume the same current-page policy. */
+export function VisitConfigProvider({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const [policy, setPolicy] = useState<{ pathname: string; config: VisitConfig } | null>(null);
+  useEffect(() => {
+    setPolicy(null);
+    if (privatePage.test(pathname)) return;
+    const abort = new AbortController();
+    // A synchronous unmount (including development StrictMode) needs no request.
+    queueMicrotask(async () => {
+      if (abort.signal.aborted) return;
+      try {
+        const config = await request<VisitConfig>('/analytics/config', {signal: abort.signal, cache: 'no-store'});
+        if (!abort.signal.aborted) setPolicy({ pathname, config });
+      } catch { /* No policy means no collection. */ }
+    });
+    return () => abort.abort();
+  }, [pathname]);
+  return <VisitConfigContext.Provider value={policy?.pathname === pathname ? policy.config : null}>{children}</VisitConfigContext.Provider>;
+}
 
 function privateBrowser() {
   try {
@@ -62,11 +86,12 @@ async function browserSession(): Promise<string | null> {
 
 /** Mount only when a public page's main content has actually loaded. */
 export function VisitReady({ ready = true }: { ready?: boolean }) {
-  const config=useRemote<{enabled:boolean;origin:string;consent_required:boolean}>("/analytics/config");
-  if(!config.data)return null;
-  return config.data.enabled?<TrafficReady ready={ready} config={config.data}/>:<LegacyVisitReady ready={ready}/>;
+  const config = useContext(VisitConfigContext);
+  if (!config) return null;
+  if (config.enabled) return <TrafficReady ready={ready} config={config}/>;
+  return config.collection_enabled === false ? null : <LegacyVisitReady ready={ready} config={config}/>;
 }
-function LegacyVisitReady({ ready = true }: { ready?: boolean }) {
+function LegacyVisitReady({ ready, config }: { ready: boolean; config: VisitConfig }) {
   const location = useLocation();
   const last = useRef(0);
   useEffect(() => {
@@ -80,9 +105,12 @@ function LegacyVisitReady({ ready = true }: { ready?: boolean }) {
       if (last.current && Date.now() - last.current < SESSION_MS) return;
       busy = true;
       try {
-        const config = await readTotal(abort.signal);
-        if (!config.collection_enabled || config.collection_origin !== window.location.origin
-            || new URL(BASE, window.location.origin).origin !== window.location.origin) return;
+        if (config.origin !== window.location.origin || new URL(BASE, window.location.origin).origin !== window.location.origin) return;
+        // Old servers exposed legacy eligibility only on the total endpoint.
+        if (config.collection_enabled === undefined) {
+          const legacy = await readTotal(abort.signal);
+          if (!legacy.collection_enabled || legacy.collection_origin !== window.location.origin) return;
+        }
         const browserId = await browserSession();
         if (!browserId || abort.signal.aborted || privateBrowser()) return;
         if (last.current) eventId = crypto.randomUUID();
@@ -123,39 +151,47 @@ function LegacyVisitReady({ ready = true }: { ready?: boolean }) {
       window.removeEventListener(CHANGE, preference);
       window.removeEventListener('storage', preference);
     };
-  }, [ready, location.key, location.pathname]);
+  }, [ready, config, location.key, location.pathname]);
   return null;
 }
 
 export function SiteVisits() {
   const { pick, zh } = useWorkspace();
-  const detailsConfig=useRemote<{consent_required:boolean}>("/analytics/config");
+  const detailsConfig = useContext(VisitConfigContext);
+  const footer = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const [data, setData] = useState<Total | null>(null);
   const [failed, setFailed] = useState(false);
   const [excluded, setExcluded] = useState(privateBrowser);
   const [preferenceFailed, setPreferenceFailed] = useState(false);
-  const hidden = /^\/(admin|account|tasks|compare|collection|feedback|legacy)(\/|$)/.test(location.pathname);
+  const hidden = privatePage.test(location.pathname);
   useEffect(() => {
-    if (hidden) return;
+    if (hidden || !footer.current) return;
     const abort = new AbortController();
     let requestNumber = 0;
+    let nearFooter = false;
     const load = async () => {
+      if (!nearFooter || abort.signal.aborted || document.visibilityState !== 'visible') return;
       const number = ++requestNumber;
       try {
         const next = await readTotal(abort.signal);
-        if (number === requestNumber) { setData(next); setFailed(false); }
+        if (!abort.signal.aborted && number === requestNumber) { setData(next); setFailed(false); }
       } catch { if (!abort.signal.aborted && number === requestNumber) setFailed(true); }
     };
     const changed = () => setExcluded(privateBrowser());
-    const visible = () => { if (document.visibilityState === 'visible') void load(); };
-    void load();
-    const timer = window.setInterval(visible, 60_000);
+    changed();
+    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+      nearFooter = entries[entries.length - 1].isIntersecting;
+      if (nearFooter) void load();
+    }, {rootMargin: '300px 0px'});
+    if (observer) observer.observe(footer.current);
+    else { nearFooter = true; void load(); }
+    const timer = window.setInterval(load, 60_000);
     window.addEventListener(UPDATED, load);
     window.addEventListener(CHANGE, changed);
     window.addEventListener('storage', changed);
-    document.addEventListener('visibilitychange', visible);
-    return () => { abort.abort(); clearInterval(timer); window.removeEventListener(UPDATED, load); window.removeEventListener(CHANGE, changed); window.removeEventListener('storage', changed); document.removeEventListener('visibilitychange', visible); };
+    document.addEventListener('visibilitychange', load);
+    return () => { observer?.disconnect(); abort.abort(); clearInterval(timer); window.removeEventListener(UPDATED, load); window.removeEventListener(CHANGE, changed); window.removeEventListener('storage', changed); document.removeEventListener('visibilitychange', load); };
   }, [hidden, location.pathname]);
   if (hidden) return null;
   const toggle = () => {
@@ -169,7 +205,7 @@ export function SiteVisits() {
     } catch { setPreferenceFailed(true); }
   };
   const since = data?.started_at ? new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(data.started_at)) : null;
-  return <div className="site-visits">
+  return <div className="site-visits" ref={footer}>
     <p className="site-visits-count" aria-live="polite">{failed ? pick('访问统计暂不可用', 'Visit statistics temporarily unavailable') : pick('全站累计访问：', 'Total site visits: ') + (data ? data.total.toLocaleString(zh ? 'zh-CN' : 'en-US') : '—') + pick(' 次', '')}</p>
     {!failed && data && <small>{since ? pick(`自 ${since} 起统计`, `Counted since ${since}`) : pick('尚未开始统计', 'Counting has not started')}{data.status === 'paused' && since ? pick(' · 统计已暂停', ' · Collection paused') : ''}</small>}
     <details className="site-visits-details"><summary>{pick('统计说明与设置', 'About this count & preferences')}</summary>
@@ -177,7 +213,7 @@ export function SiteVisits() {
       <p>{pick('使用第一方随机标识估算浏览、来源与复访；不保存完整 IP、搜索词或输入内容。启用详细分析时，标识和规范页面事件最多保留 90 天，无标识日汇总保留 13 个月，累计次数长期保留。退出后清除本地标识并停止发送；已计入的聚合数不回撤。尊重浏览器隐私信号；存储不可用仅计无标识浏览。', 'First-party random identifiers estimate page views, sources and return visits. No full IP, search terms or input content is stored. Detailed records expire after 90 days; anonymous daily aggregates after 13 months. Opting out clears the local identifier and stops collection. Privacy signals are respected; unavailable storage allows only anonymous page counts.')}</p>
       <p>{excluded ? pick('此浏览器当前不参与统计。', 'This browser is currently excluded.') : pick('此浏览器可参与访问统计。', 'This browser can participate in visit counting.')}</p>
       <button type="button" className="text-button" onClick={toggle}>{excluded ? pick('允许此浏览器参与', 'Allow this browser') : pick('此浏览器不参与统计', 'Exclude this browser')}</button>
-      {detailsConfig.data?.consent_required&&<button type="button" className="text-button" onClick={()=>{try{localStorage.setItem('fieldtofit-analytics-consent','1');localStorage.removeItem(OPT_OUT);window.dispatchEvent(new Event(CHANGE));setPreferenceFailed(false);}catch{setPreferenceFailed(true);}}}>{pick('同意详细统计','Consent to detailed analytics')}</button>}
+      {detailsConfig?.consent_required&&<button type="button" className="text-button" onClick={()=>{try{localStorage.setItem('fieldtofit-analytics-consent','1');localStorage.removeItem(OPT_OUT);window.dispatchEvent(new Event(CHANGE));setPreferenceFailed(false);}catch{setPreferenceFailed(true);}}}>{pick('同意详细统计','Consent to detailed analytics')}</button>}
       {preferenceFailed && <p role="status">{pick('浏览器无法保存设置；当前不参与统计。', 'Preferences cannot be saved; this browser is excluded.')}</p>}
       {excluded && <small>{pick('浏览器隐私信号或管理身份仍会优先排除；允许后下次打开页面生效。', 'Privacy signals and admin status still take priority; allowing applies on the next page visit.')}</small>}
     </details>

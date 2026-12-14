@@ -8,6 +8,7 @@ load_dotenv()
 from flask import Flask, request, jsonify, send_from_directory, Response, abort
 
 from backend.config import FRONTEND_URL
+from backend.api.assets import immutable_chunk
 from backend.db import init_db
 from backend.db.queries import (
     get_tools, get_tool, update_tool_status, log_curation, merge_tools,
@@ -386,7 +387,10 @@ CLIENT_DIST = Path(__file__).resolve().parents[2] / 'frontend' / 'dist'
 
 @app.get('/assets/<path:filename>')
 def frontend_asset(filename):
-    return send_from_directory(CLIENT_DIST / 'assets', filename)
+    response = send_from_directory(CLIENT_DIST / 'assets', filename)
+    if immutable_chunk(CLIENT_DIST, filename):
+        response.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
+    return response
 
 
 @app.get('/source-authors/<path:filename>')

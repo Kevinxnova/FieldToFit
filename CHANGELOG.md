@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.25.0"></a>
+## v1.25.0 · 首页首屏阅读与资源加载 · 2026-12-14
+<!-- site-deployed:2026-12-14 -->
+<!-- public-title:en: Reading the homepage while it loads -->
+<!-- release-summary:zh:start -->
+- 首页在脚本加载前提供首条日报重点或近期精选的直接链接，保留期次与来源页面。手机端压缩横幅和入口间距。
+- 中文首页按需载入英文词库和其他页面。优先显示静态首图，动效、技术演进专题与图表在需要时加载。
+- 合并公开内容版本查询，减少重复的统计配置请求，复访时复用带内容指纹的脚本和样式。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Open the lead story from the dated daily edition or recent highlights before scripts finish loading. The mobile banner and navigation take up less space.
+- Load the English catalog and other pages on demand from the Chinese homepage. Show the poster first and load animation, the evolution atlas and charts when needed.
+- Batch publication checks, share traffic configuration requests and reuse fingerprinted scripts and styles on repeat visits.
+<!-- release-summary:en:end -->
+
+对应 [REQ-6-38 至 40、REQ-15-12 至 14](FieldToFit-PM.md#home-125-req)。[正式站复测](FieldToFit-PM.md#home-125-live)中，80 次打开首页均保留首条标题，公网首访仍未达到 3 秒可读、5 秒可操作的目标。另见[旧版基线](FieldToFit-PM.md#home-125-baseline)与[本地验收](FieldToFit-PM.md#home-125-results)。沿用公开 HTTP、MCP、双语审核及撤回规则，无数据库迁移。切换版本时保留旧构建资源，可恢复前一版应用及其资源清单。
+
 <a id="v1.24.2"></a>
 ## v1.24.2 · 页面测试前构建并核对网页入口 · 2026-12-14
 <!-- site-deployed:2026-12-14 -->

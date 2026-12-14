@@ -1,5 +1,4 @@
 import { isLookupReturn } from '../components/workspace/readingSections';
-import { ForYouHome } from './ForYouHome';
 import { searchPages } from '../search';
 import { VisitReady } from '../components/workspace/SiteVisits';
 import { PublicationHistory } from '../components/workspace/PublicationHistory';
@@ -87,12 +86,7 @@ function Detail({ id, revision, onClose }: { id: string; revision: string; onClo
   </>}</section>;
 }
 
-export function ForYou() {
-  const [params]=useSearchParams();
-  return params.get('object')?<LegacyCatalog/>:<ForYouHome/>;
-}
-
-function LegacyCatalog() {
+export function LegacyCatalog() {
   const { pick, zh } = useWorkspace(); const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(params.get('q') || '');
   const [chosen, setChosen] = useState<PackageRef[]>([]);
@@ -128,8 +122,6 @@ function LegacyCatalog() {
     {result.data && <div className="platform-actions"><button className="button" disabled={result.data.offset === 0} onClick={() => setParams(p => { p.set('cursor', result.data!.previous_cursor!); return p; })}>{pick("上一页", "Previous")}</button><button className="button" disabled={result.data.next_offset === null} onClick={() => setParams(p => { p.set('cursor', result.data!.next_cursor!); return p; })}>{pick("下一页", "Next")}</button></div>}
     </section></div>;
 }
-
-export { ForAI } from './ForAI';
 
 export function AboutFieldToFit() {
   const { pick } = useWorkspace(); const health = useRemote<{version:string}>('/health');
