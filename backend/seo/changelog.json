@@ -1,7 +1,35 @@
 {
-  "version": "1.24.0",
-  "revision": "049823d0ee3f44ff8b8ded2fa1058158088540d9fd667b39d6cb2c8ba949c26a",
+  "version": "1.24.1",
+  "revision": "25d2be8965ff8c6645ff95f3d141c50b28a900af7a00a1c2d5fea2e45e79fc8d",
   "items": [
+    {
+      "version": "1.24.1",
+      "date": "2026-12-14",
+      "deployed_on": "2026-12-14",
+      "copy": {
+        "zh": {
+          "title": "Claude Code 恢复操作与两项研究图解",
+          "highlights": [
+            "新增 Claude Code 中英文分享图，区分撤销清空桌面对话与续跑中断的工作流。",
+            "用三张图解释 AI 研发反馈、216 种情景的分母和历史增速估计对结果的影响。",
+            "图解 FunSearch 八维帽集，核验公开的 512 个点及全部 130,816 对点。"
+          ],
+          "details": "",
+          "translation_available": true
+        },
+        "en": {
+          "title": "Claude Code recovery and illustrated AI research",
+          "highlights": [
+            "Add bilingual cards on undoing a cleared desktop chat and resuming a Claude Code workflow.",
+            "Illustrate research feedback, the denominator across 216 scenarios and sensitivity to historical growth estimates.",
+            "Show how to check the FunSearch cap set using all 130,816 pairs of its 512 public points."
+          ],
+          "details": "",
+          "translation_available": true
+        }
+      },
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.24.1"
+    },
     {
       "version": "1.24.0",
       "date": "2026-12-14",

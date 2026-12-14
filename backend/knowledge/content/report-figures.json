@@ -2636,5 +2636,29 @@
     ],
     "version": "2026-12-10",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/recursive-self-improvement-aeci-scenarios-feedback.png": {
+    "sha256": "d4f5662e5bd38e7940e0bf93b133469cb42584337fd2c2cc76a0017f1e667e5d",
+    "source_urls": [
+      "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+    ],
+    "version": "2026-12-10",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/recursive-self-improvement-aeci-scenarios-distribution.png": {
+    "sha256": "bf468edf7c39d2376a647fbf4fe1378764440452affe6fa86264750e4709bff2",
+    "source_urls": [
+      "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+    ],
+    "version": "2026-12-10",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/recursive-self-improvement-aeci-scenarios-sensitivity.png": {
+    "sha256": "612b539216b4d15bc62aa1d55de94db6fbbe6e31af2fe9ffd44d14b9d1fd8d08",
+    "source_urls": [
+      "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+    ],
+    "version": "2026-12-10",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

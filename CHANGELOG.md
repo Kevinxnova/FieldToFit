@@ -4,6 +4,23 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.24.1"></a>
+## v1.24.1 · Claude Code 恢复操作与两项研究图解 · 2026-12-14
+<!-- site-deployed:2026-12-14 -->
+<!-- public-title:en: Claude Code recovery and illustrated AI research -->
+<!-- release-summary:zh:start -->
+- 新增 Claude Code 中英文分享图，区分撤销清空桌面对话与续跑中断的工作流。
+- 用三张图解释 AI 研发反馈、216 种情景的分母和历史增速估计对结果的影响。
+- 图解 FunSearch 八维帽集，核验公开的 512 个点及全部 130,816 对点。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Add bilingual cards on undoing a cleared desktop chat and resuming a Claude Code workflow.
+- Illustrate research feedback, the denominator across 216 scenarios and sensitivity to historical growth estimates.
+- Show how to check the FunSearch cap set using all 130,816 pairs of its 512 public points.
+<!-- release-summary:en:end -->
+
+对应 REQ-6、REQ-22 及科研栏目。沿用原内容接口与图片登记规则，无数据迁移。两个分享图二维码已解码，公开点集中没有三点共线。
+
 <a id="v1.24.0"></a>
 ## v1.24.0 · 逐栏核对晨报与双语发布回读 · 2026-12-14
 <!-- site-deployed:2026-12-14 -->

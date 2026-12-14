@@ -40,16 +40,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.24.0](CHANGELOG.md#v1.24.0)** · [fieldtofit-v1.24.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.24.0)
+**Current source version: [v1.24.1](CHANGELOG.md#v1.24.1)** · [fieldtofit-v1.24.1](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.24.1)
 <!-- current-version:end -->
 
 FieldToFit v1.24.0 went live on December 14, 2026. See the [requirements and test plan](FieldToFit-PM.md#operations-124), [production checks](FieldToFit-PM.md#operations-124-live) and [running version](https://fieldtofit.top/api/health).
 
 <!-- latest-summary:start -->
-- Track sourcing and delivery by section in private briefs. Recheck failed sources, spot repeats and resend missed sections such as research.
-- Check evidence, bilingual review and PDF proofs for AI Daily. Compare both published languages across the website, API, MCP and PDFs. Business stories remain visible on days without market data.
-- Review links between news, reports, cards and profiles in the editor. Prepare AA and Arena chart candidates separately for human review.
-- Load news and profiles together on both For your AI pages while preserving the content available without JavaScript.
+- Add bilingual cards on undoing a cleared desktop chat and resuming a Claude Code workflow.
+- Illustrate research feedback, the denominator across 216 scenarios and sensitivity to historical growth estimates.
+- Show how to check the FunSearch cap set using all 130,816 pairs of its 512 public points.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).
