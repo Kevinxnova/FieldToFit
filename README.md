@@ -40,7 +40,7 @@ v1.6.0 源码新增无需账号的本机关注清单及私有访问统计；浏�
 ## 当前版本与本版更新
 
 <!-- current-version:start -->
-**当前源码版本：[v1.25.2](CHANGELOG.md#v1.25.2)** · 尚未推送发布标签
+**当前源码版本：[v1.25.2](CHANGELOG.md#v1.25.2)** · [fieldtofit-v1.25.2](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.25.2)
 <!-- current-version:end -->
 
 v1.25.0 已于 2026 年 12 月 14 日部署。查看[首页首访优化](FieldToFit-PM.md#home-125)、[正式站验收](FieldToFit-PM.md#home-125-live)及[网站运行版本](https://fieldtofit.top/api/health)。

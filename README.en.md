@@ -40,7 +40,7 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.25.2](CHANGELOG.md#v1.25.2)** · Release tag not yet published
+**Current source version: [v1.25.2](CHANGELOG.md#v1.25.2)** · [fieldtofit-v1.25.2](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.25.2)
 <!-- current-version:end -->
 
 FieldToFit v1.25.0 went live on December 14, 2026. See the [homepage improvements](FieldToFit-PM.md#home-125), [production checks](FieldToFit-PM.md#home-125-live) and [running version](https://fieldtofit.top/api/health).
