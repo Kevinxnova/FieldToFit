@@ -4,6 +4,24 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.25.1"></a>
+## v1.25.1 · 智能体团队实验图解与共享额度信息卡 · 2026-12-15
+<!-- site-deployed:2026-12-15 -->
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Agent team experiments and shared usage limits -->
+<!-- release-summary:zh:start -->
+- 为 Anthropic 智能体团队研究重绘三张图，分别说明时间预算、同一得分下的速度与输出量，以及长任务的统计口径。
+- 补充 ChatGPT 与 Codex 共享额度的中英文信息卡，标明 Instant 文字回复的适用条件与原始公告日期。
+- 分享图的二维码分别指向中英文动态详情，可从图片直接查阅来源及采用限制。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Three charts illustrate the time budget, speed and output at matched scores, and the definition of long tasks in Anthropic’s agent team study.
+- Chinese and English cards explain the shared ChatGPT and Codex allowance, the Instant text exception and the original announcement date.
+- Each QR code leads to the corresponding language version of the story for sources and usage conditions.
+<!-- release-summary:en:end -->
+
+对应 REQ-6-34、REQ-22-8、REQ-26。保留旧卡与历史报告的链接，无数据迁移或公开协议变动。[正式站版本与验收记录](FieldToFit-PM.md#brief-2026-12-15)列出首页进出名单与实际交付时间。
+
 <a id="v1.25.0"></a>
 ## v1.25.0 · 首页首屏阅读与资源加载 · 2026-12-14
 <!-- site-deployed:2026-12-14 -->

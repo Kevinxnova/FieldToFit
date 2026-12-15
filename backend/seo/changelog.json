@@ -1,7 +1,35 @@
 {
-  "version": "1.25.0",
-  "revision": "363b516ee6df0ddc1057d0b452a567b735d4252ac6c307e794f4e07deb90711f",
+  "version": "1.25.1",
+  "revision": "3ac97e05aefc178c598aacc79ffc5c66be1c914999c6270e75e6527d640cc6d9",
   "items": [
+    {
+      "version": "1.25.1",
+      "date": "2026-12-15",
+      "deployed_on": "2026-12-15",
+      "copy": {
+        "zh": {
+          "title": "智能体团队实验图解与共享额度信息卡",
+          "highlights": [
+            "为 Anthropic 智能体团队研究重绘三张图，分别说明时间预算、同一得分下的速度与输出量，以及长任务的统计口径。",
+            "补充 ChatGPT 与 Codex 共享额度的中英文信息卡，标明 Instant 文字回复的适用条件与原始公告日期。",
+            "分享图的二维码分别指向中英文动态详情，可从图片直接查阅来源及采用限制。"
+          ],
+          "details": "",
+          "translation_available": true
+        },
+        "en": {
+          "title": "Agent team experiments and shared usage limits",
+          "highlights": [
+            "Three charts illustrate the time budget, speed and output at matched scores, and the definition of long tasks in Anthropic’s agent team study.",
+            "Chinese and English cards explain the shared ChatGPT and Codex allowance, the Instant text exception and the original announcement date.",
+            "Each QR code leads to the corresponding language version of the story for sources and usage conditions."
+          ],
+          "details": "",
+          "translation_available": true
+        }
+      },
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.25.1"
+    },
     {
       "version": "1.25.0",
       "date": "2026-12-14",

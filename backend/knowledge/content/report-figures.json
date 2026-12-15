@@ -2660,5 +2660,29 @@
     ],
     "version": "2026-12-10",
     "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/anthropic-agent-team-scaling-budget.png": {
+    "sha256": "ce922189bf1d4a71ab0be04e48e2e0714ea297bb1eac60268c4c56cb297b62b8",
+    "source_urls": [
+      "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf"
+    ],
+    "version": "2026-12-15",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/anthropic-agent-team-scaling-threshold.png": {
+    "sha256": "cb5b5ed8e65437fd27972719630c5bde31595200ae7503068b6a1a909058c6da",
+    "source_urls": [
+      "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf"
+    ],
+    "version": "2026-12-15",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
+  },
+  "/report-figures/anthropic-agent-team-scaling-sample.png": {
+    "sha256": "fc30f9ef7cd34e26db892890c57bed619b5ef17b49eecb4f4dcbbf70e09b3b4c",
+    "source_urls": [
+      "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf"
+    ],
+    "version": "2026-12-15",
+    "license": "Graphics © FieldToFit. Independent redraw of findings."
   }
 }

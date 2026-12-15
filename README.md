@@ -40,15 +40,15 @@ v1.6.0 源码新增无需账号的本机关注清单及私有访问统计；浏�
 ## 当前版本与本版更新
 
 <!-- current-version:start -->
-**当前源码版本：[v1.25.0](CHANGELOG.md#v1.25.0)** · [fieldtofit-v1.25.0](https://github.com/Kevinxnova/FieldToFit/tree/fieldtofit-v1.25.0)
+**当前源码版本：[v1.25.1](CHANGELOG.md#v1.25.1)** · 尚未推送发布标签
 <!-- current-version:end -->
 
 v1.25.0 已于 2026 年 12 月 14 日部署。查看[首页首访优化](FieldToFit-PM.md#home-125)、[正式站验收](FieldToFit-PM.md#home-125-live)及[网站运行版本](https://fieldtofit.top/api/health)。
 
 <!-- latest-summary:start -->
-- 首页在脚本加载前提供首条日报重点或近期精选的直接链接，保留期次与来源页面。手机端压缩横幅和入口间距。
-- 中文首页按需载入英文词库和其他页面。优先显示静态首图，动效、技术演进专题与图表在需要时加载。
-- 合并公开内容版本查询，减少重复的统计配置请求，复访时复用带内容指纹的脚本和样式。
+- 为 Anthropic 智能体团队研究重绘三张图，分别说明时间预算、同一得分下的速度与输出量，以及长任务的统计口径。
+- 补充 ChatGPT 与 Codex 共享额度的中英文信息卡，标明 Instant 文字回复的适用条件与原始公告日期。
+- 分享图的二维码分别指向中英文动态详情，可从图片直接查阅来源及采用限制。
 <!-- latest-summary:end -->
 
 REQ-23全站英文已正式上线v1.8.27：稳定 `/en` 地址、界面、119条动态、51项档案、5篇报告与可读历史、英文取材及双语审核；切换等待或失败不显示或导出上一语言资料。REQ-19／REQ-10差异处置沿用已上线行为，原公开内容、私密草稿及历史保留。实际验证与待验范围见[英文验收](docs/validation/2026-10-11-complete-english.md)，后续维护见[双语指南](docs/guides/english-content.md)。

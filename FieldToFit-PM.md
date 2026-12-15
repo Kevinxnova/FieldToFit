@@ -1,5 +1,12 @@
 # FieldToFit 项目管理总览
 
+<a id="brief-2026-12-15"></a>
+## 2026-12-15 · v1.25.1 日报与配图
+
+- [REQ-6-34](#req-6-34)、[REQ-22-8](#req-22-8) 与 REQ-26。正式站已发布 D-480 至 D-484，更新 ChatGPT、Codex、Claude、Claude Code 档案。速览新增 [Claude Design](https://fieldtofit.top/news/D-482)、[Skydive](https://fieldtofit.top/news/D-481) 和 [ChatGPT 共享额度](https://fieldtofit.top/news/D-480)，D-469、D-468、D-466 退出速览。
+- [D-485 智能体团队实验](https://fieldtofit.top/maps/anthropic-agent-team-scaling) 进入报告精选，D-467 留在全部索引。[D-480 信息卡](https://fieldtofit.top/news/D-480#hot-information-card) 进入首页，D-469 留在全部卡片。中英文公开名单一致。三张图表、两张分享图的公网字节与登记值一致，双语二维码解码通过。
+- 这是 v1.25.0 后首个内容补丁，沿用现有审核、数据结构和读取协议。前端构建、仓库检查、69 项相关测试通过。香港 ECS 于北京时间 21:18 切换并恢复健康。当天晨报含独立科研栏，21:04 补发，未通过准点验收。服务器当日自动采集未确认，未将人工补查计入连续运行。
+
 <a id="home-125"></a>
 ## 2026-12-14 · v1.25.0 首页首次打开与阅读性能
 
