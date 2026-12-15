@@ -40,15 +40,15 @@ The v1.6.0 source adds anonymous browser-local follows and private traffic repor
 ## Current version and release highlights
 
 <!-- current-version:start -->
-**Current source version: [v1.25.1](CHANGELOG.md#v1.25.1)** · Release tag not yet published
+**Current source version: [v1.25.2](CHANGELOG.md#v1.25.2)** · Release tag not yet published
 <!-- current-version:end -->
 
 FieldToFit v1.25.0 went live on December 14, 2026. See the [homepage improvements](FieldToFit-PM.md#home-125), [production checks](FieldToFit-PM.md#home-125-live) and [running version](https://fieldtofit.top/api/health).
 
 <!-- latest-summary:start -->
-- Three charts illustrate the time budget, speed and output at matched scores, and the definition of long tasks in Anthropic’s agent team study.
-- Chinese and English cards explain the shared ChatGPT and Codex allowance, the Instant text exception and the original announcement date.
-- Each QR code leads to the corresponding language version of the story for sources and usage conditions.
+- Work through 1 + 8 = 9 to see why the radical of 72 is 6.
+- Compare the results of independent checks on four groups of Lean statements from OpenAI.
+- Distinguish the classical result from two comparator failures in the four-term extension and identify the code revision tested.
 <!-- latest-summary:end -->
 
 REQ-23 is live in v1.8.27: stable `/en` routes, English interfaces, 119 developments, 51 profiles, five reports and readable history, AI materials and bilingual review. Pending or failed language switches cannot display or export the previous language’s data. Previously shipped REQ-19/REQ-10 dispositions remain available; public content, private drafts and history are preserved. See [English validation and remaining checks](docs/validation/2026-10-11-complete-english.md) and the [bilingual maintenance guide](docs/guides/english-content.md).

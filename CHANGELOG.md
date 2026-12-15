@@ -4,10 +4,28 @@
 
 后续计划见 [REQ list](FieldToFit-PM.md)，尚未完成的计划不记为已发布变化。
 
+<a id="v1.25.2"></a>
+## v1.25.2 · abc 猜想的形式化命题与独立核验图解 · 2026-12-15
+<!-- site-deployed:2026-12-15 -->
+<!-- release-tag:unpublished -->
+<!-- public-title:en: Independent checks of formal statements about the abc conjecture -->
+<!-- release-summary:zh:start -->
+- 用 1 + 8 = 9 展示如何从 72 的质因数分解得到根基 6。
+- 并列展示 OpenAI 的四组 Lean 命题在独立核验中的结果。
+- 区分经典命题的检查结果与四项扩展的两处比对差异，标出核验所用的代码版本。
+<!-- release-summary:zh:end -->
+<!-- release-summary:en:start -->
+- Work through 1 + 8 = 9 to see why the radical of 72 is 6.
+- Compare the results of independent checks on four groups of Lean statements from OpenAI.
+- Distinguish the classical result from two comparator failures in the four-term extension and identify the code revision tested.
+<!-- release-summary:en:end -->
+
+对应 REQ-27-2 和 REQ-27-4，新增一张双语科研图，沿用原有详情与审核流程，无接口变化或数据迁移。图中结果取自 [Andrew Sutherland 的核验表](https://math.mit.edu/~drew/abc/)。本站复核了示例和来源，未重跑 Lean。
+
 <a id="v1.25.1"></a>
 ## v1.25.1 · 智能体团队实验图解与共享额度信息卡 · 2026-12-15
 <!-- site-deployed:2026-12-15 -->
-<!-- release-tag:unpublished -->
+<!-- v1.25.1 已上站，源码标签仅在本地。 -->
 <!-- public-title:en: Agent team experiments and shared usage limits -->
 <!-- release-summary:zh:start -->
 - 为 Anthropic 智能体团队研究重绘三张图，分别说明时间预算、同一得分下的速度与输出量，以及长任务的统计口径。

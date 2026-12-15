@@ -1,7 +1,35 @@
 {
-  "version": "1.25.1",
-  "revision": "3ac97e05aefc178c598aacc79ffc5c66be1c914999c6270e75e6527d640cc6d9",
+  "version": "1.25.2",
+  "revision": "227e691c411f59278315281832658540c933f7a123b7e01fbdf63f4e2c649d35",
   "items": [
+    {
+      "version": "1.25.2",
+      "date": "2026-12-15",
+      "deployed_on": "2026-12-15",
+      "copy": {
+        "zh": {
+          "title": "abc 猜想的形式化命题与独立核验图解",
+          "highlights": [
+            "用 1 + 8 = 9 展示如何从 72 的质因数分解得到根基 6。",
+            "并列展示 OpenAI 的四组 Lean 命题在独立核验中的结果。",
+            "区分经典命题的检查结果与四项扩展的两处比对差异，标出核验所用的代码版本。"
+          ],
+          "details": "",
+          "translation_available": true
+        },
+        "en": {
+          "title": "Independent checks of formal statements about the abc conjecture",
+          "highlights": [
+            "Work through 1 + 8 = 9 to see why the radical of 72 is 6.",
+            "Compare the results of independent checks on four groups of Lean statements from OpenAI.",
+            "Distinguish the classical result from two comparator failures in the four-term extension and identify the code revision tested."
+          ],
+          "details": "",
+          "translation_available": true
+        }
+      },
+      "source_url": "https://github.com/Kevinxnova/FieldToFit/blob/main/CHANGELOG.md#v1.25.2"
+    },
     {
       "version": "1.25.1",
       "date": "2026-12-15",

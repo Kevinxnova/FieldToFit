@@ -40,15 +40,15 @@ v1.6.0 源码新增无需账号的本机关注清单及私有访问统计；浏�
 ## 当前版本与本版更新
 
 <!-- current-version:start -->
-**当前源码版本：[v1.25.1](CHANGELOG.md#v1.25.1)** · 尚未推送发布标签
+**当前源码版本：[v1.25.2](CHANGELOG.md#v1.25.2)** · 尚未推送发布标签
 <!-- current-version:end -->
 
 v1.25.0 已于 2026 年 12 月 14 日部署。查看[首页首访优化](FieldToFit-PM.md#home-125)、[正式站验收](FieldToFit-PM.md#home-125-live)及[网站运行版本](https://fieldtofit.top/api/health)。
 
 <!-- latest-summary:start -->
-- 为 Anthropic 智能体团队研究重绘三张图，分别说明时间预算、同一得分下的速度与输出量，以及长任务的统计口径。
-- 补充 ChatGPT 与 Codex 共享额度的中英文信息卡，标明 Instant 文字回复的适用条件与原始公告日期。
-- 分享图的二维码分别指向中英文动态详情，可从图片直接查阅来源及采用限制。
+- 用 1 + 8 = 9 展示如何从 72 的质因数分解得到根基 6。
+- 并列展示 OpenAI 的四组 Lean 命题在独立核验中的结果。
+- 区分经典命题的检查结果与四项扩展的两处比对差异，标出核验所用的代码版本。
 <!-- latest-summary:end -->
 
 REQ-23全站英文已正式上线v1.8.27：稳定 `/en` 地址、界面、119条动态、51项档案、5篇报告与可读历史、英文取材及双语审核；切换等待或失败不显示或导出上一语言资料。REQ-19／REQ-10差异处置沿用已上线行为，原公开内容、私密草稿及历史保留。实际验证与待验范围见[英文验收](docs/validation/2026-10-11-complete-english.md)，后续维护见[双语指南](docs/guides/english-content.md)。
